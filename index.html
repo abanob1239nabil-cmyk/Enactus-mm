@@ -314,6 +314,15 @@ body.viewer [onclick*="addMember"],body.viewer [onclick*="editMember"],body.view
 .gmsg.ok{color:var(--ok)}
 #loginGate .search{background:rgba(0,0,0,.2)}
 #loginGate input{background:rgba(0,0,0,.22)}
+/* ---------- v11.1 profile hero ---------- */
+.phero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:2px 0 16px}
+.pavatar{width:116px;height:116px;border-radius:30px;border:1px solid var(--line2);background:rgba(61,138,201,.22);color:#cfe8ff;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;cursor:pointer;position:relative;box-shadow:var(--sh);font-family:inherit}
+.pavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pavatar.empty .padd{position:absolute;right:4px;bottom:4px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#132a3d;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.pinfo{min-width:0}
+.pname{font-weight:800;font-size:19px;line-height:1.25}
+.psub{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
+@media(min-width:1000px){.phero{flex-direction:row;text-align:left;gap:18px}.pavatar{width:136px;height:136px;border-radius:34px;font-size:46px}.pname{font-size:22px}}
 </style>
 </head>
 <body>
@@ -334,7 +343,7 @@ body.viewer [onclick*="addMember"],body.viewer [onclick*="editMember"],body.view
  <div class="foot">
   <div id="sideCloud"></div>
   <button class="ibtn" style="width:100%;justify-content:center" onclick="App.toggleLang()"><span id="langTxt">عربي</span></button>
-  <div class="tiny" style="text-align:center;opacity:.7">v11.0</div>
+  <div class="tiny" style="text-align:center;opacity:.7">v11.2</div>
  </div>
 </aside>
 <header id="appbar">
@@ -1205,7 +1214,7 @@ const T={
   noSessions:'No sessions yet. Add one.',noTasks:'No tasks yet. Add one.',tapEdit:'Tap a member to record their work',
   submitted:'submitted',attended:'attended',pts:'pts',excused:'Excused',reason:'Reason (optional)',
   share:'Share summary',daysLeft:'days left',endsToday:'ends today',overdue:'overdue',byPoints:'By points',
-  az:'A–Z',def:'Default order',all:'All',chat:'WhatsApp',version:'v11.0',whatsNew:"What's new",appRefresh:'Update app',noMaterials:'No links yet',appRefreshD:'Fetches the newest version from the server. Your data stays as it is.',tabHome:'Home',attHint:'Tap a member to switch present / absent / excused',whatsNewD:'v10 — New design system: real icons instead of emoji, one colour and spacing scale, cleaner cards and tables. A desktop layout with a sidebar for the web version. Search across members, sessions and tasks from the top bar. Members sign in with their own email + a 6-digit PIN. Phone numbers stay hidden from members.',
+  az:'A–Z',def:'Default order',all:'All',chat:'WhatsApp',version:'v11.2',whatsNew:"What's new",appRefresh:'Update app',noMaterials:'No links yet',appRefreshD:'Fetches the newest version from the server. Your data stays as it is.',tabHome:'Home',attHint:'Tap a member to switch present / absent / excused',whatsNewD:'v11.2 - Bigger member photo on the profile, tap it to see it full screen. Search says clearly when nobody matches, the Points screen fits the phone, and the shared cards no longer show a broken icon. Sign in with a 4-digit PIN, no email.',
   msgAbsentees:'Message absentees',msgMissing:'Message non-submitters',sendTo:'Tap to open a WhatsApp chat:',
   nobodyMissing:'Nobody missing — everyone is covered.',noPhone:'no phone',noAnnounce:'No announcements yet.',
   board:'Board',announce:'Announcements',addAnnounce:'New announcement',materials:'Session materials',
@@ -1234,7 +1243,7 @@ const T={
   noSessions:'مفيش سيشنات لسه.',noTasks:'مفيش تاسكات لسه.',tapEdit:'دوس على العضو عشان تسجل شغله',
   submitted:'سلّم',attended:'حضر',pts:'نقطة',excused:'معذور',reason:'السبب (اختياري)',
   share:'مشاركة الملخص',daysLeft:'يوم فاضل',endsToday:'بينتهي النهاردة',overdue:'اتأخر',byPoints:'بالنقاط',
-  az:'أ–ي',def:'الترتيب الأصلي',all:'الكل',chat:'واتساب',version:'v11.0',whatsNew:'الجديد',appRefresh:'تحديث التطبيق',noMaterials:'مفيش لينكات لسه',appRefreshD:'بيجيب آخر نسخة من السيرفر. بياناتك بتفضل زي ما هي.',tabHome:'الرئيسية',attHint:'دوس على العضو تبدّل بين حاضر / غايب / معذور',whatsNewD:'v10 — تصميم جديد بالكامل: أيقونات حقيقية بدل الإيموجي، ألوان وخطوط ومسافات موحدة، كروت وجداول أنضف. شكل مخصوص للكمبيوتر بقائمة جانبية. بحث سريع في الأعضاء والسيشنات والتاسكات من فوق. الأعضاء بيدخلوا بإيميلهم + PIN من ٦ أرقام. وأرقام التليفونات لسه مخفية عنهم.',
+  az:'أ–ي',def:'الترتيب الأصلي',all:'الكل',chat:'واتساب',version:'v11.2',whatsNew:'الجديد',appRefresh:'تحديث التطبيق',noMaterials:'مفيش لينكات لسه',appRefreshD:'بيجيب آخر نسخة من السيرفر. بياناتك بتفضل زي ما هي.',tabHome:'الرئيسية',attHint:'دوس على العضو تبدّل بين حاضر / غايب / معذور',whatsNewD:'v11.2 — صورة العضو بقت كبيرة في البروفايل، ودوس عليها تشوفها على الشاشة كلها. البحث بيقولك بصراحة لما مفيش نتايج، وشاشة النقاط بقت مظبوطة على الموبايل، والكروت المشتركة مبقاش فيها أيقونة مكسورة. دخول بـ PIN من 4 أرقام من غير إيميل.',
   msgAbsentees:'مراسلة الغائبين',msgMissing:'مراسلة اللي مسلّموش',sendTo:'دوس على كل واحد عشان تفتحله شات واتساب برسالة جاهزة:',
   nobodyMissing:'مفيش حد ناقص 🎉',noPhone:'مفيش موبايل',noAnnounce:'مفيش إعلانات لسه.',
   board:'اللوحة',announce:'الإعلانات',addAnnounce:'إعلان جديد',materials:'ملفات السيشنات',
@@ -1247,8 +1256,8 @@ const T={
   enterPin:'ادخل الرقم السري',wrongPin:'الرقم غلط',pickPin:'اختار رقم سري من ٤ أرقام',version2:'v4.0',
   sessCard:'كارت ملخص السيشن (PNG)',memCard:'كارت تقرير العضو (PNG)',allSub:'الكل سلّم',latest:'آخر إعلان',notifHour:'ساعة التذكير (0-23)',quickActions:'إجراءات سريعة',takeAtt:'تسجيل الحضور',newSess:'سيشن جديدة',bestTask:'بيست التاسك',bestTaskCard:'كارت بيست التاسك (PNG)',arrived:'وصل',byAtt:'بالحضور',improved:'الأكثر تحسناً',improvedD:'أكبر قفزة في آخر سيشن',boardCard:'كارت الترتيب (PNG)',lastBackup:'آخر نسخة احتياطية',neverB:'لسه معملتش',daysAgo:'يوم',viewerM:'وضع العرض (قراءة فقط)',cloud:'المزامنة السحابية',cloudD:'داتا مشتركة لايف لكل الفريق',cUrl:'رابط المشروع',cKey:'مفتاح النشر',cEmail:'إيميل الأدمن',cPass:'الباسورد',cConnect:'اتصال',cDisc:'قطع الاتصال',cStat:'الحالة',cLinked:'متصل',cOff:'مش متصل',cLastSync:'آخر مزامنة',cAppUrl:'رابط تحديث التطبيق',cSaveUrl:'حفظ الرابط',cSync:'مزامنة الآن',advanced:'إعدادات متقدمة'}
 };
-Object.assign(T.en,{"gPinTitle": "Enter your PIN", "gPinSub": "The 4 digits you chose", "gFirst": "First time here? Register", "gAdmin": "Admin sign-in", "gAdminTitle": "Admin code", "gAdminSub": "Your own code, 8+ characters", "gAdminPh": "Admin code", "gSignIn": "Sign in", "gBack": "Back", "gOffline": "Continue without internet", "gRegTitle": "Register your phone", "gRegSub": "Type your name exactly as the admin added it, then choose a 4-digit PIN. The admin approves this phone once.", "gNamePh": "Your name", "gNext": "Next", "gPickPin": "Choose a 4-digit PIN", "gRepeatPin": "Repeat the PIN", "gPickPinSub": "You will use it if you change your phone", "gPendingT": "Waiting for approval", "gPendingD": "The admin has to approve this phone once. After that, open the app and enter your PIN.", "gRetry": "Try the PIN again", "gLockedT": "Too many wrong tries", "gLockedD": "Wait 15 minutes, then try again. If it keeps failing, ask the admin to reset your PIN.", "gWrong": "Wrong PIN", "gNet": "No connection. Check your internet and try again.", "gNeed4": "Enter all 4 digits", "gMismatch": "The two PINs are not the same", "gPinWeak": "Too easy to guess. Pick another 4 digits.", "gPinTaken": "Another head already uses these 4 digits. Pick different ones.", "gNoName": "This name is not in the admin list. Ask the admin to add it exactly.", "gNeedName": "Type your name first", "gClear": "Clear", "gSetupT": "Setup is not finished", "gSetupD": "The server side has not been installed yet. Open the setup screen and run the SQL once.", "gSetupBtn": "Open setup", "admin": "Admin", "adminOnly": "Admins only", "heads": "Heads", "headNamePh": "Head name", "add": "Add", "dupHead": "This name already exists", "pendingDev": "Phone approvals", "newDevice": "New phone", "security": "Security", "devApprove": "Approve new phones", "devApproveD": "Any new phone must be approved by you before it can sign in.", "on": "On", "off": "Off", "registered": "Registered", "notSignedUp": "Not registered yet", "signedUp": "Registered", "deviceOn": "Phone linked", "deviceOff": "Phone removed", "noDevice": "No phone yet", "disabled": "Disabled", "resetPin": "Reset PIN", "unbind": "Unlink phone", "disable": "Disable", "enable": "Enable", "noneYet": "Nothing yet", "tries": "Wrong tries", "unknown": "Unknown", "testConn": "Test connection", "setupSql": "Setup SQL", "setupSqlD": "Copy this, open Supabase -> SQL Editor, paste it, replace YOUR-ADMIN-CODE with your own 8+ character code, then Run. Once only.", "copySql": "Copy", "copied": "Copied", "noAdmin": "no admin", "signOut": "Sign out", "account": "Account", "roleAdmin": "Admin", "roleHead": "Head", "photo": "Photo", "photoDel": "Remove photo", "photoDelShort": "Remove", "adjustShort": "Points ±", "photoHint": "Tap a member, then Photo, to add their picture.", "adjust": "Adjust points", "pointsN": "Points (+ or -)", "whyPh": "Reason (optional)", "manualPts": "Manual", "pointHistory": "Points history", "addNote": "Add a note", "rank": "Rank", "pinHint": "Optional lock when the app opens", "cLinked": "Connected", "cOff": "Offline", "cSync": "Sync now", "advanced": "Advanced", "cUrl": "Server URL", "cAppUrl": "App update link", "cLastSync": "Last sync", "whatsNewD": "v11 - Sign in with a 4-digit PIN, no email. A photo for each member. Admin panel for phones, PIN resets and approvals. Members list filters, points history, and a cleaner layout everywhere.", "version": "v11.0"});
-Object.assign(T.ar,{"gPinTitle": "اكتب الـ PIN بتاعك", "gPinSub": "الـ 4 أرقام اللي اخترتها", "gFirst": "أول مرة؟ سجّل جهازك", "gAdmin": "دخول الأدمن", "gAdminTitle": "كود الأدمن", "gAdminSub": "الكود بتاعك، 8 حروف أو أكتر", "gAdminPh": "كود الأدمن", "gSignIn": "دخول", "gBack": "رجوع", "gOffline": "متابعة من غير إنترنت", "gRegTitle": "تسجيل الجهاز", "gRegSub": "اكتب اسمك زي ما الأدمن كتبه بالظبط، وبعدها اختار 4 أرقام. الأدمن هيوافق على الجهاز مرة واحدة.", "gNamePh": "اسمك", "gNext": "التالي", "gPickPin": "اختار 4 أرقام", "gRepeatPin": "أعد كتابة الـ PIN", "gPickPinSub": "هتستخدمه لو غيّرت الموبايل", "gPendingT": "مستني موافقة الأدمن", "gPendingD": "الأدمن لازم يوافق على الجهاز ده مرة واحدة. بعد كده افتح التطبيق واكتب الـ PIN.", "gRetry": "جرّب الـ PIN تاني", "gLockedT": "محاولات غلط كتير", "gLockedD": "استنى 15 دقيقة وجرّب تاني. لو فضلت غلط، كلّم الأدمن يصفّرلك الـ PIN.", "gWrong": "الـ PIN غلط", "gNet": "مفيش نت. اتأكد من الإنترنت وجرّب تاني.", "gNeed4": "اكتب الـ 4 أرقام", "gMismatch": "الرقمين مش زي بعض", "gPinWeak": "سهل يتخمّن. اختار 4 أرقام تانية.", "gPinTaken": "فيه مسؤول تاني مستخدم نفس الـ4 أرقام. اختار أرقام تانية.", "gNoName": "الاسم ده مش موجود عند الأدمن. كلّمه يضيفه بالظبط زي ما كتبته.", "gNeedName": "اكتب اسمك الأول", "gClear": "مسح", "gSetupT": "الإعداد لسه ما خلصش", "gSetupD": "السيرفر لسه ما اتركبش. افتح شاشة الإعداد وشغّل الـ SQL مرة واحدة.", "gSetupBtn": "افتح الإعداد", "admin": "الإدارة", "adminOnly": "للأدمن بس", "heads": "المسؤولين", "headNamePh": "اسم المسؤول", "add": "إضافة", "dupHead": "الاسم ده موجود", "pendingDev": "أجهزة مستنية موافقة", "newDevice": "جهاز جديد", "security": "الأمان", "devApprove": "الموافقة على الأجهزة الجديدة", "devApproveD": "أي جهاز جديد لازم توافق عليه قبل ما يدخل.", "on": "مفعّل", "off": "مقفول", "registered": "مسجّلين", "notSignedUp": "لسه ما سجّلش", "signedUp": "مسجّل", "deviceOn": "الجهاز مربوط", "deviceOff": "الجهاز مش مربوط", "noDevice": "مفيش جهاز", "disabled": "موقوف", "resetPin": "تصفير الـ PIN", "unbind": "فك الجهاز", "disable": "إيقاف", "enable": "تشغيل", "noneYet": "مفيش حاجة لسه", "tries": "محاولات غلط", "unknown": "غير معروف", "testConn": "اختبار الاتصال", "setupSql": "كود الإعداد", "setupSqlD": "انسخ الكود ده، افتح Supabase ثم SQL Editor، الصقه، بدّل YOUR-ADMIN-CODE بكود من عندك 8 حروف أو أكتر فيه حروف وأرقام، واضغط Run. مرة واحدة بس.", "copySql": "نسخ", "copied": "اتنسخ", "noAdmin": "مفيش أدمن", "signOut": "خروج", "account": "الحساب", "roleAdmin": "أدمن", "roleHead": "مسؤول", "photo": "صورة", "photoDel": "شيل الصورة", "photoDelShort": "شيل", "adjustShort": "نقاط ±", "photoHint": "دوس على العضو وبعدها \"صورة\" عشان تضيف صورته.", "adjust": "تعديل النقاط", "pointsN": "نقاط (+ أو -)", "whyPh": "السبب (اختياري)", "manualPts": "يدوي", "pointHistory": "سجل النقاط", "addNote": "ضيف ملاحظة", "rank": "الترتيب", "pinHint": "قفل اختياري عند فتح التطبيق", "cLinked": "متصل", "cOff": "مش متصل", "cSync": "مزامنة دلوقتي", "advanced": "متقدم", "cUrl": "لينك السيرفر", "cAppUrl": "لينك تحديث التطبيق", "cLastSync": "آخر مزامنة", "whatsNewD": "v11 — دخول بـ PIN من 4 أرقام من غير إيميل. صورة لكل عضو. لوحة إدارة للأجهزة وتصفير الـ PIN والموافقات. فلترة في قايمة الأعضاء، وسجل نقاط، وشكل أنضف في كل حاجة.", "version": "v11.0"});
+Object.assign(T.en,{"gPinTitle": "Enter your PIN", "gPinSub": "The 4 digits you chose", "gFirst": "First time here? Register", "gAdmin": "Admin sign-in", "gAdminTitle": "Admin code", "gAdminSub": "Your own code, 8+ characters", "gAdminPh": "Admin code", "gSignIn": "Sign in", "gBack": "Back", "gOffline": "Continue without internet", "gRegTitle": "Register your phone", "gRegSub": "Type your name exactly as the admin added it, then choose a 4-digit PIN. The admin approves this phone once.", "gNamePh": "Your name", "gNext": "Next", "gPickPin": "Choose a 4-digit PIN", "gRepeatPin": "Repeat the PIN", "gPickPinSub": "You will use it if you change your phone", "gPendingT": "Waiting for approval", "gPendingD": "The admin has to approve this phone once. After that, open the app and enter your PIN.", "gRetry": "Try the PIN again", "gLockedT": "Too many wrong tries", "gLockedD": "Wait 15 minutes, then try again. If it keeps failing, ask the admin to reset your PIN.", "gWrong": "Wrong PIN", "gNet": "No connection. Check your internet and try again.", "gNeed4": "Enter all 4 digits", "gMismatch": "The two PINs are not the same", "gPinWeak": "Too easy to guess. Pick another 4 digits.", "gPinTaken": "Another head already uses these 4 digits. Pick different ones.", "gNoName": "This name is not in the admin list. Ask the admin to add it exactly.", "gNeedName": "Type your name first", "gClear": "Clear", "gSetupT": "Setup is not finished", "gSetupD": "The server side has not been installed yet. Open the setup screen and run the SQL once.", "gSetupBtn": "Open setup", "admin": "Admin", "adminOnly": "Admins only", "heads": "Heads", "headNamePh": "Head name", "add": "Add", "dupHead": "This name already exists", "pendingDev": "Phone approvals", "newDevice": "New phone", "security": "Security", "devApprove": "Approve new phones", "devApproveD": "Any new phone must be approved by you before it can sign in.", "on": "On", "off": "Off", "registered": "Registered", "notSignedUp": "Not registered yet", "signedUp": "Registered", "deviceOn": "Phone linked", "deviceOff": "Phone removed", "noDevice": "No phone yet", "disabled": "Disabled", "resetPin": "Reset PIN", "unbind": "Unlink phone", "disable": "Disable", "enable": "Enable", "noneYet": "Nothing yet", "tries": "Wrong tries", "unknown": "Unknown", "testConn": "Test connection", "setupSql": "Setup SQL", "setupSqlD": "Copy this, open Supabase -> SQL Editor, paste it, replace YOUR-ADMIN-CODE with your own 8+ character code, then Run. Once only.", "copySql": "Copy", "copied": "Copied", "noAdmin": "no admin", "signOut": "Sign out", "account": "Account", "roleAdmin": "Admin", "roleHead": "Head", "photo": "Photo", "photoDel": "Remove photo", "photoDelShort": "Remove", "adjustShort": "Points ±", "photoHint": "Tap a member, then Photo, to add their picture.", "adjust": "Adjust points", "pointsN": "Points (+ or -)", "whyPh": "Reason (optional)", "manualPts": "Manual", "pointHistory": "Points history", "addNote": "Add a note", "rank": "Rank", "profileTtl": "Profile", "zoom": "Tap the photo to enlarge", "close": "Close", "noPhoto": "No photo yet", "noMatch": "No member matches this search", "pinHint": "Optional lock when the app opens", "cLinked": "Connected", "cOff": "Offline", "cSync": "Sync now", "advanced": "Advanced", "cUrl": "Server URL", "cAppUrl": "App update link", "cLastSync": "Last sync", "whatsNewD": "v11.2 - Bigger member photo on the profile, tap it to see it full screen. Search says clearly when nobody matches, the Points screen fits the phone, and the shared cards no longer show a broken icon.", "version": "v11.2"});
+Object.assign(T.ar,{"gPinTitle": "اكتب الـ PIN بتاعك", "gPinSub": "الـ 4 أرقام اللي اخترتها", "gFirst": "أول مرة؟ سجّل جهازك", "gAdmin": "دخول الأدمن", "gAdminTitle": "كود الأدمن", "gAdminSub": "الكود بتاعك، 8 حروف أو أكتر", "gAdminPh": "كود الأدمن", "gSignIn": "دخول", "gBack": "رجوع", "gOffline": "متابعة من غير إنترنت", "gRegTitle": "تسجيل الجهاز", "gRegSub": "اكتب اسمك زي ما الأدمن كتبه بالظبط، وبعدها اختار 4 أرقام. الأدمن هيوافق على الجهاز مرة واحدة.", "gNamePh": "اسمك", "gNext": "التالي", "gPickPin": "اختار 4 أرقام", "gRepeatPin": "أعد كتابة الـ PIN", "gPickPinSub": "هتستخدمه لو غيّرت الموبايل", "gPendingT": "مستني موافقة الأدمن", "gPendingD": "الأدمن لازم يوافق على الجهاز ده مرة واحدة. بعد كده افتح التطبيق واكتب الـ PIN.", "gRetry": "جرّب الـ PIN تاني", "gLockedT": "محاولات غلط كتير", "gLockedD": "استنى 15 دقيقة وجرّب تاني. لو فضلت غلط، كلّم الأدمن يصفّرلك الـ PIN.", "gWrong": "الـ PIN غلط", "gNet": "مفيش نت. اتأكد من الإنترنت وجرّب تاني.", "gNeed4": "اكتب الـ 4 أرقام", "gMismatch": "الرقمين مش زي بعض", "gPinWeak": "سهل يتخمّن. اختار 4 أرقام تانية.", "gPinTaken": "فيه مسؤول تاني مستخدم نفس الـ4 أرقام. اختار أرقام تانية.", "gNoName": "الاسم ده مش موجود عند الأدمن. كلّمه يضيفه بالظبط زي ما كتبته.", "gNeedName": "اكتب اسمك الأول", "gClear": "مسح", "gSetupT": "الإعداد لسه ما خلصش", "gSetupD": "السيرفر لسه ما اتركبش. افتح شاشة الإعداد وشغّل الـ SQL مرة واحدة.", "gSetupBtn": "افتح الإعداد", "admin": "الإدارة", "adminOnly": "للأدمن بس", "heads": "المسؤولين", "headNamePh": "اسم المسؤول", "add": "إضافة", "dupHead": "الاسم ده موجود", "pendingDev": "أجهزة مستنية موافقة", "newDevice": "جهاز جديد", "security": "الأمان", "devApprove": "الموافقة على الأجهزة الجديدة", "devApproveD": "أي جهاز جديد لازم توافق عليه قبل ما يدخل.", "on": "مفعّل", "off": "مقفول", "registered": "مسجّلين", "notSignedUp": "لسه ما سجّلش", "signedUp": "مسجّل", "deviceOn": "الجهاز مربوط", "deviceOff": "الجهاز مش مربوط", "noDevice": "مفيش جهاز", "disabled": "موقوف", "resetPin": "تصفير الـ PIN", "unbind": "فك الجهاز", "disable": "إيقاف", "enable": "تشغيل", "noneYet": "مفيش حاجة لسه", "tries": "محاولات غلط", "unknown": "غير معروف", "testConn": "اختبار الاتصال", "setupSql": "كود الإعداد", "setupSqlD": "انسخ الكود ده، افتح Supabase ثم SQL Editor، الصقه، بدّل YOUR-ADMIN-CODE بكود من عندك 8 حروف أو أكتر فيه حروف وأرقام، واضغط Run. مرة واحدة بس.", "copySql": "نسخ", "copied": "اتنسخ", "noAdmin": "مفيش أدمن", "signOut": "خروج", "account": "الحساب", "roleAdmin": "أدمن", "roleHead": "مسؤول", "photo": "صورة", "photoDel": "شيل الصورة", "photoDelShort": "شيل", "adjustShort": "نقاط ±", "photoHint": "دوس على العضو وبعدها \"صورة\" عشان تضيف صورته.", "adjust": "تعديل النقاط", "pointsN": "نقاط (+ أو -)", "whyPh": "السبب (اختياري)", "manualPts": "يدوي", "pointHistory": "سجل النقاط", "addNote": "ضيف ملاحظة", "rank": "الترتيب", "profileTtl": "البروفايل", "zoom": "دوس على الصورة تكبّرها", "close": "إغلاق", "noPhoto": "مفيش صورة لسه", "noMatch": "مفيش عضو بالاسم أو الرقم ده", "pinHint": "قفل اختياري عند فتح التطبيق", "cLinked": "متصل", "cOff": "مش متصل", "cSync": "مزامنة دلوقتي", "advanced": "متقدم", "cUrl": "لينك السيرفر", "cAppUrl": "لينك تحديث التطبيق", "cLastSync": "آخر مزامنة", "whatsNewD": "v11.1 — صورة العضو بقت كبيرة في البروفايل، ودوس عليها تشوفها على الشاشة كلها. دخول بـ PIN من 4 أرقام من غير إيميل. لوحة إدارة للأجهزة وتصفير الـ PIN والموافقات. فلترة في الأعضاء، وسجل نقاط، وشكل أنضف.", "version": "v11.2"});
 let S=null;
 function normState(){
  if(!S||typeof S!=='object')return;
@@ -1852,10 +1861,10 @@ const App={
   for(const tk of S.tasks.filter(tk=>tk.sessionId===sid)){
     const done=S.members.filter(m=>{const sb=subOf(m.id,tk.id);return sb&&sb.status==='done';}).length;
     x.fillStyle='#ffffff';x.font='30px sans-serif';
-    x.fillText('📝 '+tk.title+': '+done+'/'+S.members.length,140,y);y+=56;}
+    x.fillText('TASK  '+tk.title+': '+done+'/'+S.members.length,140,y);y+=56;}
   y+=26;
   const top=S.members.map(m=>({m,p:ptsOf(m.id,sid)})).sort((a,b)=>b.p.total-a.p.total).filter(r=>r.p.total>0).slice(0,3);
-  if(top.length){cardLine(x,140,y,'',1,'#febb14',false);x.textAlign='left';x.fillStyle='#febb14';x.font=GF(36);x.fillText('🏆 '+gk('TOP'),140,y);y+=58;
+  if(top.length){cardLine(x,140,y,'',1,'#febb14',false);x.textAlign='left';x.fillStyle='#febb14';x.font=GF(36);x.fillText(gk('TOP 3'),140,y);y+=58;
     x.font='30px sans-serif';x.fillStyle='#ffffff';
     top.forEach((r,i)=>{x.fillText((i+1)+'. '+r.m.name,140,y);y+=52;});}
   const url=cv.toDataURL('image/png');
@@ -1890,7 +1899,7 @@ const App={
   const apct=tot?Math.round(pr/tot*100):0;
   cardLine(x,540,y,gk('Attendance: ')+pr+'/'+tot+' ('+apct+'%)',30,'#ffffff',false);
   const stk=streakOf(mid);
-  if(stk>1)cardLine(x,540,y+48,gk(stk+' session streak')+' 🔥',30,'#febb14',false);
+  if(stk>1)cardLine(x,540,y+48,gk(stk+' SESSION STREAK'),30,'#febb14',false);
   const url=cv.toDataURL('image/png');
   this._cardB64=url.split(',')[1];this._cardName='Member_'+m.name.split(' ')[0]+'.png';
   openModal(`<h3>${t('memCard')}</h3><img src="${url}" style="width:100%;border-radius:12px;margin-bottom:12px"><button class="btn" onclick="App.saveCard()">${t('save')}</button>`);
@@ -2773,8 +2782,8 @@ function vPoints(){
      .filter(r=>r.delta>0).sort((a,b)=>b.delta-a.delta).slice(0,3);})();
   return `
   <div class="hdr-row"><div class="ttl">${t('points')}</div>
-   <button class="btn2 fix" onclick="App.genBoardCard()">${ic('star','ic-s')} ${t('boardCard')}</button>
    <button class="btn2 fix" onclick="App.shareLeaderboard()">${ic('share','ic-s')}</button></div>
+  <button class="btn2" style="width:100%;margin-bottom:12px" onclick="App.genBoardCard()">${ic('star','ic-s')} ${t('boardCard')}</button>
   <div class="cols">
     <div class="card">
       ${cardHead('star',t('bestOf'))}
@@ -2921,7 +2930,7 @@ function runPalette(){
   const box=document.getElementById('pres');
   box.innerHTML=list.length?`<div class="list">`+list.map(r=>`<div class="row" onclick="closeModal();App.go('${r.k}','${r.id}')">
     <div class="avatar">${ic(r.i,'ic-s')}</div><div class="grow"><div class="nm">${esc(r.ttl)}</div><div class="sm">${esc(r.sub)}</div></div>${ic('chev','ic-s')}</div>`).join('')+`</div>`
-    :`<div class="empty">${t('nobodyMissing')}</div>`;
+    :`<div class="empty">${t('noMatch')}</div>`;
 }
 /* ---------- nav + render ---------- */
 /* ============ v11 photos + reworked views ============ */
@@ -3033,21 +3042,47 @@ function vMembers(){
     ${av(m)}
     <div class="grow"><div class="nm">${esc(m.name)}${risk?` <span class="chip c-red">${ic('warn','ic-s')}</span>`:''}</div>
     <div class="sm">${esc(m.track||'')}${S.sessions.length?(m.track?' · ':'')+ar+'%':''}${st>1?' · '+st+' '+t('streak'):''}</div></div>
-    <span class="chip c-gold">${p.total}</span></div>`;}).join(''):emptyBox('users',t('search'))}
+    <span class="chip c-gold">${p.total}</span></div>`;}).join(''):emptyBox('users',t('noMatch'))}
   </div>
   ${isAdmin()?`<button class="fab" onclick="App.addMember()">${ic('plus')}</button>`:''}`;
 }
 
+function showPhoto(mid){
+  const ph=(window.Cloud&&Cloud.photos)?Cloud.photos[mid]:null;
+  if(!ph)return;
+  const m=member(mid)||{};
+  closePhoto();
+  document.addEventListener('keydown',_lbKey);
+  document.body.insertAdjacentHTML('beforeend',`<div id="photoLB" onclick="closePhoto()" style="position:fixed;inset:0;z-index:1000;background:rgba(4,14,24,.97);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px">
+    <div style="width:min(92vw,880px);display:flex;align-items:center;justify-content:center">
+      <img src="${ph}" alt="" style="width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.65)">
+    </div>
+    <div style="color:#cfe2f3;font-size:13px;font-weight:700;margin-top:14px">${esc(m.name||'')}</div>
+    <button class="btn2" style="margin-top:12px;min-width:120px" onclick="event.stopPropagation();closePhoto()">${t('close')}</button>
+  </div>`);
+}
+function _lbKey(e){if(e.key==='Escape')closePhoto();}
+function closePhoto(){document.removeEventListener('keydown',_lbKey);const e=document.getElementById('photoLB');if(e)e.remove();}
 function vProfile(mid){
   const m=member(mid);if(!m)return vMembers();
   const p=ptsOf(mid);const badges=badgesOf(mid);const ar=attPct(mid);
+  const photo=(window.Cloud&&Cloud.photos)?Cloud.photos[mid]:null;
   const log=(S.log||[]).filter(x=>x.mid===mid).slice(0,8);
   const pos=ranked().findIndex(r=>r.m.id===mid)+1;
   return `
   <div class="hdr-row"><button class="back" onclick="App.go('members')">${ic('back','ic-s')}</button>
-   ${av(m,'')}
-   <div class="ttl">${esc(m.name)}<div class="sm" style="font-weight:600">${isAdmin()&&m.phone?esc(m.phone)+' · ':''}${m.track?esc(m.track):''}</div></div>
+   <div class="ttl">${t('profileTtl')}</div>
    ${isAdmin()?`<button class="btn2 fix" onclick="App.editMember('${mid}')">${ic('edit','ic-s')}</button>`:''}</div>
+  <div class="phero">
+   ${photo
+     ? `<button class="pavatar" onclick="showPhoto('${mid}')" aria-label="${t('zoom')}"><img src="${photo}" alt=""></button>`
+     : `<button class="pavatar empty" onclick="${isAdmin()?`App.pickPhoto('${mid}')`:`toast(t('noPhoto'))`}">${esc(((m.name||'?').trim()[0]||'?'))}${isAdmin()?`<span class="padd">${ic('plus','ic-s')}</span>`:''}</button>`}
+   <div class="pinfo">
+    <div class="pname">${esc(m.name)}</div>
+    <div class="psub">${isAdmin()&&m.phone?esc(m.phone)+' · ':''}${m.track?esc(m.track):''}</div>
+    ${photo?`<div class="tiny" style="margin-top:6px">${t('zoom')}</div>`:''}
+   </div>
+  </div>
   <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
     ${kpiBox('trophy',t('total'),p.total,'gold')}
     ${kpiBox('chart',t('attendance'),ar+'<small>%</small>')}
