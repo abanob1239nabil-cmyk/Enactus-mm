@@ -1,12 +1,9 @@
 {
-  "version": "29.4.0",
+  "version": "30.2.0",
   "date": "2026-12-07",
   "notes": [
-    "The home screen now leads with what a head needs at the start of a session: the greeting carries the signed-in name, quick actions come next, then the numbers, then the star of the month.",
-    "Quick actions are yours to arrange: Edit on the card picks which ones show and in what order.",
-    "The chat icon is gone from the top bar. Chat stays in the bottom bar.",
-    "The bottom bar no longer vanishes when the scope is All or when you open a list. It stays on every screen except over a sheet.",
-    "Desktops get a real layout: one centred column, quick actions filling the width, nothing running past the margins at 1280, 1440 or 1920.",
-    "Phones in portrait and landscape: the hero card wraps instead of clipping, and nothing hides under the bottom bar."
+    "The computer menu stays whole at every window height: the committee and pinned blocks sit under it and the sidebar scrolls on a short window.",
+    "Reactions, replies and deletes now refresh on messages you already had, so a reaction someone else adds reaches your phone.",
+    "Switching accounts on one phone drops the previous person's chat cache and drafts."
   ]
 }
