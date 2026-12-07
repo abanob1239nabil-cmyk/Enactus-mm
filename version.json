@@ -1,7 +1,16 @@
 {
-  "version": "28.1.0",
+  "version": "29.0.0",
   "date": "2026-12-07",
   "notes": [
+    "A system notification for every new chat message from someone else, with the room, the sender and the text, including while the app is open.",
+    "Never for the room you are looking at, never for your own messages.",
+    "Settings has a Chat notifications card: one switch for everything, one per room.",
+    "Tapping the notification opens that room once the next APK is installed.",
+    "Works while the app is open or alive in the background; a killed app needs a push service.",
+    "Settings has a notification diagnostic: is the app shell installed, what the shell replied, and is the test alarm still in the phone's alarm store.",
+    "That separates never scheduled, scheduled but never fired, and fired but blocked.",
+    "Check now re-reads it, Copy diagnostic gives a block to send, and two buttons record whether the test actually arrived.",
+    "The card lists the Android settings to check, in order, when reminders never arrive.",
     "A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.",
     "A line that only lists @mentions counts as assignees, not as a task.",
     "The same parsing works for the TASK chip and for a message typed as TASK in capitals.",

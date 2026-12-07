@@ -3975,8 +3975,12 @@ function vMore(){
   </div>`:''}
   <div class="card">
    ${cardHead('bell',L('Notifications','الإشعارات'))}
-   <div class="tiny" style="margin-bottom:10px;line-height:1.7">${L('Check that a reminder really arrives while the app is closed. The test fires about a minute after you tap it.','اتأكد إن التذكير بيوصل فعلًا والتطبيق مقفول. الاختبار بيوصل بعد دقيقة تقريبًا من الضغط.')}</div>
-   <button class="btn2" style="width:100%" onclick="App.testNotif()">${ic('bell','ic-s')} ${L('Test notification','جرّب إشعار')}</button>
+   <div id="notifdiag"></div>
+   <button class="btn2" style="width:100%;margin-top:8px" onclick="App.testNotif()">${ic('bell','ic-s')} ${L('Test notification','جرّب إشعار')}</button>
+  </div>
+  <div class="card">
+   ${cardHead('chat',L('Chat notifications','إشعارات الشات'))}
+   <div id="ntfcard"></div>
   </div>
   <div class="cols">
    <div>
@@ -4491,7 +4495,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='28.1.0';
+const APP_VER='29.0.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -8381,7 +8385,7 @@ try{Object.assign(App,window.__appHack||{});}catch(e){}
    with the newest change when it is newer than this build.
    The full history is inside the app, newest first.
    ============================================================ */
-const CHANGELOG=[{"v": "28.1", "d": "2026-12-07", "lines": ["A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.", "A line that only lists @mentions is read as assignees, not as a task.", "The same parsing applies to a message typed as TASK in capitals and to one that starts with the TASK chip."], "version": "v28.1.0"},{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
+const CHANGELOG=[{"v": "29.0", "d": "2026-12-07", "lines": ["A system notification for every new chat message from someone else, showing the room, the sender and the text - including while the app is open.", "It never notifies for the room you are looking at, or for your own messages.", "Settings has a Chat notifications card: one switch for everything and a switch per room, kept on the phone.", "Tapping the notification opens that room, once the next APK is installed. With the current APK it opens the app.", "Messages are picked up while the app is open or alive in the background. If Android kills the app, nothing arrives until you open it again."], "version": "v29.0.0"},{"v": "28.2", "d": "2026-12-07", "lines": ["Settings now shows a notification diagnostic: whether the installed app shell is there, what the shell replied when a test was scheduled, and whether the test alarm is still sitting in the phone's alarm store.", "That tells apart the three failures: the alarm was never scheduled, the alarm was scheduled but never fired, or it fired and the notification was blocked.", "A Check now button re-reads it, Copy diagnostic gives a block to send, and there are two buttons to record whether the test actually arrived.", "The card lists the exact Android settings to check, in order, for reminders that never arrive."], "version": "v28.2.0"},{"v": "28.1", "d": "2026-12-07", "lines": ["A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.", "A line that only lists @mentions is read as assignees, not as a task.", "The same parsing applies to a message typed as TASK in capitals and to one that starts with the TASK chip."], "version": "v28.1.0"},{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
 
 /* modals must sit above the sign-in gate */
 (function(){try{var st=document.createElement('style');st.textContent='#modalroot{position:relative;z-index:120}.modal{z-index:120}';document.head.appendChild(st);}catch(e){}})();
@@ -9123,6 +9127,344 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
     if(!ok&&navigator.clipboard){navigator.clipboard.writeText(el.value).then(function(){toast(L('Copied','اتنسخ'));}).catch(function(){toast('⚠️');});return;}
     toast(ok?L('Copied','اتنسخ'):'⚠️');
   };
+})();
+</script>
+
+<script>
+/* ============================================================
+   v28.2 - notification diagnostics
+   Shows what the installed shell actually reports: whether the
+   bridge exists, what scheduleNotif replied, what the shell's own
+   alarm store holds, and what to fix when nothing arrives.
+   ============================================================ */
+(function(){
+  if(typeof App==='undefined')return;
+  var LS='mnc_nt_diag';
+  function ntRead(){
+    try{var v=localStorage.getItem(LS);return v?JSON.parse(v):{};}catch(e){return {};}
+  }
+  function ntWrite(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+  function bridge(){return !!(window.MNC&&MNC.scheduleNotif);}
+  function methods(){
+    var out=[];
+    if(!window.MNC)return out;
+    ['scheduleNotif','clearNotif','getPref','setPref','openUrl','reloadApp','shareText','saveFile','setAppUrl','notifState','openNotifSettings','openExactAlarmSettings','requestIgnoreBattery']
+      .forEach(function(k){if(typeof MNC[k]==='function')out.push(k);});
+    return out;
+  }
+  function storeRaw(){
+    try{
+      if(!(window.MNC&&MNC.getPref))return null;
+      var v=MNC.getPref('mnc_notifs');
+      if(v==null)return null;
+      return (typeof v==='string')?v:JSON.stringify(v);
+    }catch(e){return 'ERR '+e.message;}
+  }
+  function hasId(raw,id){
+    if(!raw)return false;
+    return String(raw).indexOf(String(id))>=0;
+  }
+  function fmt(at){
+    try{var d=new Date(at),p=function(n){return String(n).padStart(2,'0');};
+      return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}catch(e){return '—';}
+  }
+  function row(k,v,cls){
+    return '<div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:3px 0;line-height:1.55">'+
+      '<span class="tiny" style="opacity:.85;flex:none">'+esc(k)+'</span>'+
+      '<span class="tiny" style="text-align:'+(document.dir==='rtl'?'left':'right')+';font-weight:700;word-break:break-word'+(cls?';color:'+cls:'')+'">'+v+'</span></div>';
+  }
+  App.ntState=function(){
+    var rec=ntRead(),store=storeRaw();
+    return {bridge:bridge(),methods:methods(),store:store,last:rec.last||null,arrived:rec.arrived||null};
+  };
+  App.notifDiag=function(){
+    var el=document.getElementById('notifdiag');
+    if(!el)return;
+    var s=App.ntState(),now=Date.now(),out=[];
+    var ok='var(--ok)',warn='#ffcf7a',bad='var(--bad)';
+    out.push(row(L('App shell','التطبيق'), s.bridge?('<span style="color:'+ok+'">'+L('installed','مثبّت')+'</span>'):('<span style="color:'+warn+'">'+L('browser only','متصفح بس')+'</span>')));
+    out.push(row(L('Version running','الإصدار الشغال'), esc('v'+APP_VER)));
+    if(s.bridge){
+      var extra=s.methods.filter(function(k){return ['notifState','openNotifSettings','openExactAlarmSettings','requestIgnoreBattery'].indexOf(k)>=0;});
+      out.push(row(L('Shell diagnostics','تشخيص الشل'), extra.length?('<span style="color:'+ok+'">'+esc(extra.join(', '))+'</span>'):('<span style="color:'+warn+'">'+L('not in this shell - install the new APK','مش موجود في الشل ده - نزّل الـAPK الجديد')+'</span>')));
+      if(s.methods.indexOf('notifState')>=0){
+        var stt=null;try{stt=JSON.parse(MNC.notifState());}catch(e){}
+        if(stt){
+          var yn=function(v){return v?('<span style="color:'+ok+'">'+L('allowed','مسموح')+'</span>'):('<span style="color:'+bad+'">'+L('not allowed','مش مسموح')+'</span>');};
+          out.push(row(L('Notifications','الإشعارات'), yn(stt.notif)));
+          out.push(row(L('Exact alarms','المنبّهات الدقيقة'), yn(stt.exact)));
+          out.push(row(L('Battery unrestricted','البطارية بلا قيود'), yn(stt.battery)));
+          if(stt.channel===false)out.push(row(L('Reminder channel','قناة التذكيرات'), '<span style="color:'+bad+'">'+L('off','مقفولة')+'</span>'));
+          if(stt.error)out.push(row(L('Shell error','خطأ من الشل'), esc(String(stt.error))));
+        }
+      }
+      var bn=s.methods.indexOf('openNotifSettings')>=0,be=s.methods.indexOf('openExactAlarmSettings')>=0,bb=s.methods.indexOf('requestIgnoreBattery')>=0;
+      if(bn||be||bb){
+        out.push('<div class="btnrow" style="margin-top:8px;flex-wrap:wrap">'+
+          (bn?'<button class="btn2" onclick="try{MNC.openNotifSettings()}catch(e){}">'+L('Notification settings','إعدادات الإشعارات')+'</button>':'')+
+          (be?'<button class="btn2" onclick="try{MNC.openExactAlarmSettings()}catch(e){}">'+L('Alarm settings','إعدادات المنبّهات')+'</button>':'')+
+          (bb?'<button class="btn2" onclick="try{MNC.requestIgnoreBattery()}catch(e){}">'+L('Battery: no limits','البطارية: بلا قيود')+'</button>':'')+
+          '</div>');
+      }
+    }
+    if(s.last){
+      var st=s.last.ok?('<span style="color:'+ok+'">'+L('scheduled','اتحجز')+'</span>'):('<span style="color:'+bad+'">'+L('not scheduled','متحجزش')+'</span>');
+      out.push(row(L('Last test','آخر اختبار'), esc(fmt(s.last.at))+' · '+st));
+      if(s.last.reply)out.push(row(L('Shell replied','الشل رد'), esc(String(s.last.reply).slice(0,120))));
+      if(s.last.err)out.push(row(L('Shell error','خطأ من الشل'), '<span style="color:'+bad+'">'+esc(String(s.last.err).slice(0,160))+'</span>'));
+      var pending=hasId(s.store,'9001');
+      out.push(row(L('In alarm store now','في مخزن التنبيهات'), pending?('<span style="color:'+ok+'">'+L('yes','أيوة')+'</span>'):('<span style="color:'+warn+'">'+L('no','لأ')+'</span>')));
+      if(now>s.last.at){
+        out.push('<div class="tiny" style="margin-top:6px;line-height:1.7;color:'+(pending?bad:ok)+'">'+
+          (pending
+            ? L('The time has passed and the alarm is still in the store, so the alarm never fired. That points at exact-alarm permission or battery optimisation.','الوقت عدى والتنبيه لسه في المخزن، يعني المنبّه ماضربش. ده معناه إذن المنبّهات الدقيقة أو تحسين البطارية.')
+            : L('The time has passed and the alarm left the store, so the alarm fired and the notification itself was blocked. That points at the notification permission or the channel.','الوقت عدى والتنبيه خرج من المخزن، يعني المنبّه ضرب والإشعار نفسه اللي اتمنع. ده معناه إذن الإشعارات أو القناة.'))+'</div>');
+      }
+      if(s.arrived==='yes')out.push('<div class="tiny" style="margin-top:4px;color:'+ok+'">'+L('He confirmed it arrived.','أكد إن الإشعار وصل.')+'</div>');
+      if(s.arrived==='no')out.push('<div class="tiny" style="margin-top:4px;color:'+bad+'">'+L('He confirmed nothing arrived.','أكد إن مفيش إشعار وصل.')+'</div>');
+    }else{
+      out.push('<div class="tiny" style="margin-top:4px;opacity:.85;line-height:1.7">'+L('No test yet. Tap Test notification, then close the app completely and wait a minute.','مفيش اختبار لسه. اضغط جرّب إشعار، وبعدين اقفل التطبيق خالص واستنى دقيقة.')+'</div>');
+    }
+    if(s.store!=null){
+      out.push('<div class="tiny" style="margin-top:8px;opacity:.6;word-break:break-all;font-size:10.5px">'+esc(L('Alarm store: ','مخزن التنبيهات: ')+String(s.store).slice(0,220))+'</div>');
+    }else if(s.bridge){
+      out.push('<div class="tiny" style="margin-top:8px;opacity:.6;font-size:10.5px">'+esc(L('Alarm store: not readable from this shell.','مخزن التنبيهات: مش مقروء من الشل ده.'))+'</div>');
+    }
+    out.push('<div class="btnrow" style="margin-top:10px;flex-wrap:wrap">'+
+      '<button class="btn2" onclick="App.ntCheck()">'+ic('refresh','ic-s')+' '+L('Check now','افحص دلوقتي')+'</button>'+
+      '<button class="btn2" onclick="App.ntCopy()">'+ic('doc','ic-s')+' '+L('Copy diagnostic','انسخ التشخيص')+'</button></div>');
+    out.push('<div class="btnrow" style="margin-top:8px">'+
+      '<button class="btn2" onclick="App.ntArrived(true)">'+L('It arrived','وصل')+'</button>'+
+      '<button class="btn2" onclick="App.ntArrived(false)">'+L('Nothing arrived','مجاش حاجة')+'</button></div>');
+    out.push('<div class="tiny" style="margin-top:10px;line-height:1.9;opacity:.9">'+
+      '<b>'+L('If nothing arrives, check in this order:','لو مفيش إشعار، اتأكد بالترتيب:')+'</b><br>'+
+      '1. '+L('Settings > Apps > Enactus M&M > Notifications: allowed, and the "reminders" channel is on.','الإعدادات > التطبيقات > Enactus M&M > الإشعارات: مسموح، وقناة التذكيرات شغالة.')+'<br>'+
+      '2. '+L('Settings > Apps > Enactus M&M > Alarms & reminders: allowed (Android 12 and up).','الإعدادات > التطبيقات > Enactus M&M > المنبّهات والتذكيرات: مسموح (أندرويد 12 وطالع).')+'<br>'+
+      '3. '+L('Battery: set the app to Unrestricted / no restrictions, and turn off "remove permissions if unused".','البطارية: خلي التطبيق غير مقيّد، واقفل "إزالة الأذونات لو مش مستخدم".')+'<br>'+
+      '4. '+L('On Xiaomi, Oppo, Vivo, Realme and Huawei also allow autostart for the app.','على شاومي وأوبو وفيفو وريلمي وهواوي اسمح كمان بالتشغيل التلقائي.')+'</div>');
+    el.innerHTML=out.join('');
+  };
+  App.ntCheck=function(){try{App.notifDiag();toast(L('Checked','اتفحص'));}catch(e){}};
+  App.ntArrived=function(yes){var r=ntRead();r.arrived=yes?'yes':'no';ntWrite(r);App.notifDiag();};
+  App.ntCopy=function(){
+    var s=App.ntState(),now=new Date();
+    var lines=['Enactus M&M notification diagnostic','version: v'+APP_VER,
+      'time: '+now.toString(),
+      'bridge: '+(s.bridge?'yes':'no'),
+      'methods: '+(s.methods.join(',')||'none'),
+      'last test: '+(s.last?(new Date(s.last.at).toString()+' ok='+s.last.ok+' reply='+(s.last.reply||'')+' err='+(s.last.err||'')):'none'),
+      'alarm store: '+(s.store==null?'(unreadable)':String(s.store).slice(0,400)),
+      'arrived: '+(s.arrived||'unknown')].join('\n');
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines);toast(L('Copied','اتنسخ'));return;}
+    }catch(e){}
+    try{if(window.MNC&&MNC.shareText){MNC.shareText(lines);return;}}catch(e){}
+    openModal('<h3>'+L('Diagnostic','التشخيص')+'</h3><textarea class="inp" style="height:180px;width:100%" readonly>'+esc(lines)+'</textarea>'+
+      '<div class="btnrow" style="margin-top:10px"><button class="btn2" onclick="closeModal()">'+L('Close','قفل')+'</button></div>');
+  };
+  App.testNotif=function(){
+    var title=L('Test notification','جرّب إشعار');
+    var closeBtn='<div class="btnrow" style="margin-top:12px"><button class="btn2" onclick="closeModal()">'+L('Close','قفل')+'</button></div>';
+    var rec=ntRead();
+    if(!bridge()){
+      rec.last={at:Date.now()+60000,ok:false,reply:'',err:'no bridge (browser)',ts:Date.now()};
+      ntWrite(rec);try{App.notifDiag();}catch(e){}
+      openModal('<h3>'+title+'</h3><div class="sm" style="line-height:1.9">'+L('Test reminders only work inside the installed app. Open the app on the phone and tap this again.','الإشعار التجريبي بيشتغل من التطبيق بس. افتح التطبيق على الموبايل واضغط عليه تاني.')+'</div>'+closeBtn);
+      return;
+    }
+    var at=Date.now()+60000,reply='',err='';
+    try{
+      var rv=MNC.scheduleNotif(9001,at,'Enactus M&M · '+L('Test reminder','تذكير تجريبي'),
+        L('If this reached you while the app was closed, reminders work.','لو الإشعار ده وصلك والتطبيق مقفول، يبقى التذكيرات شغالة.'));
+      reply=(rv===undefined||rv===null)?'(no value)':String(rv);
+    }catch(e){err=(e&&e.message)?e.message:String(e);}
+    rec.last={at:at,ok:!err,reply:reply,err:err,ts:Date.now()};
+    rec.arrived=null;ntWrite(rec);
+    try{App.notifDiag();}catch(e){}
+    var d=new Date(at),p2=function(n){return String(n).padStart(2,'0');};
+    var hm=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+    var store=storeRaw(),pending=hasId(store,'9001');
+    openModal('<h3>'+title+'</h3>'+
+      '<div class="sm" style="line-height:1.9">'+L('A test reminder is set for '+hm+'. Close the app completely (swipe it out of the open apps) and wait for it.','التذكير التجريبي اتحجز الساعة '+hm+'. اقفل التطبيق خالص (اسحبه من قايمة التطبيقات) واستناه.')+'</div>'+
+      '<div class="tiny" style="margin-top:8px;line-height:1.8">'+
+        esc(L('Shell reply: ','رد الشل: '))+(err?('<span style="color:var(--bad)">'+esc(err)+'</span>'):esc(reply))+'<br>'+
+        esc(L('In the alarm store: ','في مخزن التنبيهات: '))+(pending?L('yes','أيوة'):L('no','لأ'))+
+      '</div>'+
+      '<div class="tiny" style="margin-top:8px;opacity:.8">'+L('The Notifications card in Settings now shows this test and what to check.','كارت الإشعارات في الإعدادات بقى بيوري الاختبار ده وإيه اللي تتأكد منه.')+'</div>'+
+      closeBtn);
+  };
+  var _render=render;
+  render=function(){
+    var r=_render.apply(this,arguments);
+    try{if(document.getElementById('notifdiag'))App.notifDiag();}catch(e){}
+    return r;
+  };
+})();
+</script>
+
+<script>
+/* ============================================================
+   v29.0 - a system notification for every new chat message
+   Works while the app is open or alive in the background. A WebView
+   that the system has killed receives nothing: that needs a push
+   service (FCM) or an Android foreground service in the shell.
+   ============================================================ */
+(function(){
+  if(typeof App==='undefined')return;
+
+  /* ---------- settings ---------- */
+  var KEY='mnc_ntf';
+  function cfg(){
+    var o={on:true,rooms:{}};
+    try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'){o.on=(v.on!==false);o.rooms=v.rooms||{};}}catch(e){}
+    return o;
+  }
+  function saveCfg(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  function roomOn(r){var c=cfg();return c.on&&c.rooms[r]!==false;}
+  App.ntfMaster=function(on){var c=cfg();c.on=!!on;saveCfg(c);try{App.ntfCard();}catch(e){}};
+  App.ntfRoom=function(r,on){var c=cfg();c.rooms[r]=!!on;saveCfg(c);try{App.ntfCard();}catch(e){}};
+
+  /* ---------- which rooms ---------- */
+  function rooms(){
+    var out=[];
+    try{
+      if(typeof seesAll==='function'&&seesAll()&&typeof COMMS!=='undefined')COMMS.forEach(function(x){if(out.indexOf(x.k)<0)out.push(x.k);});
+      else out.push(homeComm());
+    }catch(e){}
+    if(out.indexOf('team')<0)out.push('team');
+    return out;
+  }
+  function roomName(r){try{return r==='team'?L('Team','التيم'):commName(r);}catch(e){return r;}}
+
+  /* ---------- cursor: what we have already looked at ---------- */
+  function curKey(r){return 'mnc_ntf_last_'+r;}
+  function cursor(r){try{return +(localStorage.getItem(curKey(r))||0);}catch(e){return 0;}}
+  function setCursor(r,v){try{localStorage.setItem(curKey(r),String(v||0));}catch(e){}}
+
+  /* ---------- sending ---------- */
+  function send(room,title,body,key){
+    try{
+      if(window.MNC&&MNC.notifyNow){MNC.notifyNow(title,body,'chat-'+room+'-'+key,room);return 'now';}
+    }catch(e){}
+    try{
+      if(window.MNC&&MNC.scheduleNotif){MNC.scheduleNotif(500000+(Math.abs(Number(key)||Date.now())%400000),Date.now()+1500,title,body);return 'sched';}
+    }catch(e){}
+    return 'none';
+  }
+  function clip(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s;}
+
+  /* ---------- the scan ---------- */
+  function scan(room,opts){
+    var all=[];try{all=chatMsgs(room)||[];}catch(e){return 0;}
+    var last=cursor(room);
+    var maxId=last;
+    all.forEach(function(m){if((m.id||0)>maxId&&typeof m.id==='number')maxId=m.id;});
+    if(!last){setCursor(room,maxId);return 0;}          /* first sight: remember, do not spam history */
+    var fresh=all.filter(function(m){
+      return typeof m.id==='number'&&m.id>last&&!m.pending&&!m.deleted&&m.member_id&&m.member_id!==Cloud.mid;
+    });
+    if(!fresh.length){if(maxId>last)setCursor(room,maxId);return 0;}
+    var active=(document.visibilityState==='visible')&&App.tab==='chat'&&chatRoom()===room;
+    if(active||!roomOn(room)){setCursor(room,maxId);return 0;}
+    var title=roomName(room);
+    if(fresh.length===1){
+      var m=fresh[0];
+      send(room,title,(m.name||L('Member','عضو'))+': '+clip(m.body,140),m.id);
+    }else{
+      var lastMsg=fresh[fresh.length-1];
+      send(room,title,L(fresh.length+' new messages',fresh.length+' رسايل جديدة')+' · '+(lastMsg.name||'')+': '+clip(lastMsg.body,90),lastMsg.id);
+    }
+    setCursor(room,maxId);
+    return fresh.length;
+  }
+
+  /* ---------- hooks: every load and every realtime signal ---------- */
+  var _load=chatLoad;
+  chatLoad=async function(c){
+    var r=await _load.apply(this,arguments);
+    try{if(r&&c)scan(c);}catch(e){}
+    return r;
+  };
+  var _signal=chatSignal;
+  chatSignal=function(p){
+    var out=_signal.apply(this,arguments);
+    try{var c=(p&&p.comm)||'';if(c)setTimeout(function(){scan(c);},600);}catch(e){}
+    return out;
+  };
+
+  /* ---------- a slow sweep so other rooms still notify ---------- */
+  var poll=null;
+  function startPoll(){
+    if(poll)return;
+    poll=setInterval(function(){
+      try{
+        if(!cfg().on)return;
+        if(!Cloud.token())return;
+        rooms().forEach(function(r){
+          if(!roomOn(r))return;
+          _load.call(null,r,cursor(r)).then(function(){try{scan(r);}catch(e){}}).catch(function(){});
+        });
+      }catch(e){}
+    },25000);
+  }
+  startPoll();
+
+  /* ---------- tapping the notification lands on the room ---------- */
+  App.openChatRoom=function(room){
+    if(!room)return;
+    try{closeModal();}catch(e){}
+    try{Chat.setRoom(room);App.go('chat');}catch(e){try{App.go('chat');}catch(e2){}}
+  };
+  function takePending(){
+    try{
+      if(window.MNC&&MNC.takePendingRoom){
+        var r=MNC.takePendingRoom();
+        if(r)App.openChatRoom(r);
+      }
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){takePending();try{rooms().forEach(function(r){scan(r);});}catch(e){}}
+  });
+  setTimeout(takePending,1500);
+
+  /* ---------- the Settings card ---------- */
+  App.ntfCard=function(){
+    var el=document.getElementById('ntfcard');
+    if(!el)return;
+    var c=cfg(),out=[];
+    out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px">'+
+      '<div style="line-height:1.4"><b>'+L('Notify me about new messages','بلّغني بالرسايل الجديدة')+'</b>'+
+      '<div class="tiny" style="opacity:.8">'+L('A system notification, even while the app is open.','إشعار من النظام، حتى والتطبيق مفتوح.')+'</div></div>'+
+      '<input type="checkbox" style="width:22px;height:22px;flex:none" '+(c.on?'checked':'')+' onchange="App.ntfMaster(this.checked)">'+
+      '</div>');
+    if(c.on){
+      rooms().forEach(function(r){
+        out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)">'+
+          '<span class="tiny" style="font-weight:700">'+esc(roomName(r))+'</span>'+
+          '<input type="checkbox" style="width:20px;height:20px" '+(c.rooms[r]!==false?'checked':'')+' onchange="App.ntfRoom(\''+esc(r)+'\',this.checked)">'+
+          '</div>');
+      });
+    }
+    var shell=(window.MNC&&MNC.notifyNow)?L('Shell: immediate notifications, tapping opens the room.','الشل: إشعار فوري، والضغط بيفتح الغرفة.')
+      :((window.MNC&&MNC.scheduleNotif)?L('Shell: notifications arrive through the alarm, tapping opens the app but not the room until the next APK.','الشل: الإشعار بييجي عن طريق المنبّه، والضغط بيفتح التطبيق بس مش الغرفة لحد الـAPK الجاي.')
+      :L('Browser only: no system notifications here.','متصفح بس: مفيش إشعارات نظام هنا.'));
+    out.push('<div class="tiny" style="margin-top:10px;opacity:.85;line-height:1.7">'+esc(shell)+'</div>');
+    out.push('<div class="tiny" style="margin-top:6px;opacity:.6;line-height:1.7">'+L('Messages are picked up while the app is open or still alive in the background. If Android kills the app, nothing arrives until you open it again - that needs a push service.','الرسايل بتوصل والتطبيق مفتوح أو لسه عايش في الخلفية. لو أندرويد قفل التطبيق، مفيش حاجة توصل غير لما تفتحه تاني - ده محتاج خدمة push.')+'</div>');
+    el.innerHTML=out.join('');
+  };
+  var _render=render;
+  render=function(){
+    var r=_render.apply(this,arguments);
+    try{if(document.getElementById('ntfcard'))App.ntfCard();}catch(e){}
+    return r;
+  };
+
+  try{App._foldOpen=App._foldOpen||{};App._foldOpen['Chat notifications']=true;App._foldOpen['إشعارات الشات']=true;}catch(e){}
+
+  /* exposed for the in-app self test */
+  App._ntfScan=scan;
+  App._ntfCfg=cfg;
 })();
 </script>
 </body>
