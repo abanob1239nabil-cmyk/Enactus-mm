@@ -4491,7 +4491,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='28.0.0';
+const APP_VER='28.1.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -8381,7 +8381,7 @@ try{Object.assign(App,window.__appHack||{});}catch(e){}
    with the newest change when it is newer than this build.
    The full history is inside the app, newest first.
    ============================================================ */
-const CHANGELOG=[{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
+const CHANGELOG=[{"v": "28.1", "d": "2026-12-07", "lines": ["A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.", "A line that only lists @mentions is read as assignees, not as a task.", "The same parsing applies to a message typed as TASK in capitals and to one that starts with the TASK chip."], "version": "v28.1.0"},{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
 
 /* modals must sit above the sign-in gate */
 (function(){try{var st=document.createElement('style');st.textContent='#modalroot{position:relative;z-index:120}.modal{z-index:120}';document.head.appendChild(st);}catch(e){}})();
@@ -8903,7 +8903,17 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
     }
     return '';
   }
-  function taskMsgParse(body){
+  function stripMentionNames(t,ms){
+    var names=(ms||[]).map(function(m){return String(m.name||'');}).filter(Boolean)
+      .sort(function(a,b){return b.length-a.length;});
+    var out=String(t||'');
+    names.forEach(function(n){
+      var rx=new RegExp('@'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w\\u0600-\\u06FF])','g');
+      out=out.replace(rx,' ');
+    });
+    return out.replace(/@[^\s@]+/g,' ');
+  }
+  function taskMsgParse(body,members){
     var lines=String(body||'').replace(/\r/g,'').split('\n');
     var head=lines.shift()||'';
     var names=[];
@@ -8911,16 +8921,26 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
       var nm=seg.trim().replace(/\s+/g,' ');
       if(nm)names.push(nm);
     });
-    var items=[];
+    var items=[],extra=[];
     lines.forEach(function(ln){
-      var m=ln.match(/^\s*(?:[-*•]|\d+[.)])\s*(.+)$/);
-      if(!m)return;
-      var txt=m[1].trim();if(!txt)return;
+      var raw=String(ln||'').replace(/\s+$/,'');
+      if(!raw.trim())return;
+      var txt=raw.replace(/^\s*(?:[-*•·–—]|\(?\d+[.)])\s*/,'').trim();
+      if(!txt)return;
+      var rest=stripMentionNames(txt,members).replace(/[\s,،;:·\-–—]+/g,'');
+      if(!rest){
+        txt.split('@').slice(1).forEach(function(seg){
+          var nm=seg.trim().replace(/\s+/g,' ');
+          if(nm)extra.push(nm);
+        });
+        return;
+      }
       var dl='';
       var bm=txt.match(/\s+by\s+(.+)$/i);
       if(bm){var d=parseByDate(bm[1]);if(d){dl=d;txt=txt.slice(0,txt.length-bm[0].length).trim();}}
       if(txt)items.push({title:txt,deadline:dl});
     });
+    names=names.concat(extra);
     var all=false;
     names=names.filter(function(n){
       if(/^(all|everyone|everybody|الكل|كل التيم)$/i.test(n)){all=true;return false;}
@@ -8942,7 +8962,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
   function taskFromMsg(msgId,body,roomKey){
     var k=(!roomKey||roomKey==='team')?homeComm():roomKey;
     var box=(S.__c||{})[k];if(!box)return null;
-    var p=taskMsgParse(body);
+    var p=taskMsgParse(body,box.members||S.members||[]);
     var mm=p.all?{ids:((box.members&&box.members.length?box.members:(S.members||[])).map(function(m){return m.id;})),miss:[]}:matchMembers(p.names,box);
     var rec={at:Date.now(),by:(Cloud.user||''),room:k,ids:[],miss:mm.miss,named:p.names.length,count:p.items.length};
     if(!p.items.length)rec.err='noitems';
@@ -8974,7 +8994,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
         : L('No member was named on the TASK line, so no tasks were created.','مفيش عضو مكتوب في سطر الـTASK، فمفيش تاسكات اتعملت.');
       return '<div class="ctask" style="color:#ffcf7a">'+esc(msg)+'</div>';
     }
-    if(r.err==='noitems')return '<div class="ctask" style="color:#ffcf7a">'+L('No task lines found. Put each task on its own line starting with - or *.','مفيش سطور تاسكات. كل تاسك في سطر لوحده يبدأ بـ - أو *.')+'</div>';
+    if(r.err==='noitems')return '<div class="ctask" style="color:#ffcf7a">'+L('No task lines found. Put each task on its own line under the TASK line.','مفيش سطور تاسكات. كل تاسك في سطر لوحده تحت سطر الـTASK.')+'</div>';
     var links=(r.ids||[]).map(function(id){
       var tk=findTaskAny(id);
       return '<a class="mchip" onclick="event.stopPropagation();App.go(\'taskDetail\',\''+esc(String(id))+'\')">'+esc(tk?tk.title:L('task','تاسك'))+'</a>';
