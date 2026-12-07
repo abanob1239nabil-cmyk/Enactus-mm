@@ -1,25 +1,11 @@
 {
-  "version": "29.0.0",
+  "version": "29.2.0",
   "date": "2026-12-07",
   "notes": [
-    "A system notification for every new chat message from someone else, with the room, the sender and the text, including while the app is open.",
-    "Never for the room you are looking at, never for your own messages.",
-    "Settings has a Chat notifications card: one switch for everything, one per room.",
-    "Tapping the notification opens that room once the next APK is installed.",
-    "Works while the app is open or alive in the background; a killed app needs a push service.",
-    "Settings has a notification diagnostic: is the app shell installed, what the shell replied, and is the test alarm still in the phone's alarm store.",
-    "That separates never scheduled, scheduled but never fired, and fired but blocked.",
-    "Check now re-reads it, Copy diagnostic gives a block to send, and two buttons record whether the test actually arrived.",
-    "The card lists the Android settings to check, in order, when reminders never arrive.",
-    "A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.",
-    "A line that only lists @mentions counts as assignees, not as a task.",
-    "The same parsing works for the TASK chip and for a message typed as TASK in capitals.",
-    "The bottom bar is Home, Team, Sessions, Tasks, Chat, More. Members and Points are now two views inside Team.",
-    "Swipe a message sideways to reply. Your reply carries the quoted message, and tapping the quote jumps to the original.",
-    "Long-press a message for its actions: reply, react, or delete. Delete asks for confirmation first.",
-    "React with heart, laugh, sad, thumbs up, fire or wow: one per person per message, tap again to undo.",
-    "Type @ to mention a member, All for the whole team, or TASK to turn the message into tasks. Mentions show in blue.",
-    "A TASK message creates real tasks: name the assignees on the TASK line, one task per line starting with - or *, and end a line with 'by <date or time>' for its deadline.",
-    "Replies, reactions and deleting need a one-time Supabase setup, available from a button inside the chat."
+    "The chat box is now a multi-line field. It grows as you type, up to about five lines, then scrolls.",
+    "Enter makes a new line instead of sending. The send arrow sends, and on a keyboard Ctrl+Enter or Cmd+Enter sends too.",
+    "A TASK message with several lines now creates several tasks in one go.",
+    "If the app is running the copy that came inside it instead of the live page, a bar says so and opens the live app.",
+    "The Update button asks the app to load the page again from the server with a fresh address, and the bundled copy opens the live app instead."
   ]
 }
