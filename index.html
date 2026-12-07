@@ -2055,8 +2055,15 @@ function skillsOf(m){return Array.isArray(m&&m.skills)?m.skills.filter(k=>SKILLS
 function skillText(m){return skillsOf(m).map(k=>nq(SKILLS.find(a=>a[0]===k)[1])+' '+nq(SKILLS.find(a=>a[0]===k)[2])).join(' ');}
 function skillPick(cur){return `<label>${L('Skills','المهارات')}</label><div id="f_sk" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${SKILLS.map(a=>`<button type="button" class="chip ${cur.includes(a[0])?'c-gold':'c-gray'}" data-k="${a[0]}" onclick="this.classList.toggle('c-gold');this.classList.toggle('c-gray')">${L(a[1],a[2])}</button>`).join('')}</div>`;}
 function skillRead(){return [...document.querySelectorAll('#f_sk [data-k]')].filter(b=>b.classList.contains('c-gold')).map(b=>b.dataset.k);}
-function tmem(tk){return tk&&tk.track?S.members.filter(m=>m.track===tk.track):S.members;}
-function inTask(m,tk){return !tk||!tk.track||!m||m.track===tk.track;}
+function tmem(tk){
+  if(tk&&Array.isArray(tk.who)&&tk.who.length)return S.members.filter(m=>tk.who.indexOf(m.id)>=0);
+  return tk&&tk.track?S.members.filter(m=>m.track===tk.track):S.members;
+}
+function inTask(m,tk){
+  if(!tk||!m)return true;
+  if(Array.isArray(tk.who)&&tk.who.length)return tk.who.indexOf(m.id)>=0;
+  return !tk.track||m.track===tk.track;
+}
 function attOf(mid,sid){return ((S.att&&S.att[mid])||{})[sid];}
 function ptsOf(mid,onlySession){
   let att=0,tsk=0,qual=0,bon=0;
@@ -2097,6 +2104,7 @@ const App={
  tab:'dash', sel:null, q:'',
  _stack:[],
  go(tab,sel){
+   try{if(tab==='members')App._team='members';else if(tab==='points')App._team='points';}catch(e){}
    try{if(curComm()==='all'&&tab!=='team'){jset(LS_VIEW,homeComm());}}catch(e){}
    const s2=sel||null,changed=(this.tab!==tab||this.sel!==s2);
    if(changed){
@@ -2571,7 +2579,7 @@ const App={
    openModal(`<h3>${t('edit')}</h3>
    <label>${t('title')}</label><input id="f_title" value="${esc(tk.title)}">
    <label>${t('sessionN')}</label><select id="f_sess">${S.sessions.map(x=>`<option value="${x.id}"${x.id===tk.sessionId?' selected':''}>${esc(x.title)}</option>`).join('')}</select>
-   <label>${t('deadline')}</label><input id="f_dl" type="date" value="${esc(tk.deadline||'')}">
+   <label>${t('deadline')}</label><input id="f_dl" type="datetime-local" value="${esc(dlInput(tk.deadline))}">
    ${forTrackSel(tk.track)}
    <label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" id="f_rep" style="width:auto"${tk.repeat==='weekly'?' checked':''}> ${t('repeatW')}</label>
    <button class="btn" onclick="App.saveEditTask('${tid}')">${t('save')}</button>
@@ -2609,7 +2617,7 @@ const App={
    openModal(`<h3>${t('addTask')}</h3>
    <label>${t('title')}</label><input id="f_title" value="Task ${S.tasks.length+1}">
    <label>${t('sessionN')}</label><select id="f_sess">${S.sessions.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select>
-   <label>${t('deadline')}</label><input id="f_dl" type="date">
+   <label>${t('deadline')}</label><input id="f_dl" type="datetime-local">
    ${forTrackSel('')}
    <label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" id="f_rep" style="width:auto"> ${t('repeatW')}</label>
    <button class="btn" onclick="App.saveTask()">${t('save')}</button>`);},
@@ -2688,7 +2696,7 @@ const App={
      S.tasks.forEach(tk=>{
        const who=tmem(tk);
        const done=who.filter(m=>{const sb=subOf(m.id,tk.id);return sb&&sb.status==='done';}).length;
-       trows.push([tk.title,(sess(tk.sessionId)||{}).title||'',tk.deadline||'',tk.track||'',tk.repeat==='weekly'?'Yes':'',done,who.length-done]);
+       trows.push([tk.title,(sess(tk.sessionId)||{}).title||'',dlFmt(tk.deadline),tk.track||'',tk.repeat==='weekly'?'Yes':'',done,who.length-done]);
      });
      const wst=XLSX.utils.aoa_to_sheet(trows);
      wst['!cols']=[{wch:34},{wch:22},{wch:12},{wch:20},{wch:12},{wch:8},{wch:10}];
@@ -3223,12 +3231,53 @@ function openModal(html){
 }
 function closeModal(){document.getElementById('modalroot').innerHTML='';}
 const TRACKS=['Marketing & Content','Social Media','Graphic Design','Photography & Video','Editing & Motion'];
+/* ---- v27.2: a deadline can carry a time ('YYYY-MM-DDTHH:MM').
+   Older date-only values still work: they mean that date, no time. ---- */
+function dlHasTime(v){return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(v||''));}
+function dlDay(v){return String(v||'').slice(0,10);}
+function dlParse(v){
+  const s=String(v||'').trim();if(!s)return null;
+  if(dlHasTime(s)){const x=new Date(s);return isNaN(x.getTime())?null:x;}
+  const a=dlDay(s).split('-');if(a.length!==3)return null;
+  const x=new Date(+a[0],(+a[1])-1,+a[2]);return isNaN(x.getTime())?null:x;
+}
+function dlNotifHour(){return (S&&S.notifHour!=null)?(+S.notifHour):9;}
+/* when the deadline is actually due: a date-only deadline is due at the end of that day */
+function dlDueMs(v){const x=dlParse(v);if(!x)return null;if(!dlHasTime(v))x.setHours(23,59,59,999);return x.getTime();}
+/* the moment reminders count back from: a date-only deadline keeps the notification hour */
+function dlBaseMs(v){const x=dlParse(v);if(!x)return null;if(!dlHasTime(v))x.setHours(dlNotifHour(),0,0,0);return x.getTime();}
+/* the day-before reminder, and the deadline-day reminder */
+function dlDayBeforeMs(v){const x=dlParse(v);if(!x)return NaN;return new Date(dlDay(v)+'T'+String(dlNotifHour()).padStart(2,'0')+':00:00').getTime()-86400000;}
+function dlDayOfMs(v){const x=dlParse(v);if(!x)return NaN;return new Date(dlDay(v)+'T'+String(dlNotifHour()).padStart(2,'0')+':00:00').getTime();}
+function dlPast(v){const m=dlDueMs(v);return m!=null&&Date.now()>m;}
+function _dlp(n){return String(n).padStart(2,'0');}
+/* 'YYYY-MM-DD HH:MM' for sheets and plain text */
+function dlFmt(v){const x=dlParse(v);if(!x)return String(v||'');
+  const ymd=x.getFullYear()+'-'+_dlp(x.getMonth()+1)+'-'+_dlp(x.getDate());
+  return dlHasTime(v)?ymd+' '+_dlp(x.getHours())+':'+_dlp(x.getMinutes()):ymd;}
+/* short label for screens: '21 Nov · 14:30', or just the date when no time was set */
+function dlShow(v){const x=dlParse(v);if(!x)return String(v||'');
+  let s=x.toLocaleDateString(S&&S.lang==='ar'?'ar-EG':undefined,{day:'2-digit',month:'short'});
+  if(dlHasTime(v))s+=' · '+_dlp(x.getHours())+':'+_dlp(x.getMinutes());
+  return s;}
+/* value for a datetime-local input; a date-only value opens at the notification hour */
+function dlInput(v){const x=dlParse(v);if(!x)return '';
+  const hh=dlHasTime(v)?x.getHours():dlNotifHour(),mm=dlHasTime(v)?x.getMinutes():0;
+  return x.getFullYear()+'-'+_dlp(x.getMonth()+1)+'-'+_dlp(x.getDate())+'T'+_dlp(hh)+':'+_dlp(mm);}
 function dlInfo(dl){
   if(!dl)return '';
-  const days=dleft(dl);
-  if(days>0)return days===1?t('dOne'):`${days} ${t('daysLeft')}`;
-  if(days===0)return t('endsToday');
-  return `${-days} ${t('overdue')}`;
+  const due=dlDueMs(dl);if(due==null)return '';
+  const left=due-Date.now(),timed=dlHasTime(dl);
+  const x=dlParse(dl),clock=(timed&&x)?(' · '+_dlp(x.getHours())+':'+_dlp(x.getMinutes())):'';
+  if(left<=0){
+    const over=-left,od=Math.floor(over/86400000);
+    if(timed&&od<1)return Math.max(1,Math.floor(over/3600000))+' '+L('h late','ساعة عدت')+clock;
+    return Math.max(1,Math.round(over/86400000))+' '+t('overdue')+clock;
+  }
+  const days=Math.floor(left/86400000);
+  if(timed&&days<1)return Math.max(1,Math.round(left/3600000))+' '+L('h left','ساعة باقية')+clock;
+  if(days>=1)return (days===1?t('dOne'):`${days} ${t('daysLeft')}`)+clock;
+  return t('endsToday')+clock;
 }
 /* ---------- icon system (inline SVG, no emoji) ---------- */
 const ICO={
@@ -3478,7 +3527,7 @@ function vTasks(){
   ${S.tasks.map(tk=>{
     const done=tmem(tk).filter(m=>{const sb=subOf(m.id,tk.id);return sb&&sb.status==='done';}).length;
     const pct=tmem(tk).length?Math.round(done/tmem(tk).length*100):0;
-    const late=tk.deadline&&dleft(tk.deadline)<0&&done<tmem(tk).length;
+    const late=tk.deadline&&dlPast(tk.deadline)&&done<tmem(tk).length;
     return `<div class="row" onclick="App.go('taskDetail','${tk.id}')">
     <div class="avatar">${ic('check','ic-s')}</div>
     <div class="grow"><div class="nm">${esc(tk.title)}</div>
@@ -3924,6 +3973,11 @@ function vMore(){
     </div>
     <button class="btn" onclick="App.saveSettings()">${ic('check','ic-s')} ${t('save')}</button>
   </div>`:''}
+  <div class="card">
+   ${cardHead('bell',L('Notifications','الإشعارات'))}
+   <div class="tiny" style="margin-bottom:10px;line-height:1.7">${L('Check that a reminder really arrives while the app is closed. The test fires about a minute after you tap it.','اتأكد إن التذكير بيوصل فعلًا والتطبيق مقفول. الاختبار بيوصل بعد دقيقة تقريبًا من الضغط.')}</div>
+   <button class="btn2" style="width:100%" onclick="App.testNotif()">${ic('bell','ic-s')} ${L('Test notification','جرّب إشعار')}</button>
+  </div>
   <div class="cols">
    <div>
     <div class="card">
@@ -4280,6 +4334,15 @@ Object.assign(App,{
 });
 
 const NAVITEMS=[['dash','home','dash'],['members','users','members'],['sessions','cal','sessions'],['tasks','check','tasks'],['todo','doc','todoT'],['points','trophy','points'],['chat','chat','chatName'],['board','megaphone','board'],['more','sliders','more'],['admin','key','admin',1]];
+/* v28: the bottom bar keeps six slots. Members and Points live inside one Team tab. */
+const TBAR=[['dash','home','dash'],['team','users','teamT'],['sessions','cal','sessions'],['tasks','check','tasks'],['chat','chat','chatTab'],['more','sliders','more']];
+function navOnTab(k){
+  if(App.tab===k)return 'on';
+  if(k==='team'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='team'))return 'on';
+  if(k==='sessions'&&(App.tab==='sessionDetail'||App.tab==='scompare'))return 'on';
+  if(k==='tasks'&&App.tab==='taskDetail')return 'on';
+  return '';
+}
 function navOn(k){return (App.tab===k||(App.tab==='profile'&&k==='members')||(App.tab==='sessionDetail'&&k==='sessions')||(App.tab==='scompare'&&k==='sessions')||(App.tab==='taskDetail'&&k==='tasks'))?'on':'';}
 function updSideCloud(){
   const el=document.getElementById('sideCloud');if(!el)return;
@@ -4300,8 +4363,8 @@ function render(){
   const sn=document.getElementById('snav');
   if(sn){sn.innerHTML=items.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i)}<span>${t(l)}</span></button>`).join('');sn.style.display=_inAll?'none':'';}
   const tb=document.getElementById('tabbar');
-  const tabs=items.filter(x=>x[0]!=='board'&&x[0]!=='admin'&&x[0]!=='chat'&&x[0]!=='todo');
-  if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display=_inAll?'none':'';}
+  const tabs=TBAR;
+  if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display=_inAll?'none':'';}
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
   try{updScopeBar();}catch(e){}
@@ -4311,6 +4374,7 @@ function render(){
   if(_ss)_ss.textContent=_all?L('Whole team','التيم كله'):commName(curComm());
   if(_all&&App.tab!=='todo')html=vAll();
   else if(App.tab==='dash')html=vDash();
+  else if(App.tab==='team')html=vTeam();
   else if(App.tab==='members')html=vMembers();
   else if(App.tab==='profile')html=vProfile(App.sel);
   else if(App.tab==='sessions')html=vSessions();
@@ -4391,7 +4455,7 @@ function scheduleReminders(){
   });
   S.tasks.forEach((tk,i)=>{
     MNC.clearNotif(2000+i);
-    if(tk.deadline){const at=new Date(tk.deadline+'T'+String(S.notifHour==null?9:S.notifHour).padStart(2,'0')+':00:00').getTime()-86400000;
+    if(tk.deadline){const at=dlDayBeforeMs(tk.deadline);
       if(at>now)MNC.scheduleNotif(2000+i,at,'Enactus M&M · '+tk.title,S.lang==='ar'?'الديدلاين بكرة ⏳':'Deadline tomorrow ⏳');}
   });
 }
@@ -4427,7 +4491,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='27.1.0';
+const APP_VER='28.0.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -4652,11 +4716,11 @@ function vDashOld(){
       <button class="btn2 fix" style="padding:7px 10px" onclick="App.go('profile','${me.id}')">${ic('chev','ic-s')}</button></div>`);
     if(myDue.length)items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow">
       <div class="k">${t('dueSoon')}</div><div class="v">${esc(myDue[0].title)}</div>
-      <div class="sm">${esc(myDue[0].deadline)}${myDue.length>1?' · +'+(myDue.length-1):''}</div></div></div>`);
+      <div class="sm">${esc(dlShow(myDue[0].deadline))}${myDue.length>1?' · +'+(myDue.length-1):''}</div></div></div>`);
   }else{
     if(dueTasks.length)items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow">
       <div class="k">${t('dueSoon')}</div><div class="v">${dueTasks.length}</div>
-      <div class="sm">${esc(dueTasks[0].title)}${dueTasks[0].deadline?' · '+esc(dueTasks[0].deadline):''}</div></div></div>`);
+      <div class="sm">${esc(dueTasks[0].title)}${dueTasks[0].deadline?' · '+esc(dlShow(dueTasks[0].deadline)):''}</div></div></div>`);
     if(risk.length)items.push(`<div class="nextitem"><div class="ico">${ic('warn','ic-s')}</div><div class="grow">
       <div class="k">${t('atRiskN')}</div><div class="v">${risk.length}</div>
       <div class="sm">${risk.slice(0,3).map(m=>esc(m.name.split(' ')[0])).join(' · ')}</div></div></div>`);
@@ -4923,7 +4987,7 @@ scheduleReminders=function(){
   const now=Date.now();
   S.tasks.forEach((tk,i)=>{
     MNC.clearNotif(3000+i);
-    if(tk.deadline){const at=new Date(tk.deadline+'T'+String(S.notifHour==null?9:S.notifHour).padStart(2,'0')+':00:00').getTime();
+    if(tk.deadline){const at=dlDayOfMs(tk.deadline);
       if(at>now)MNC.scheduleNotif(3000+i,at,'Enactus M&M · '+tk.title,S.lang==='ar'?'الديدلاين النهارده ⏳':'Deadline today ⏳');}
   });
 };
@@ -5396,9 +5460,9 @@ vDash=function(){
   items.push(`<div class="nextitem"><div class="ico blue">${ic('cal','ic-s')}</div><div class="grow"><div class="k">${t('nextSessLbl')}</div><div class="v">${future?esc(future.title):t('noNext')}</div>${future?`<div class="sm">${esc(future.date)}${future.place?' · '+esc(future.place):''}${days===0?' · '+t('today'):days!==null?' · '+days+' '+t('daysTo'):''}</div>`:''}</div>${future&&canEdit()?`<button class="btn2 fix" style="padding:7px 10px" onclick="App.go('sessionDetail','${future.id}')">${ic('check','ic-s')}</button>`:''}</div>`);
   if(me){
     items.push(`<div class="nextitem"><div class="ico">${ic('star','ic-s')}</div><div class="grow"><div class="k">${t('myPoints')}</div><div class="v">${myPts.total} ${t('pts')}${myRank?' · '+t('rankNow')+' '+myRank:''}</div></div><button class="btn2 fix" style="padding:7px 10px" onclick="App.go('profile','${me.id}')">${ic('chev','ic-s')}</button></div>`);
-    if(myDue.length)items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow"><div class="k">${t('dueSoon')}</div><div class="v">${esc(myDue[0].title)}</div><div class="sm">${esc(myDue[0].deadline)}${myDue.length>1?' · +'+(myDue.length-1):''}</div></div></div>`);
+    if(myDue.length)items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow"><div class="k">${t('dueSoon')}</div><div class="v">${esc(myDue[0].title)}</div><div class="sm">${esc(dlShow(myDue[0].deadline))}${myDue.length>1?' · +'+(myDue.length-1):''}</div></div></div>`);
   }else if(dueTasks.length){
-    items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow"><div class="k">${t('dueSoon')}</div><div class="v">${esc(dueTasks[0].title)}</div><div class="sm">${esc(dueTasks[0].deadline)}${dueTasks.length>1?' · +'+(dueTasks.length-1):''}</div></div></div>`);
+    items.push(`<div class="nextitem"><div class="ico gold">${ic('clock','ic-s')}</div><div class="grow"><div class="k">${t('dueSoon')}</div><div class="v">${esc(dueTasks[0].title)}</div><div class="sm">${esc(dlShow(dueTasks[0].deadline))}${dueTasks.length>1?' · +'+(dueTasks.length-1):''}</div></div></div>`);
   }
   /* star of the month */
   const st=rk[0];const ref=sessN?S.sessions[sessN-1]:null;
@@ -5584,7 +5648,7 @@ App.gSearchRun=function(q){
   const hit=v=>String(v||'').toLowerCase().indexOf(q)>=0,out=[];
   S.members.filter(m=>hit(m.name)||hit(m.track)||hit(m.role)).slice(0,8).forEach(m=>out.push(`<div class="row" onclick="closeModal();App.go('profile','${m.id}')">${av(m)}<div class="grow"><div class="nm">${esc(m.name)}</div><div class="sm">${esc(m.track||'')}</div></div><span class="chip">${t('members')}</span></div>`));
   S.sessions.filter(x=>hit(x.title)||hit(x.place)||hit(x.date)).slice(0,5).forEach(x=>out.push(`<div class="row" onclick="closeModal();App.go('sessionDetail','${x.id}')"><div class="ico blue">${ic('cal','ic-s')}</div><div class="grow"><div class="nm">${esc(x.title)}</div><div class="sm">${esc(x.date||'')}</div></div><span class="chip">${t('sessions')}</span></div>`));
-  S.tasks.filter(x=>hit(x.title)).slice(0,5).forEach(x=>out.push(`<div class="row" onclick="closeModal();App.go('taskDetail','${x.id}')"><div class="ico gold">${ic('check','ic-s')}</div><div class="grow"><div class="nm">${esc(x.title)}</div><div class="sm">${esc(x.deadline||'')}</div></div><span class="chip">${t('tasks')}</span></div>`));
+  S.tasks.filter(x=>hit(x.title)).slice(0,5).forEach(x=>out.push(`<div class="row" onclick="closeModal();App.go('taskDetail','${x.id}')"><div class="ico gold">${ic('check','ic-s')}</div><div class="grow"><div class="nm">${esc(x.title)}</div><div class="sm">${esc(dlShow(x.deadline))}</div></div><span class="chip">${t('tasks')}</span></div>`));
   box.innerHTML=out.join('')||`<div class="empty" style="padding:18px">${L('No results','لا نتائج')}</div>`;
 };
 
@@ -7758,11 +7822,13 @@ function rollRecurring(){
     var n=0;
     (b.tasks||[]).forEach(function(tk){
       if(tk.repeat!=='weekly'||!tk.deadline)return;
-      var d=new Date(tk.deadline+'T00:00:00');
-      if(isNaN(d.getTime()))return;
+      var d=dlParse(tk.deadline);
+      if(!d)return;
+      var withTime=dlHasTime(tk.deadline);
       var guard=0;
       while(d.getTime()<today.getTime()&&guard<60){d.setDate(d.getDate()+7);guard++;}
-      if(guard){tk.deadline=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');n++;}
+      if(guard){var ymd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+        tk.deadline=withTime?ymd+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):ymd;n++;}
     });
     if(n){try{auditAdd(t('rolled'),n+' task(s)');}catch(e){}try{save();}catch(e){}}
     return n;
@@ -7805,7 +7871,7 @@ function dueSoon(){
       if(!tk.deadline)return;
       if(mid&&!_who271(tk,b).some(function(m){return m.id===mid;}))return;
       if(_done271(tk,mid,b))return;
-      var d=new Date(tk.deadline+'T00:00:00');if(isNaN(d.getTime()))return;
+      var d=new Date(dlDay(tk.deadline)+'T00:00:00');if(isNaN(d.getTime()))return;
       var diff=Math.round((d.getTime()-today.getTime())/86400000);
       if(diff<0)out.push({title:tk.title,when:L('overdue','متأخر')+' '+(-diff)+L('d','ي')});
       else if(diff===0)out.push({title:tk.title,when:L('due today','ميعاده النهاردة')});
@@ -8113,13 +8179,13 @@ function vTodo(){
       }
       var x=it.x;
       var late=false;
-      try{late=!!x.deadline&&x.status!=='done'&&new Date(x.deadline+'T00:00:00').getTime()<new Date(new Date().setHours(0,0,0,0)).getTime();}catch(e){}
+      try{late=!!x.deadline&&x.status!=='done'&&dlPast(x.deadline);}catch(e){}
       return divider+'<div class="card" style="margin:0 0 8px;cursor:pointer" onclick="App.todoSheet(\''+x.id+'\')">'+
         '<div style="display:flex;gap:10px;align-items:flex-start">'+
         '<div style="flex:1;min-width:0">'+
         '<div style="font-size:14px;font-weight:600;line-height:1.45">'+esc(x.title)+'</div>'+
         '<div class="tiny" style="margin-top:4px;opacity:.85">'+
-          (x.deadline?esc(x.deadline):L('no deadline','من غير ديدلاين'))+
+          (x.deadline?esc(dlShow(x.deadline)):L('no deadline','من غير ديدلاين'))+
           ' · '+t('todoBy')+' '+esc(x.by||x.head||'—')+
           (x.head&&(x.by||'')!==x.head?' · '+t('todoFor')+' '+esc(x.head):'')+
           (showComm?' · '+esc(commShort(it.k)):'')+
@@ -8145,7 +8211,7 @@ App.addTodo=function(){
   todoAll().forEach(function(it){if(it.x.head&&heads.indexOf(it.x.head)<0)heads.push(it.x.head);});
   var html='<h3>'+t('todoNew')+'</h3>'+
    '<label>'+t('title')+'</label><input id="td_title">'+
-   '<label>'+t('todoDeadline')+'</label><input id="td_dl2" type="date">';
+   '<label>'+t('todoDeadline')+'</label><input id="td_dl2" type="datetime-local">';
   if(top){
     html+='<label>'+t('todoComm')+'</label><select id="td_comm">'+COMMS.map(function(c){
       return '<option value="'+c.k+'"'+(c.k===k0?' selected':'')+'>'+esc(L(c.en,c.ar))+'</option>';
@@ -8184,7 +8250,7 @@ App.todoSheet=function(id){
   var canE=todoCanEdit(k,x),canN=todoCanNote(k),canS=todoCanStatus(k,x);
   var html='<h3>'+esc(x.title)+'</h3>'+
    '<div class="tiny" style="margin-bottom:10px">'+t('todoBy')+' '+esc(x.by||x.head||'—')+
-     (x.head?' · '+t('todoFor')+' '+esc(x.head):'')+' · '+(x.deadline?esc(x.deadline):L('no deadline','من غير ديدلاين'))+
+     (x.head?' · '+t('todoFor')+' '+esc(x.head):'')+' · '+(x.deadline?esc(dlShow(x.deadline)):L('no deadline','من غير ديدلاين'))+
      (seesAll()?' · '+esc(commShort(k)):'')+remindTxt(x)+'</div>';
   if(canS){
     html+='<label>'+t('todoStatus')+'</label><div class="seg" style="flex-wrap:wrap">'+
@@ -8195,7 +8261,7 @@ App.todoSheet=function(id){
     html+='<div style="margin-bottom:6px">'+todoChip(x.status)+'</div>';
   }
   if(canE){
-    html+='<label style="margin-top:12px">'+t('todoDeadline')+'</label><input id="td_dl" type="date" value="'+(x.deadline||'')+'">'+
+    html+='<label style="margin-top:12px">'+t('todoDeadline')+'</label><input id="td_dl" type="datetime-local" value="'+dlInput(x.deadline)+'">'+
       '<button class="btn2" style="width:100%;margin-top:8px" onclick="App.saveTodoDeadline(\''+id+'\')">'+t('save')+'</button>';
   }
   var notes=x.notes||[];
@@ -8249,7 +8315,7 @@ function remindAt(item){
   try{
     if(!item||!item.deadline||!item.at)return 0;
     var hour=(S.notifHour==null?9:S.notifHour);
-    var dl=new Date(item.deadline+'T'+String(hour).padStart(2,'0')+':00:00').getTime();
+    var dl=dlBaseMs(item.deadline);
     if(isNaN(dl))return 0;
     var start=+item.at;
     var dur=dl-start;
@@ -8315,7 +8381,7 @@ try{Object.assign(App,window.__appHack||{});}catch(e){}
    with the newest change when it is newer than this build.
    The full history is inside the app, newest first.
    ============================================================ */
-const CHANGELOG=[{"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
+const CHANGELOG=[{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
 
 /* modals must sit above the sign-in gate */
 (function(){try{var st=document.createElement('style');st.textContent='#modalroot{position:relative;z-index:120}.modal{z-index:120}';document.head.appendChild(st);}catch(e){}})();
@@ -8384,6 +8450,659 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
       if(/^v\d+(\.\d+)*$/.test((d.textContent||'').trim()))d.textContent='v'+APP_VER;
     });
   }catch(e){}
+})();
+</script>
+<script>
+/* ============================================================
+   v27.2 - deadline with a time, and a test notification
+   ============================================================ */
+(function(){
+  if(typeof App==='undefined')return;
+  App.testNotif=function(){
+    var title=L('Test notification','جرّب إشعار');
+    var noShell=L('Test reminders only work inside the installed app. Open the app on the phone and tap this again.','الإشعار التجريبي بيشتغل من التطبيق بس. افتح التطبيق على الموبايل واضغط عليه تاني.');
+    var closeBtn='<div class="btnrow" style="margin-top:12px"><button class="btn2" onclick="closeModal()">'+L('Close','قفل')+'</button></div>';
+    if(!(window.MNC&&MNC.scheduleNotif)){
+      openModal('<h3>'+title+'</h3><div class="sm" style="line-height:1.9">'+noShell+'</div>'+closeBtn);
+      return;
+    }
+    var at=Date.now()+60000;
+    try{
+      MNC.scheduleNotif(9001,at,'Enactus M&M · '+L('Test reminder','تذكير تجريبي'),
+        L('If this reached you while the app was closed, reminders work.','لو الإشعار ده وصلك والتطبيق مقفول، يبقى التذكيرات شغالة.'));
+    }catch(e){
+      openModal('<h3>'+title+'</h3><div class="sm" style="line-height:1.9">'+noShell+'</div>'+closeBtn);
+      return;
+    }
+    var d=new Date(at),p2=function(n){return String(n).padStart(2,'0');};
+    var hm=p2(d.getHours())+':'+p2(d.getMinutes());
+    openModal('<h3>'+title+'</h3>'+
+      '<div class="sm" style="line-height:1.9">'+L('A test reminder is set for '+hm+'. Close the app completely (swipe it out of the open apps) and wait for it.','التذكير التجريبي اتحجز الساعة '+hm+'. اقفل التطبيق خالص (اسحبه من قايمة التطبيقات) واستناه.')+'</div>'+
+      '<div class="tiny" style="margin-top:8px;opacity:.8">'+L('If nothing arrives, make sure notifications are allowed for the app.','لو مفيش حاجة وصلت، اتأكد إن إذن الإشعارات مسموح للتطبيق.')+'</div>'+
+      closeBtn);
+  };
+  try{var gv=document.getElementById('g_ver');if(gv)gv.textContent='v'+APP_VER;}catch(e){}
+  try{App._foldOpen=App._foldOpen||{};App._foldOpen['Notifications']=true;App._foldOpen['الإشعارات']=true;}catch(e){}
+})();
+</script>
+<script>
+/* ============================================================
+   v28 — chat batch
+   swipe to reply · long-press to delete · reactions · TASK messages
+   and one Team tab instead of separate Members and Points tabs.
+   ============================================================ */
+(function(){
+  if(typeof App==='undefined')return;
+
+  /* ---------- styles ---------- */
+  var st=document.createElement('style');
+  st.textContent=[
+   '.cmsg{max-width:82%;background:none;border:0;padding:0;border-radius:0;position:relative;touch-action:pan-y}',
+   '.cmsg .cinner{border-radius:16px;padding:8px 12px;background:var(--surface2);border:1px solid var(--line);transition:transform .16s ease;will-change:transform}',
+   '.cmsg.them .cinner{border-bottom-left-radius:6px}',
+   '.cmsg.mine .cinner{background:rgba(254,187,20,.16);border-color:rgba(254,187,20,.35);border-bottom-right-radius:6px}',
+   '.cmsg.pend .cinner{opacity:.6}',
+   '.cmsg .cswipe{position:absolute;top:0;bottom:0;inset-inline-start:-28px;width:24px;display:flex;align-items:center;justify-content:center;color:var(--accent);opacity:0;transition:opacity .12s}',
+   '.cmsg.sw .cswipe{opacity:1}',
+   '.creply{display:flex;gap:7px;align-items:stretch;background:rgba(0,0,0,.22);border-radius:10px;padding:5px 8px;margin-bottom:6px;cursor:pointer}',
+   '.crbar{width:3px;border-radius:2px;background:var(--accent);flex:none}',
+   '.crbody{font-size:11.5px;color:var(--mut);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}',
+   '.creacts{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}',
+   '.creact{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1;padding:3px 7px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--txt);cursor:pointer}',
+   '.creact.on{border-color:var(--accent);background:rgba(254,187,20,.2)}',
+   '.creact span{font-size:10.5px;color:var(--mut)}',
+   '.ctask{margin-top:7px;border-top:1px dashed rgba(255,255,255,.18);padding-top:6px;font-size:11.5px;line-height:1.65}',
+   '.ctask a{color:var(--accent);text-decoration:none;font-weight:700;cursor:pointer}',
+   '.mchip{color:#6fb6ff;font-weight:800;text-decoration:none;cursor:pointer}',
+   '.tchip{display:inline-block;background:rgba(111,182,255,.2);border:1px solid rgba(111,182,255,.55);color:#bfe1ff;border-radius:8px;padding:0 7px;margin:0 2px;font-size:11px;font-weight:900;letter-spacing:.6px;line-height:1.7;vertical-align:1px}',
+   '.ctask .mchip{display:inline-block;background:rgba(111,182,255,.16);border:1px solid rgba(111,182,255,.45);color:#a8d4ff;border-radius:99px;padding:2px 9px;margin:3px 4px 0 0;font-size:11.5px;font-weight:700;line-height:1.6}',
+   '.cmention{position:fixed;z-index:60;left:12px;right:12px;max-height:44vh;overflow:auto;background:rgba(9,29,50,.99);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.5)}',
+   '.mitem{display:flex;align-items:center;gap:9px;width:100%;text-align:start;background:none;border:0;color:var(--txt);font:inherit;font-size:14px;padding:8px;border-radius:10px;cursor:pointer}',
+   '.mitem:active{background:rgba(255,255,255,.09)}',
+   '.mava{width:26px;height:26px;border-radius:50%;background:rgba(254,187,20,.2);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}',
+   '.creplybar{position:fixed;inset-inline:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:33;display:flex;gap:8px;align-items:center;padding:7px 12px;background:rgba(9,29,50,.98);border-top:1px solid var(--line)}',
+   '.creplybar .crbody{flex:1;color:var(--txt);font-size:12px}',
+   '.creplybar .x{background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer;padding:2px 6px}',
+   '.cact{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}',
+   '.cact button{font-size:21px;line-height:1;padding:7px 10px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.06);cursor:pointer}',
+   '.cact button.on{border-color:var(--accent);background:rgba(254,187,20,.2)}',
+   '.clist{padding-bottom:160px}',
+   '.cbar{bottom:calc(var(--tabh,0px) + env(safe-area-inset-bottom))!important;z-index:30!important}',
+   '.creplybar{bottom:calc(var(--tabh,0px) + 62px + env(safe-area-inset-bottom))!important}',
+   '.cflash{animation:cflash 1.1s ease}',
+   '@keyframes cflash{0%{box-shadow:0 0 0 3px rgba(254,187,20,.8)}100%{box-shadow:0 0 0 3px rgba(254,187,20,0)}}'
+  ].join('');
+  document.head.appendChild(st);
+
+  /* ---------- tab labels ---------- */
+  Object.assign(T.en,{teamT:'Team',chatTab:'Chat'});
+  Object.assign(T.ar,{teamT:'التيم',chatTab:'الشات'});
+
+  /* ---------- team tab ---------- */
+  window.vTeam=function(){
+    var v=(App._team==='points')?'points':'members';
+    var seg='<div class="seg" style="margin-bottom:10px">'+
+      '<button class="pill '+(v==='members'?'on':'')+'" onclick="App.setTeam(\'members\')">'+L('Members','الأعضاء')+'</button>'+
+      '<button class="pill '+(v==='points'?'on':'')+'" onclick="App.setTeam(\'points\')">'+L('Leaderboard','الترتيب')+'</button>'+
+      '</div>';
+    var inner=(v==='points')?vPoints():vMembers();
+    return '<div class="teamwrap">'+seg+inner+'</div>';
+  };
+  App.setTeam=function(v){App._team=(v==='points')?'points':'members';render();};
+
+  /* ---------- chat: state ---------- */
+  var REACTS=['❤️','😂','😢','👍','🔥','😮'];
+  CH.reply=null;CH.cap=true;
+
+  function findMsg(id){
+    var a=chatMsgs(chatRoom());
+    for(var i=0;i<a.length;i++){if(String(a[i].id)===String(id))return a[i];}
+    return null;
+  }
+  function quoteText(m){
+    if(!m)return '';
+    var b=String(m.body||'').replace(/\r/g,' ').replace(/\n+/g,' ');
+    return (m.name?m.name+': ':'')+b;
+  }
+  function reactAgg(m){
+    var r=(m&&m.reactions)||{},out={},k;
+    for(k in r){if(r[k])out[r[k]]=(out[r[k]]||0)+1;}
+    return out;
+  }
+  function findTaskAny(id){
+    try{
+      var ks=Object.keys(S.__c||{});
+      for(var i=0;i<ks.length;i++){
+        var ts=(S.__c[ks[i]]||{}).tasks||[];
+        for(var j=0;j<ts.length;j++){if(String(ts[j].id)===String(id))return ts[j];}
+      }
+    }catch(e){}
+    return null;
+  }
+  function taskMsgInfo(m){
+    try{
+      var b=_b271();if(!b||!Array.isArray(b.taskmsg))return null;
+      for(var i=b.taskmsg.length-1;i>=0;i--){if(String(b.taskmsg[i].id)===String(m.id))return b.taskmsg[i];}
+    }catch(e){}
+    return null;
+  }
+
+  /* ---------- chat: mentions ---------- */
+  function mentionTargets(){
+    var box=(S.__c||{})[homeComm()]||{};
+    var list=(box.members&&box.members.length?box.members:(S.members||[]));
+    var out=[],seen={};
+    (S.members||[]).concat(list).forEach(function(m){
+      if(m&&m.id&&!seen[m.id]){seen[m.id]=1;out.push(m);}
+    });
+    return out;
+  }
+  function renderBody(body){
+    var txt=esc(String(body||''));
+    var ms=mentionTargets();
+    var names=ms.map(function(m){return String(m.name||'');}).filter(Boolean)
+      .sort(function(a,b){return b.length-a.length;});
+    names.forEach(function(n){
+      var rx=new RegExp('@'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w\\u0600-\\u06FF])','g');
+      txt=txt.replace(rx,function(){return '\u0001'+encodeURIComponent(n)+'\u0002';});
+    });
+    txt=txt.replace(/@(All|all|everyone|الكل)(?![\w\u0600-\u06FF])/g,'\u0003');
+    txt=txt.replace(/\u0001([^\u0002]*)\u0002/g,function(_,enc){
+      var n=decodeURIComponent(enc);
+      var hit=ms.filter(function(x){return String(x.name||'')===n;})[0];
+      return '<a class="mchip" onclick="event.stopPropagation();App.go(\'profile\',\''+esc(hit?hit.id:'')+'\')">@'+esc(n)+'</a>';
+    });
+    txt=txt.replace(/\u0003/g,'<a class="mchip" onclick="event.stopPropagation();App.go(\'team\')">@All</a>');
+    return txt.replace(/^TASK(?=\s|$)/,'<span class="tchip">TASK</span>');
+  }
+  function closeMention(){var p=document.getElementById('cmention');if(p)p.remove();}
+  function mentionQuery(inp){
+    var v=inp.value||'',pos=(inp.selectionStart==null?v.length:inp.selectionStart);
+    var m=v.slice(0,pos).match(/(^|\s)@([^\s@]*)$/);
+    return m?{start:pos-m[2].length-1,q:m[2],pos:pos}:null;
+  }
+  function showMention(inp){
+    var st=mentionQuery(inp);
+    if(!st){closeMention();return;}
+    var q=normName(st.q);
+    var ms=mentionTargets().filter(function(m){return !q||normName(m.name).indexOf(q)>=0;}).slice(0,40);
+    var rows=ms.map(function(m){
+      return '<button class="mitem" onmousedown="event.preventDefault()" onclick="Chat.pickMention(\''+esc(String(m.id))+'\')">'+
+        '<span class="mava">'+esc(String(m.name||'?')[0])+'</span>'+esc(m.name)+'</button>';
+    }).join('');
+    if(!q||'all'.indexOf(q)>=0||'الكل'.indexOf(st.q)>=0)
+      rows='<button class="mitem" onmousedown="event.preventDefault()" onclick="Chat.pickMention(\'__all\')"><span class="mava">◎</span>'+L('All (whole team)','الكل (التيم كله)')+'</button>'+rows;
+    if(!q||'task'.indexOf(q)>=0||'تاسك'.indexOf(st.q)>=0)
+      rows=rows+'<button class="mitem" onmousedown="event.preventDefault()" onclick="Chat.pickMention(\'__task\')"><span class="mava" style="background:rgba(111,182,255,.2);color:#bfe1ff">T</span>'+L('TASK · turn this message into tasks','TASK · حوّل الرسالة دي لتاسكات')+'</button>';
+    if(!rows){closeMention();return;}
+    var el=document.getElementById('cmention');
+    if(!el){el=document.createElement('div');el.id='cmention';el.className='cmention';document.body.appendChild(el);}
+    el.innerHTML=rows;
+    var r=inp.getBoundingClientRect();
+    el.style.bottom=Math.max(8,window.innerHeight-r.top+8)+'px';
+  }
+  Chat.pickMention=function(id){
+    var inp=document.getElementById('chat_in');if(!inp)return;
+    var st=mentionQuery(inp);if(!st){closeMention();return;}
+    var v=inp.value||'';
+    if(id==='__task'){
+      var rest=(v.slice(0,st.start)+v.slice(st.pos)).replace(/^\s+/,'');
+      if(!/^TASK(\s|$)/.test(rest))rest='TASK '+rest;
+      inp.value=rest;
+      try{inp.focus();inp.setSelectionRange(rest.length,rest.length);}catch(e){}
+      try{Chat.draft(inp.value);}catch(e){}
+      closeMention();return;
+    }
+    var name=(id==='__all')?'All':((member(id)||{}).name||'');
+    if(!name){closeMention();return;}
+    inp.value=v.slice(0,st.start)+'@'+name+' '+v.slice(st.pos);
+    var caret=st.start+name.length+2;
+    try{inp.focus();inp.setSelectionRange(caret,caret);}catch(e){}
+    try{Chat.draft(inp.value);}catch(e){}
+    closeMention();
+  };
+  document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='chat_in')showMention(t);},true);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.closest&&(t.closest('#cmention')||t.closest('#chat_in')))return;
+    closeMention();
+  },true);
+
+  /* ---------- chat: bubble ---------- */
+  chatBubble=function(m){
+    var mine=!!(m.member_id&&Cloud.mid&&m.member_id===Cloud.mid);
+    var id=String(m.id);
+    var q=m.reply_to?findMsg(m.reply_to):null;
+    var quote=m.reply_to?('<div class="creply" onclick="event.stopPropagation();Chat.jump(\''+esc(String(q?q.id:''))+'\')">'+
+      '<div class="crbar"></div><div class="crbody">'+esc(q?quoteText(q).slice(0,120):L('Original message','الرسالة الأصلية'))+'</div></div>'):'';
+    var agg=reactAgg(m),keys=Object.keys(agg),myRe=(m.reactions||{})[Cloud.mid]||'';
+    var reacts=keys.length?('<div class="creacts">'+keys.map(function(e){
+      return '<button class="creact'+(e===myRe?' on':'')+'" onclick="event.stopPropagation();Chat.react(\''+esc(id)+'\',\''+e+'\')">'+e+'<span>'+agg[e]+'</span></button>';
+    }).join('')+'</div>'):'';
+    return '<div class="cmsg '+(mine?'mine':'them')+(m.pending?' pend':'')+'" data-id="'+esc(id)+'">'+
+      '<div class="cswipe">'+ic('back','ic-s')+'</div>'+
+      '<div class="cinner">'+
+      (mine?'':'<div class="cwho">'+esc(m.name||'—')+'</div>')+
+      quote+
+      '<div class="cbody">'+renderBody(m.body)+'</div>'+
+      reacts+taskBlock(m)+
+      '<div class="ctime">'+esc(chatTime(m.created_at))+(m.pending?' · …':'')+'</div>'+
+      '</div></div>';
+  };
+
+  /* ---------- chat: list ---------- */
+  chatListHtml=function(c){
+    var a=chatMsgs(c).filter(function(m){return !m.deleted;});
+    if(!a.length)return '<div class="cempty">'+ic('chat')+'<div>'+L('No messages yet. Say hi.','مفيش رسايل لسه. ابدأ الكلام.')+'</div></div>';
+    var out='',lastDay='';
+    a.forEach(function(m){
+      var d=chatDayLabel(m.created_at);
+      if(d!==lastDay){out+='<div class="cday">'+esc(d)+'</div>';lastDay=d;}
+      out+=chatBubble(m);
+    });
+    return out;
+  };
+
+  /* ---------- chat: reply bar + wiring ---------- */
+  function paintReplyBar(){
+    var bar=document.getElementById('chat_reply');
+    if(!CH.reply||!document.getElementById('chatlist')){if(bar)bar.remove();return;}
+    if(!bar){
+      bar=document.createElement('div');bar.id='chat_reply';bar.className='creplybar';
+      var cb=document.querySelector('.cbar');
+      if(cb&&cb.parentNode)cb.parentNode.insertBefore(bar,cb);else document.body.appendChild(bar);
+    }
+    bar.innerHTML='<div class="crbar"></div><div class="crbody">'+esc(quoteText(CH.reply).slice(0,140))+'</div>'+
+      '<button class="x" onclick="Chat.cancelReply()" aria-label="cancel">✕</button>';
+  }
+  function wireChat(){
+    var list=document.getElementById('chatlist');if(!list)return;
+    if(!list._ctx){list._ctx=1;list.addEventListener('contextmenu',function(e){if(e.target.closest('.cmsg'))e.preventDefault();});}
+    Array.prototype.forEach.call(list.querySelectorAll('.cmsg[data-id]'),function(el){
+      if(el._w)return;el._w=1;
+      var inner=el.querySelector('.cinner');if(!inner)return;
+      var sx=0,sy=0,dx=0,dragging=false,decided=false,lp=null;
+      function stopLp(){if(lp){clearTimeout(lp);lp=null;}}
+      function reset(){inner.style.transform='';el.classList.remove('sw');dragging=false;dx=0;}
+      el.addEventListener('touchstart',function(e){
+        var t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;dragging=false;decided=false;
+        stopLp();lp=setTimeout(function(){lp=null;if(!decided)Chat.act(el.getAttribute('data-id'));},520);
+      },{passive:true});
+      el.addEventListener('touchmove',function(e){
+        var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
+        if(!decided){
+          if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.3){decided=true;dragging=true;stopLp();}
+          else if(Math.abs(my)>8){decided=true;stopLp();}
+        }
+        if(dragging){
+          dx=Math.max(-84,Math.min(84,mx));
+          inner.style.transform='translateX('+dx+'px)';
+          el.classList.toggle('sw',Math.abs(dx)>22);
+        }
+      },{passive:true});
+      el.addEventListener('touchend',function(){
+        stopLp();
+        if(dragging&&Math.abs(dx)>44){var id=el.getAttribute('data-id');reset();Chat.startReply(id);}
+        else reset();
+      },{passive:true});
+      el.addEventListener('touchcancel',function(){stopLp();reset();},{passive:true});
+      el.addEventListener('contextmenu',function(e){e.preventDefault();Chat.act(el.getAttribute('data-id'));});
+    });
+  }
+  function layoutChatBars(){
+    try{
+      var tb=document.getElementById('tabbar');
+      var h=0;
+      if(tb){var cs=getComputedStyle(tb);if(cs.display!=='none'){var rr=tb.getBoundingClientRect();h=Math.round(rr.height)||0;}}
+      document.documentElement.style.setProperty('--tabh',h+'px');
+    }catch(e){}
+  }
+  var _chatPaint=chatPaint;
+  chatPaint=function(){_chatPaint.apply(this,arguments);try{layoutChatBars();paintReplyBar();wireChat();}catch(e){}};
+  window.addEventListener('resize',function(){try{layoutChatBars();paintReplyBar();}catch(e){}});
+
+  /* ---------- chat: actions ---------- */
+  Chat.startReply=function(id){
+    var m=findMsg(id);if(!m)return;
+    CH.reply=m;paintReplyBar();
+    var el=document.getElementById('chat_in');if(el)try{el.focus();}catch(e){}
+  };
+  Chat.cancelReply=function(){CH.reply=null;paintReplyBar();};
+  Chat.jump=function(id){
+    if(!id)return;
+    var el=document.querySelector('.cmsg[data-id="'+String(id).replace(/"/g,'')+'"]');
+    if(!el){toast(L('The original message is not loaded here','الرسالة الأصلية مش محمّلة هنا'));return;}
+    try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){el.scrollIntoView();}
+    el.classList.remove('cflash');void el.offsetWidth;el.classList.add('cflash');
+  };
+  Chat.act=function(id){
+    var m=findMsg(id);if(!m||m.pending)return;
+    var mine=!!(m.member_id&&Cloud.mid&&m.member_id===Cloud.mid);
+    var canDel=mine||isAdmin()||isHead();
+    var cur=(m.reactions||{})[Cloud.mid]||'';
+    var html='<h3>'+L('Message','رسالة')+'</h3>'+
+      '<div class="tiny" style="margin:-4px 0 10px;line-height:1.6;opacity:.85">'+esc(quoteText(m).slice(0,90))+'</div>'+
+      '<div class="cact">'+REACTS.map(function(e){
+        return '<button class="'+(e===cur?'on':'')+'" onclick="Chat.react(\''+esc(String(m.id))+'\',\''+e+'\')">'+e+'</button>';
+      }).join('')+'</div>'+
+      '<button class="btn2" style="width:100%;margin-bottom:8px" onclick="closeModal();Chat.startReply(\''+esc(String(m.id))+'\')">'+ic('back','ic-s')+' '+L('Reply','رد')+'</button>'+
+      (canDel?'<button class="btn2 danger" style="width:100%;margin-bottom:8px" onclick="Chat.askDel(\''+esc(String(m.id))+'\')">'+ic('trash','ic-s')+' '+L('Delete message','امسح الرسالة')+'</button>':'')+
+      '<button class="btn2" style="width:100%" onclick="closeModal()">'+L('Cancel','إلغاء')+'</button>';
+    openModal(html);
+  };
+  function needSql(){
+    openModal('<h3>'+L('One quick update needed','محتاج تحديث صغير')+'</h3>'+
+      '<div class="sm" style="line-height:1.8">'+L('Replies, deleting and reactions need one SQL block run once in Supabase. Messages still send without it.','الرد والمسح والتفاعلات محتاجين بلوك SQL يتشغل مرة واحدة في Supabase. الرسايل بتتبعت عادي من غيره.')+'</div>'+
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="App.showChatSetup()">'+ic('doc','ic-s')+' '+L('Show the SQL','اعرض الـ SQL')+'</button>'+
+      '<button class="btn2" onclick="closeModal()">'+L('Close','قفل')+'</button></div>');
+  }
+  Chat.react=async function(id,emoji){
+    var m=findMsg(id);if(!m)return;
+    closeModal();
+    if(!Cloud.token()){toast(L('Sign in first','سجل دخول الأول'));return;}
+    var prev=JSON.parse(JSON.stringify(m.reactions||{}));
+    var cur=prev[Cloud.mid]||'';
+    var next=JSON.parse(JSON.stringify(prev));
+    if(cur===emoji)delete next[Cloud.mid];else next[Cloud.mid]=emoji;
+    m.reactions=next;chatPaint();
+    var r=await Cloud.rpc('mnc_chat_react',{tok:Cloud.token(),id:Number(id),emoji:(cur===emoji?'':emoji)});
+    if(r.error||!r.data||!r.data.ok){
+      m.reactions=prev;chatPaint();
+      if(r.code==='PGRST202'||/schema cache|does not exist|function/i.test(String(r.error||'')))needSql();
+      else toast(L('Reaction not saved','التفاعل ماحصلش'));
+      return;
+    }
+    if(r.data.reactions)m.reactions=r.data.reactions;
+    chatSaveCache(chatRoom(),chatMsgs(chatRoom()));chatPaint();
+    try{RT.broadcast('chat',{comm:chatRoom()});}catch(e){}
+  };
+  Chat.askDel=function(id){
+    var m=findMsg(id);if(!m)return;
+    openModal('<h3>'+L('Delete this message?','امسح الرسالة دي؟')+'</h3>'+
+      '<div class="tiny" style="margin:-4px 0 10px;line-height:1.6;opacity:.85">'+esc(quoteText(m).slice(0,90))+'</div>'+
+      '<div class="sm" style="line-height:1.8">'+L('It disappears for everyone in this room.','هتختفي عند كل اللي في الغرفة.')+'</div>'+
+      '<div class="btnrow" style="margin-top:12px"><button class="btn" style="background:var(--red);color:#fff" onclick="Chat.del(\''+esc(String(m.id))+'\')">'+L('Delete','امسح')+'</button>'+
+      '<button class="btn2" onclick="closeModal()">'+L('Cancel','إلغاء')+'</button></div>');
+  };
+  Chat.del=async function(id){
+    var m=findMsg(id);if(!m)return;
+    closeModal();
+    if(!Cloud.token()){toast(L('Sign in first','سجل دخول الأول'));return;}
+    var r=await Cloud.rpc('mnc_chat_del',{tok:Cloud.token(),id:Number(id)});
+    if(r.error||!r.data||!r.data.ok){
+      if(r.code==='PGRST202'||/schema cache|does not exist|function/i.test(String(r.error||'')))needSql();
+      else toast(L('Not deleted','ماتمسحتش'));
+      return;
+    }
+    var c=chatRoom();
+    CH.msgs[c]=chatMsgs(c).filter(function(x){return String(x.id)!==String(id);});
+    chatSaveCache(c,CH.msgs[c]);chatPaint();
+    try{RT.broadcast('chat',{comm:c});}catch(e){}
+  };
+
+  /* ---------- chat: send, with reply and TASK ---------- */
+  async function chatSendV28(){
+    var c=chatRoom(),el=document.getElementById('chat_in');
+    if(!el)return;
+    var b=(el.value||'').trim();
+    if(!b)return;
+    if(!Cloud.token()){toast(L('Sign in to send messages','سجل دخول عشان تبعت رسايل'));return;}
+    el.value='';chatDraftSave(c,'');closeMention();
+    var reply=(CH.reply&&CH.reply.id!=null)?CH.reply.id:null;
+    var snap=CH.reply;CH.reply=null;paintReplyBar();
+    var tmp={id:'t'+Date.now(),pending:true,member_id:Cloud.mid,name:Cloud.user||'',body:b,created_at:new Date().toISOString(),reply_to:reply,reactions:{}};
+    chatMsgs(c).push(tmp);chatPaint();
+    var r=await Cloud.rpc('mnc_chat_send',{tok:Cloud.token(),comm:c,body:b,reply_to:reply});
+    if(r.error&&reply!=null&&(r.code==='PGRST202'||/schema cache|does not exist|function/i.test(String(r.error||'')))){
+      r=await Cloud.rpc('mnc_chat_send',{tok:Cloud.token(),comm:c,body:b});
+      if(!r.error&&r.data&&r.data.ok)CH.cap=false;
+    }
+    CH.msgs[c]=chatMsgs(c).filter(function(m){return m.id!==tmp.id;});
+    if(r.error||!r.data||!r.data.ok){
+      var e2=document.getElementById('chat_in');
+      if(e2&&!e2.value)e2.value=b;
+      CH.err=(r.code==='PGRST202')?'setup':((r.data&&r.data.err)||'send');
+      CH.reply=snap;paintReplyBar();
+      toast(L('Message not sent','الرسالة مابعتتش'));
+      chatPaint();return;
+    }
+    var msg=r.data.msg||{};
+    chatMsgs(c).push(msg);
+    chatSaveCache(c,chatMsgs(c));
+    if(/^\s*TASK(\s|$)/.test(b)){try{taskFromMsg(msg.id,b,c);}catch(e){}}
+    try{RT.broadcast('chat',{comm:c});}catch(e){}
+    chatPaint();
+  }
+  chatSend=chatSendV28;
+
+  /* ---------- TASK messages ---------- */
+  function parseByDate(s){
+    s=String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+    if(!s)return '';
+    var now=new Date(),p=function(n){return String(n).padStart(2,'0');};
+    var ymd=function(d){return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());};
+    var iso=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[t ](\d{1,2}):(\d{2}))?/);
+    if(iso){var d=new Date(+iso[1],+iso[2]-1,+iso[3],iso[4]?+iso[4]:9,iso[5]?+iso[5]:0);
+      return iso[4]?(ymd(d)+'T'+p(d.getHours())+':'+p(d.getMinutes())):ymd(d);}
+    var dm=s.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);
+    if(dm){var yy=dm[3]?(+dm[3]<100?2000+ +dm[3]:+dm[3]):now.getFullYear();
+      return ymd(new Date(yy,+dm[2]-1,+dm[1],9,0));}
+    if(/^(today|النهاردة|النهارده)$/.test(s))return ymd(now);
+    if(/^(tomorrow|بكرة|بكره)$/.test(s)){var d3=new Date();d3.setDate(d3.getDate()+1);return ymd(d3);}
+    var wd=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    if(wd.indexOf(s)>=0){var t4=new Date();var diff=(wd.indexOf(s)-t4.getDay()+7)%7||7;t4.setDate(t4.getDate()+diff);return ymd(t4);}
+    var tm=s.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
+    if(tm){
+      var h=+tm[1],mi=tm[2]?+tm[2]:0;
+      if(tm[3]==='pm'&&h<12)h+=12;
+      if(tm[3]==='am'&&h===12)h=0;
+      if(h>23||mi>59)return '';
+      var d5=new Date();d5.setHours(h,mi,0,0);
+      if(d5.getTime()<Date.now())d5.setDate(d5.getDate()+1);
+      return ymd(d5)+'T'+p(d5.getHours())+':'+p(d5.getMinutes());
+    }
+    return '';
+  }
+  function taskMsgParse(body){
+    var lines=String(body||'').replace(/\r/g,'').split('\n');
+    var head=lines.shift()||'';
+    var names=[];
+    head.replace(/^\s*TASK/,'').split('@').slice(1).forEach(function(seg){
+      var nm=seg.trim().replace(/\s+/g,' ');
+      if(nm)names.push(nm);
+    });
+    var items=[];
+    lines.forEach(function(ln){
+      var m=ln.match(/^\s*(?:[-*•]|\d+[.)])\s*(.+)$/);
+      if(!m)return;
+      var txt=m[1].trim();if(!txt)return;
+      var dl='';
+      var bm=txt.match(/\s+by\s+(.+)$/i);
+      if(bm){var d=parseByDate(bm[1]);if(d){dl=d;txt=txt.slice(0,txt.length-bm[0].length).trim();}}
+      if(txt)items.push({title:txt,deadline:dl});
+    });
+    var all=false;
+    names=names.filter(function(n){
+      if(/^(all|everyone|everybody|الكل|كل التيم)$/i.test(n)){all=true;return false;}
+      return true;
+    });
+    return {names:names,items:items,all:all};
+  }
+  function matchMembers(names,box){
+    var ms=(box&&box.members)||[],ids=[],miss=[];
+    names.forEach(function(n){
+      var q=normName(n),hit=null;
+      hit=ms.filter(function(m){return normName(m.name)===q;})[0]||
+          ms.filter(function(m){return normName(m.name).split(' ')[0]===q;})[0]||
+          ms.filter(function(m){return normName(m.name).indexOf(q)>=0;})[0]||null;
+      if(hit){if(ids.indexOf(hit.id)<0)ids.push(hit.id);}else miss.push(n);
+    });
+    return {ids:ids,miss:miss};
+  }
+  function taskFromMsg(msgId,body,roomKey){
+    var k=(!roomKey||roomKey==='team')?homeComm():roomKey;
+    var box=(S.__c||{})[k];if(!box)return null;
+    var p=taskMsgParse(body);
+    var mm=p.all?{ids:((box.members&&box.members.length?box.members:(S.members||[])).map(function(m){return m.id;})),miss:[]}:matchMembers(p.names,box);
+    var rec={at:Date.now(),by:(Cloud.user||''),room:k,ids:[],miss:mm.miss,named:p.names.length,count:p.items.length};
+    if(!p.items.length)rec.err='noitems';
+    else if(!mm.ids.length)rec.err='nowho';
+    else{
+      var sid=(box.sessions&&box.sessions.length)?box.sessions[box.sessions.length-1].id:'';
+      if(!Array.isArray(box.tasks))box.tasks=[];
+      p.items.forEach(function(it){
+        var id='t'+Date.now()+Math.floor(Math.random()*900+100);
+        box.tasks.push({id:id,sessionId:sid,title:it.title,deadline:it.deadline||'',track:'',who:mm.ids.slice(),at:Date.now(),fromChat:String(msgId)});
+        rec.ids.push(id);
+      });
+      try{auditAdd('TASK from chat',p.items.length+' task(s)');}catch(e){}
+    }
+    if(!Array.isArray(box.taskmsg))box.taskmsg=[];
+    box.taskmsg.push({id:String(msgId),rec:rec});
+    if(box.taskmsg.length>200)box.taskmsg=box.taskmsg.slice(-200);
+    try{save();}catch(e){}
+    return rec;
+  }
+  function taskBlock(m){
+    if(!/^\s*TASK(\s|$)/.test(String(m.body||'')))return '';
+    var info=taskMsgInfo(m);
+    if(!info)return '<div class="ctask" style="color:var(--mut)">'+L('Reading the TASK message…','بيقرا رسالة الـTASK…')+'</div>';
+    var r=info.rec||{};
+    if(r.err==='nowho'){
+      var msg=(r.named>0)
+        ? L('Nobody on the team matches '+(r.miss||[]).join(', ')+', so no tasks were created.','مفيش حد في التيم بالاسم ده: '+((r.miss||[]).join(', '))+'، فمفيش تاسكات اتعملت.')
+        : L('No member was named on the TASK line, so no tasks were created.','مفيش عضو مكتوب في سطر الـTASK، فمفيش تاسكات اتعملت.');
+      return '<div class="ctask" style="color:#ffcf7a">'+esc(msg)+'</div>';
+    }
+    if(r.err==='noitems')return '<div class="ctask" style="color:#ffcf7a">'+L('No task lines found. Put each task on its own line starting with - or *.','مفيش سطور تاسكات. كل تاسك في سطر لوحده يبدأ بـ - أو *.')+'</div>';
+    var links=(r.ids||[]).map(function(id){
+      var tk=findTaskAny(id);
+      return '<a class="mchip" onclick="event.stopPropagation();App.go(\'taskDetail\',\''+esc(String(id))+'\')">'+esc(tk?tk.title:L('task','تاسك'))+'</a>';
+    }).join('');
+    var miss=(r.miss&&r.miss.length)?('<div style="color:#ffcf7a">'+L('Not found: ','مش لاقي: ')+esc(r.miss.join(', '))+'</div>'):'';
+    return '<div class="ctask"><b style="color:var(--ok)">'+L('Tasks created: ','اتعمل ')+(r.ids||[]).length+'</b>'+miss+'<div style="margin-top:3px">'+links+'</div></div>';
+  }
+
+  /* exposed for the in-app self test and for debugging */
+  Chat._parseTask=taskMsgParse;
+  Chat._createTasks=taskFromMsg;
+
+  /* ---------- keep the reply target honest when the room changes ---------- */
+  var _setRoom=Chat.setRoom;
+  Chat.setRoom=function(k){CH.reply=null;try{paintReplyBar();}catch(e){}return _setRoom.apply(this,arguments);};
+
+  /* ---------- the one-time SQL for replies, delete and reactions ---------- */
+  window.CHAT_SQL_V28="-- ============================================================\n"+
+"--  Enactus M&M  v28  -  chat replies, delete and reactions\n"+
+"--  Paste this whole file in Supabase -> SQL Editor -> Run.\n"+
+"--  It adds three columns and three functions. Nothing is deleted.\n"+
+"-- ============================================================\n\n"+
+"alter table public.mnc_chat add column if not exists reply_to  bigint;\n"+
+"alter table public.mnc_chat add column if not exists reactions jsonb not null default '{}'::jsonb;\n"+
+"alter table public.mnc_chat add column if not exists deleted   boolean not null default false;\n\n"+
+"drop function if exists public.mnc_chat_send(text,text,text);\n\n"+
+"create or replace function public.mnc_chat_send(tok text, comm text, body text, reply_to bigint default null)\n"+
+"returns jsonb language plpgsql security definer set search_path = public, extensions as $$\n"+
+"#variable_conflict use_variable\n"+
+"declare a public.mnc_auth; row public.mnc_chat;\n"+
+"begin\n"+
+"  a := public.mnc_who(tok);\n"+
+"  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n"+
+"  body := btrim(coalesce(body,''));\n"+
+"  if body = '' then return jsonb_build_object('ok',false,'err','empty'); end if;\n"+
+"  if not public.mnc_can_comm(a, comm) then return jsonb_build_object('ok',false,'err','denied'); end if;\n"+
+"  if reply_to is not null and not exists(select 1 from public.mnc_chat c where c.id = reply_to and c.comm = comm) then\n"+
+"    reply_to := null;\n"+
+"  end if;\n"+
+"  insert into public.mnc_chat (comm, member_id, name, body, reply_to)\n"+
+"    values (comm, a.member_id, coalesce(a.name,''), left(body, 2000), reply_to)\n"+
+"    returning * into row;\n"+
+"  return jsonb_build_object('ok',true,'msg',jsonb_build_object(\n"+
+"    'id',row.id,'comm',row.comm,'member_id',row.member_id,'name',row.name,'body',row.body,\n"+
+"    'created_at',row.created_at,'reply_to',row.reply_to,'reactions',row.reactions));\n"+
+"end $$;\n\n"+
+"create or replace function public.mnc_chat_list(tok text, comm text default '', after bigint default 0, lim int default 80)\n"+
+"returns jsonb language plpgsql security definer set search_path = public, extensions as $$\n"+
+"#variable_conflict use_variable\n"+
+"declare a public.mnc_auth; r jsonb;\n"+
+"begin\n"+
+"  a := public.mnc_who(tok);\n"+
+"  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n"+
+"  if coalesce(comm,'') <> '' and not public.mnc_can_comm(a, comm) then\n"+
+"    return jsonb_build_object('ok',false,'err','denied');\n"+
+"  end if;\n"+
+"  select coalesce(jsonb_agg(x order by x.id), '[]'::jsonb) into r from (\n"+
+"    select c.id, c.comm, c.member_id, c.name,\n"+
+"           case when c.deleted then '' else c.body end as body,\n"+
+"           c.created_at, c.reply_to, c.reactions, c.deleted\n"+
+"      from public.mnc_chat c\n"+
+"     where c.id > coalesce(after,0)\n"+
+"       and ( (coalesce(comm,'') <> '' and c.comm = comm)\n"+
+"             or (coalesce(comm,'') =  '' and public.mnc_can_comm(a, c.comm)) )\n"+
+"     order by c.id desc\n"+
+"     limit greatest(1, least(coalesce(lim,80), 200))\n"+
+"  ) x;\n"+
+"  return jsonb_build_object('ok',true,'comm',a.comm,'v',28,'msgs',coalesce(r,'[]'::jsonb));\n"+
+"end $$;\n\n"+
+"create or replace function public.mnc_chat_del(tok text, id bigint)\n"+
+"returns jsonb language plpgsql security definer set search_path = public, extensions as $$\n"+
+"#variable_conflict use_variable\n"+
+"declare a public.mnc_auth; c public.mnc_chat;\n"+
+"begin\n"+
+"  a := public.mnc_who(tok);\n"+
+"  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n"+
+"  select * into c from public.mnc_chat where c.id = mnc_chat_del.id;\n"+
+"  if c.id is null then return jsonb_build_object('ok',false,'err','gone'); end if;\n"+
+"  if not public.mnc_can_comm(a, c.comm) then return jsonb_build_object('ok',false,'err','denied'); end if;\n"+
+"  if c.member_id <> a.member_id and not (a.role = 'admin' or a.comm = 'hr' or a.pos in ('president','vice')) then\n"+
+"    return jsonb_build_object('ok',false,'err','denied');\n"+
+"  end if;\n"+
+"  update public.mnc_chat set deleted = true, body = '', reactions = '{}'::jsonb where mnc_chat.id = c.id;\n"+
+"  return jsonb_build_object('ok',true,'id',c.id);\n"+
+"end $$;\n\n"+
+"create or replace function public.mnc_chat_react(tok text, id bigint, emoji text)\n"+
+"returns jsonb language plpgsql security definer set search_path = public, extensions as $$\n"+
+"#variable_conflict use_variable\n"+
+"declare a public.mnc_auth; c public.mnc_chat; r jsonb; e text;\n"+
+"begin\n"+
+"  a := public.mnc_who(tok);\n"+
+"  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n"+
+"  select * into c from public.mnc_chat where c.id = mnc_chat_react.id;\n"+
+"  if c.id is null then return jsonb_build_object('ok',false,'err','gone'); end if;\n"+
+"  if not public.mnc_can_comm(a, c.comm) then return jsonb_build_object('ok',false,'err','denied'); end if;\n"+
+"  e := btrim(coalesce(emoji,''));\n"+
+"  if length(e) > 8 then e := ''; end if;\n"+
+"  r := coalesce(c.reactions,'{}'::jsonb);\n"+
+"  if e = '' or (r->>a.member_id) = e then\n"+
+"    r := r - a.member_id;\n"+
+"  else\n"+
+"    r := jsonb_set(r, array[a.member_id], to_jsonb(e), true);\n"+
+"  end if;\n"+
+"  update public.mnc_chat set reactions = r where mnc_chat.id = c.id;\n"+
+"  return jsonb_build_object('ok',true,'reactions',r);\n"+
+"end $$;\n\n"+
+"grant execute on function\n"+
+"  public.mnc_chat_send(text,text,text,bigint),\n"+
+"  public.mnc_chat_list(text,text,bigint,int),\n"+
+"  public.mnc_chat_del(text,bigint),\n"+
+"  public.mnc_chat_react(text,bigint,text)\n"+
+"to anon, authenticated;\n\n"+
+"select 'chat v28 ready' as result;\n";
+
+  App.showChatSetup=function(){
+    openModal('<h3>'+L('Chat update (one time)','تحديث الشات (مرة واحدة)')+'</h3>'+
+      '<div class="sm" style="line-height:1.7;margin-bottom:10px">'+L('Run this once in Supabase → SQL Editor. It adds replies, delete for everyone and reactions to the chat. Safe to run twice; nothing is deleted.','شغّل ده مرة واحدة في Supabase → SQL Editor. بيضيف الرد والمسح للكل والتفاعلات للشات. آمن لو شغلته مرتين، ومش بيمسح حاجة.')+'</div>'+
+      '<textarea id="sqlbox28" readonly dir="ltr" style="text-align:left;direction:ltr;width:100%;height:210px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;background:rgba(0,0,0,.28);color:var(--txt);border:1px solid var(--line2);border-radius:12px;padding:10px">'+esc(window.CHAT_SQL_V28)+'</textarea>'+
+      '<div class="btnrow" style="margin:12px 0 0"><button class="btn" onclick="App.copySetup28()">'+ic('doc','ic-s')+' '+L('Copy','نسخ')+'</button>'+
+      '<button class="btn2" onclick="closeModal()">'+L('Close','قفل')+'</button></div>');
+  };
+  App.copySetup28=function(){
+    var el=document.getElementById('sqlbox28');if(!el)return;
+    try{el.select();el.setSelectionRange(0,el.value.length);}catch(e){}
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    if(!ok&&navigator.clipboard){navigator.clipboard.writeText(el.value).then(function(){toast(L('Copied','اتنسخ'));}).catch(function(){toast('⚠️');});return;}
+    toast(ok?L('Copied','اتنسخ'):'⚠️');
+  };
 })();
 </script>
 </body>

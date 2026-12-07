@@ -1,13 +1,13 @@
 {
-  "version": "27.1.0",
+  "version": "28.0.0",
   "date": "2026-12-07",
   "notes": [
-    "To-Do for the heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item. Items the President or Vice assigned show at the top, then a divider, then the head's own items.",
-    "Every to-do shows who set it. Everyone in the committee sees the whole board and can switch to a Mine tab for only their own items. Only the person who set it, the admin, the President and the Vice can edit it; the head it is for can move its status.",
-    "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere.",
-    "Every task and to-do reminds you at 20% of its own run-up to the deadline, and the reminder time is printed on the item.",
-    "Alerts: a count on the Tasks tab, a count on the chat button, and a card on open telling you what is new since you last looked.",
-    "A weekly report for heads and admins: attendance per committee, who missed 3 or more, and the tasks still open. Copy it or send it as text.",
-    "Recurring tasks, an Excel export with a Tasks sheet, an audit log for admins, and the language toggle moved into Settings."
+    "The bottom bar is Home, Team, Sessions, Tasks, Chat, More. Members and Points are now two views inside Team.",
+    "Swipe a message sideways to reply. Your reply carries the quoted message, and tapping the quote jumps to the original.",
+    "Long-press a message for its actions: reply, react, or delete. Delete asks for confirmation first.",
+    "React with heart, laugh, sad, thumbs up, fire or wow: one per person per message, tap again to undo.",
+    "Type @ to mention a member, All for the whole team, or TASK to turn the message into tasks. Mentions show in blue.",
+    "A TASK message creates real tasks: name the assignees on the TASK line, one task per line starting with - or *, and end a line with 'by <date or time>' for its deadline.",
+    "Replies, reactions and deleting need a one-time Supabase setup, available from a button inside the chat."
   ]
 }
