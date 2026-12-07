@@ -1,11 +1,12 @@
 {
-  "version": "29.2.0",
+  "version": "29.4.0",
   "date": "2026-12-07",
   "notes": [
-    "The chat box is now a multi-line field. It grows as you type, up to about five lines, then scrolls.",
-    "Enter makes a new line instead of sending. The send arrow sends, and on a keyboard Ctrl+Enter or Cmd+Enter sends too.",
-    "A TASK message with several lines now creates several tasks in one go.",
-    "If the app is running the copy that came inside it instead of the live page, a bar says so and opens the live app.",
-    "The Update button asks the app to load the page again from the server with a fresh address, and the bundled copy opens the live app instead."
+    "The home screen now leads with what a head needs at the start of a session: the greeting carries the signed-in name, quick actions come next, then the numbers, then the star of the month.",
+    "Quick actions are yours to arrange: Edit on the card picks which ones show and in what order.",
+    "The chat icon is gone from the top bar. Chat stays in the bottom bar.",
+    "The bottom bar no longer vanishes when the scope is All or when you open a list. It stays on every screen except over a sheet.",
+    "Desktops get a real layout: one centred column, quick actions filling the width, nothing running past the margins at 1280, 1440 or 1920.",
+    "Phones in portrait and landscape: the hero card wraps instead of clipping, and nothing hides under the bottom bar."
   ]
 }

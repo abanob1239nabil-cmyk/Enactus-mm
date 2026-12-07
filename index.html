@@ -117,7 +117,10 @@ p{margin:8px 0}
  background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);
  border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;
 }
-.kpi .kl{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.kpi .kl{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.02em;min-width:0;overflow-wrap:anywhere}
+.kpi{min-width:0}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:430px){.kpis.k3{grid-template-columns:repeat(2,1fr)}.kpi{padding:12px}}
 .kpi b{font-size:26px;line-height:1;color:#fff;font-weight:800}
 .kpi b small{font-size:14px;color:var(--mut);font-weight:700}
 .kpi.gold b{color:var(--accent)}
@@ -262,7 +265,7 @@ td:nth-child(2),th:nth-child(2){max-width:180px;overflow:hidden;text-overflow:el
 
 /* desktop */
 @media(min-width:1000px){
- body{padding-bottom:0}
+ body{padding-bottom:0;padding-inline-start:268px}
  #appbar{display:none}
  #tabbar{display:none}
  #side{
@@ -282,7 +285,8 @@ td:nth-child(2),th:nth-child(2){max-width:180px;overflow:hidden;text-overflow:el
  #side nav button:hover{background:rgba(255,255,255,.06);color:var(--txt)}
  #side nav button.on{background:rgba(254,187,20,.14);color:var(--accent)}
  #side .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
- #view{max-width:1180px;margin-inline-start:268px;margin-inline-end:0;padding:30px 34px 60px}
+ #view{max-width:1180px;margin-inline:auto;padding:28px 34px 60px}
+ #alertbar{max-width:1180px;margin-inline:auto}
  .kpis{grid-template-columns:repeat(4,1fr)}
  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
  .cols>*{min-width:0}
@@ -295,6 +299,11 @@ td:nth-child(2),th:nth-child(2){max-width:180px;overflow:hidden;text-overflow:el
  .card{padding:18px}
  .row{padding:12px 14px}
  .btn{width:auto}
+}
+@media(min-width:1600px){
+ #view{max-width:1320px;padding:32px 40px 70px}
+ #alertbar{max-width:1320px}
+ .cols{grid-template-columns:1.65fr 1fr;gap:18px}
 }
 
 /* viewers (read-only) */
@@ -405,10 +414,12 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 .hh .sbtn{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .hh .mid{display:flex;align-items:center;gap:16px;margin-top:16px}
 .hh .ring{flex:none;position:relative;width:104px;height:104px}
+.hh .ring svg{width:100%;height:100%;display:block}
 .hh .ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;line-height:1}
 .hh .ring b small{font-size:11px;color:#cfe4f7;font-weight:700;margin-top:3px}
 .hh .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.hh .pill{max-width:100%;box-sizing:border-box;line-height:1.25;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 11px;font-size:13px;font-weight:700}
+.hh .pill{max-width:100%;box-sizing:border-box;line-height:1.25;display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 11px;font-size:13px;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.hh .pill .ic{flex:none}
 .hh .pill .ic{color:#febb14}
 .hh .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .hh .acts button{flex:1 1 130px}
@@ -449,6 +460,8 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 .gs{max-height:52vh;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .gs .row{cursor:pointer}
 @media(min-width:760px){.kp2{grid-template-columns:repeat(4,1fr)}.qt{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.qt{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:430px){.hh .ring{width:88px;height:88px}.hh .ring svg{width:88px;height:88px}.hh .ring b{font-size:22px}.hh .gr h2{font-size:21px}.hh .mid{gap:12px}}
 
 /* v17 toolkit */
 .tk .card{margin-bottom:14px}
@@ -595,8 +608,9 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 .cday{text-align:center;font-size:11px;color:var(--mut);margin:10px 0 2px;letter-spacing:.4px}
 .cempty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 16px;color:var(--mut);text-align:center}
 .cstate{display:none;font-size:11.5px;font-weight:700;color:#ffcf7a;background:rgba(254,187,20,.10);border:1px solid rgba(254,187,20,.28);border-radius:10px;padding:7px 10px;margin:6px 0 8px}
-.cbar{position:fixed;inset-inline:0;bottom:0;z-index:32;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(9,29,50,.96);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
-.cinput{flex:1;margin:0;border-radius:99px;padding:12px 16px}
+.cbar{position:fixed;inset-inline:0;bottom:var(--tabh,0px);z-index:32;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(9,29,50,.96);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+.cinput{flex:1;margin:0;border-radius:22px;padding:11px 16px;resize:none;line-height:1.4;max-height:132px;overflow-y:auto;display:block}
+.cinput::placeholder{color:rgba(157,189,216,.7)}
 .csend{width:44px;height:44px;flex:none;border-radius:50%;border:none;background:var(--accent);color:#0d2740;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .csend .ic{transform:rotate(-90deg)}
 </style>
@@ -624,7 +638,6 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 </aside>
 <header id="appbar">
  <div class="brand"><img data-logo alt="Enactus"><div style="min-width:0"><div class="t1">Enactus Alex</div><div class="t2" id="hdrsub">Team Hub</div></div></div>
- <button class="ibtn ghost" style="position:relative" onclick="Chat.open()" aria-label="chat"><span id="chatdot"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.6A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/></svg></button>
  <button class="ibtn ghost" onclick="openSearchPalette()" aria-label="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
  <button id="syncPill" class="syncpill" onclick="App.syncSheet()" aria-label="sync"><i class="sd"></i><span>…</span></button>
 </header>
@@ -3357,6 +3370,7 @@ function vDash(){
     ${kpiBox('chart',t('avgAtt'),(attCnt?Math.round(attSum/attCnt*100):0)+'<small>%</small>')}
     ${kpiBox('check',t('subRate'),(subCnt?Math.round(subDone/subCnt*100):0)+'<small>%</small>','gold')}
   </div>
+  ${starCard}
   <div class="cols">
     <div>
       <div class="card">
@@ -3445,7 +3459,7 @@ function vProfile(mid){
    <div class="avatar" style="width:44px;height:44px">${esc((m.name||'?')[0])}</div>
    <div class="ttl">${esc(m.name)}<div class="sm" style="font-weight:600">${canEdit()&&m.phone?esc(m.phone)+' · ':''}${m.track?esc(m.track):''}</div></div>
    <button class="btn2 fix" onclick="App.editMember('${mid}')">${ic('edit','ic-s')}</button></div>
-  <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+  <div class="kpis">
     ${kpiBox('trophy',t('total'),p.total,'gold')}
     ${kpiBox('chart',t('attendance'),(S.sessions.length?Math.round(S.sessions.filter(s2=>attOf(mid,s2.id)==='present').length/S.sessions.length*100):0)+'<small>%</small>')}
   </div>
@@ -3701,6 +3715,21 @@ function vMore(){
   </div>`;
 }
 function appReload(){
+  var u='',file=false;
+  try{file=(location.protocol==='file:');}catch(e){}
+  try{if(typeof Upd!=='undefined'&&Upd&&Upd.base)u=String(Upd.base()||'').replace(/\/+$/,'');}catch(e){}
+  var live=u?(u+'/index.html?t='+Date.now()):'';
+  /* remember what we asked for, so the next load can say honestly whether it landed */
+  try{if(typeof Upd!=='undefined'&&Upd&&Upd.server)localStorage.setItem('mnc_upd_try',JSON.stringify({to:Upd.server,at:Date.now(),from:APP_VER}));}catch(e){}
+  /* a shell that can reload a given address is the cleanest: it busts the cache in the WebView */
+  if(live){try{if(window.MNC&&MNC.reloadFrom){MNC.reloadFrom(live);return;}}catch(e){}}
+  /* the normal case: the shell reloads the page it was given */
+  if(!file){
+    try{if(window.MNC&&MNC.reloadApp){MNC.reloadApp();return;}}catch(e){}
+    location.reload();return;
+  }
+  /* running the copy that came inside the app: the only way out is to open the live page */
+  if(live){try{location.replace(live);return;}catch(e){}}
   try{if(window.MNC&&MNC.reloadApp){MNC.reloadApp();return;}}catch(e){}
   location.reload();
 }
@@ -3884,7 +3913,7 @@ function vProfile(mid){
     ${canEdit()&&m.phone?`<button class="btn2 wabtn" style="margin-top:8px;color:#25d366" onclick="App.wa('${mid}')">${ic('chat','ic-s')} ${t('chat')}</button>`:''}
    </div>
   </div>
-  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+  <div class="kpis k3">
     ${kpiBox('trophy',t('total'),p.total,'gold')}
     ${kpiBox('chart',t('attendance'),ar+'<small>%</small>')}
     ${kpiBox('star',t('rank'),pos?'#'+pos:'—')}
@@ -4065,7 +4094,7 @@ function vAll(){
  var all=[];COMMS.forEach(function(c){(commBox(c.k).members||[]).forEach(function(m){all.push({c:c.k,m:m});});});
  var list=q?all.filter(function(x){return (x.m.name||'').toLowerCase().indexOf(q)>=0||(x.m.track||'').toLowerCase().indexOf(q)>=0||commName(x.c).toLowerCase().indexOf(q)>=0;}):all;
  return '<div class="hdr-row"><div class="ttl">'+L('Whole team','التيم كله')+'</div><span class="chip c-gold">'+total+'</span></div>'+
- '<div class="kpis" style="grid-template-columns:repeat(3,1fr)">'+
+ '<div class="kpis k3">'+
   kpiBox('users',L('Members','الأعضاء'),total)+kpiBox('cal',L('Sessions','السيشنات'),sessions)+kpiBox('check',L('Attendance','الحضور'),att+'%')+'</div>'+
  '<div class="section-title">'+L('Committees','الكوميتيز')+'</div><div class="list">'+
  COMMS.map(function(c){var s=st[c.k];return '<div class="row" onclick="App.setComm(\''+c.k+'\')"><div class="grow"><div class="nm">'+esc(commName(c.k))+'</div><div class="sm">'+s.members+' '+L('members','عضو')+' · '+s.sessions+' '+L('sessions','سيشن')+' · '+(s.att==null?'—':s.att+'%')+'</div></div><span class="chip c-gray">'+s.members+'</span>'+ic('chev','ic-s')+'</div>';}).join('')+'</div>'+
@@ -4126,7 +4155,7 @@ function vAdmin(){
   <div class="hdr-row"><div class="ttl">${t('admin')}</div>
     <button class="btn2 fix" onclick="App.admRefresh()">${ic('reset','ic-s')}</button></div>
 
-  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+  <div class="kpis k3">
     ${kpiBox('users',t('heads'),heads.length)}
     ${kpiBox('lock',t('pendingDev'),pend.length,pend.length?'gold':'')}
     ${kpiBox('warn',t('tries'),att.length)}
@@ -4368,7 +4397,7 @@ function render(){
   if(sn){sn.innerHTML=items.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i)}<span>${t(l)}</span></button>`).join('');sn.style.display=_inAll?'none':'';}
   const tb=document.getElementById('tabbar');
   const tabs=TBAR;
-  if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display=_inAll?'none':'';}
+  if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display='';}
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
   try{updScopeBar();}catch(e){}
@@ -4495,7 +4524,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='29.1.0';
+const APP_VER='29.4.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -4877,7 +4906,7 @@ vProfile=function(mid){
     const m=member(mid);if(!m)return h;
     const myT=S.tasks.filter(tk=>inTask(member(mid),tk));const tdone=myT.filter(tk=>{const sb=subOf(mid,tk.id);return sb&&sb.status==='done';}).length;
     let lastP=null;for(let i=S.sessions.length-1;i>=0;i--){if(attOf(mid,S.sessions[i].id)==='present'){lastP=S.sessions[i];break;}}
-    const extra=`<div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+    const extra=`<div class="kpis k3">
       ${kpiBox('check',t('tasksDone'),tdone+'<small>/'+myT.length+'</small>')}
       ${kpiBox('cal',t('lastPresent'),lastP?('S'+(lastP.n||'')):t('neverPresent'))}
       ${kpiBox('spark',t('streakL'),streakOf(mid))}</div>`;
@@ -5440,6 +5469,75 @@ Object.assign(T.en,{attPtsL:'Attendance points',taskPtsL:'Task points',qualPtsL:
 Object.assign(T.ar,{attPtsL:'نقط الحضور',taskPtsL:'نقط التاسكات',qualPtsL:'نقط الجودة',bonPtsL:'نقط البونص'});
 function first1(n){return String(n||'').trim().split(/\s+/)[0]||'';}
 function tile(icn,label,fn,cls){return `<button class="qtile ${cls||''}" onclick="${fn}"><span class="qi">${ic(icn,'ic-s')}</span><span class="ql">${label}</span></button>`;}
+function qaTilesDash(){
+  var map={};qaCatalog().forEach(function(a){map[a.k]=a;});
+  var html=qaGet().map(function(k){
+    var a=map[k];
+    if(!a||!a.on||!a.fn)return '';
+    return '<button onclick="'+a.fn+'"><span class="i">'+ic(a.i)+'</span>'+esc(a.l)+'</button>';
+  }).join('');
+  return html||('<div class="tiny" style="padding:6px 0">'+L('Pick your own shortcuts with Edit','اختار اختصاراتك من تعديل')+'</div>');
+}
+function qaGet(){
+  var d=['att','sess','todo','tasks','chat','points','week','announce','report'];
+  try{var v=JSON.parse(localStorage.getItem('mnc_qa')||'null');if(Array.isArray(v)&&v.length)return v;}catch(e){}
+  return d;
+}
+function qaSet(l){try{localStorage.setItem('mnc_qa',JSON.stringify(l||[]));}catch(e){}}
+function qaCatalog(){
+  var lastSid=S.sessions.length?S.sessions[S.sessions.length-1].id:null;
+  var ce=canEdit(),me=!!(window.Cloud&&Cloud.mid);
+  return [
+    {k:'att',i:'check',l:t('takeAtt'),fn:lastSid?("App.go('sessionDetail','"+lastSid+"')"):'',on:ce&&!!lastSid},
+    {k:'sess',i:'plus',l:t('newSess'),fn:'App.addSession()',on:ce},
+    {k:'todo',i:'doc',l:t('todoT'),fn:"App.go('todo')",on:true},
+    {k:'tasks',i:'check',l:t('tasks'),fn:"App.go('tasks')",on:true},
+    {k:'chat',i:'chat',l:t('chatName'),fn:'Chat.open()',on:true},
+    {k:'points',i:'trophy',l:t('points'),fn:"App.go('points')",on:true},
+    {k:'week',i:'cal',l:L('My week','أسبوعي'),fn:"App.go('week')",on:me||ce},
+    {k:'announce',i:'megaphone',l:t('addAnnounce'),fn:'App.addAnnounce()',on:ce},
+    {k:'report',i:'chart',l:t('reportT'),fn:'App.reportView()',on:ce},
+    {k:'members',i:'users',l:t('members'),fn:"App.go('members')",on:true},
+    {k:'studio',i:'star',l:t('studioQ'),fn:'App.cardStudio()',on:true},
+    {k:'board',i:'trophy',l:t('boardCard'),fn:'App.genBoardCard()',on:true},
+    {k:'insights',i:'chart',l:L('Insights','نظرة عامة'),fn:"App.go('insights')",on:true},
+    {k:'analytics',i:'heart',l:L('Analytics','تحليلات'),fn:"App.go('analytics')",on:true},
+    {k:'more',i:'sliders',l:t('more'),fn:"App.go('more')",on:true}
+  ];
+}
+App.qaEdit=function(){
+  var cat=qaCatalog(),map={};cat.forEach(function(a){map[a.k]=a;});
+  var list=qaGet().filter(function(k){return !!map[k];});
+  var extra=cat.map(function(a){return a.k;}).filter(function(k){return list.indexOf(k)<0;});
+  var rows=list.map(function(k){
+    var a=map[k];
+    return '<div class="row" style="gap:6px"><div class="avatar">'+ic(a.i,'ic-s')+'</div>'+
+      '<div class="grow" style="min-width:0"><div class="nm" style="white-space:normal;overflow:visible;text-overflow:clip">'+esc(a.l)+'</div>'+(a.on?'':'<div class="tiny">'+L('not available now','مش متاح دلوقتي')+'</div>')+'</div>'+
+      '<button class="btn2 fix" aria-label="up" style="min-width:36px;width:36px;padding:0;margin:0" onclick="App.qaMove(\''+k+'\',-1)">↑</button>'+
+      '<button class="btn2 fix" aria-label="down" style="min-width:36px;width:36px;padding:0;margin:0" onclick="App.qaMove(\''+k+'\',1)">↓</button>'+
+      '<button class="btn2 fix" aria-label="remove" style="min-width:36px;width:36px;padding:0;margin:0" onclick="App.qaOff(\''+k+'\')">✕</button></div>';
+  }).join('');
+  var addRows=extra.map(function(k){
+    var a=map[k];
+    return '<button class="row" style="width:100%;text-align:start" onclick="App.qaOn(\''+k+'\')"><div class="avatar">'+ic(a.i,'ic-s')+'</div>'+
+      '<div class="grow"><div class="nm">'+esc(a.l)+'</div></div><span class="tiny">'+L('Add','ضيف')+'</span></button>';
+  }).join('');
+  openModal('<h3>'+t('quickActions')+'</h3>'+
+    '<div class="tiny" style="margin-bottom:8px">'+L('What shows on the home screen, in your order.','اللي بيظهر في الرئيسية، بالترتيب اللي تحبه.')+'</div>'+
+    '<div class="list">'+(rows||'<div class="tiny" style="padding:8px 0">'+L('Nothing chosen yet','مفيش حاجة متختارة')+'</div>')+'</div>'+
+    (addRows?('<div class="section-title" style="margin-top:12px"><b>'+L('More','كمان')+'</b></div><div class="list">'+addRows+'</div>'):'')+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn2" onclick="App.qaReset()">'+L('Reset','رجّع الأصلي')+'</button>'+
+    '<button class="btn" style="margin:0" onclick="closeModal();render()">'+t('close')+'</button></div>');
+};
+App.qaMove=function(k,d){
+  var l=qaGet(),i=l.indexOf(k);if(i<0)return;
+  var j=i+d;if(j<0||j>=l.length)return;
+  l.splice(i,1);l.splice(j,0,k);qaSet(l);App.qaEdit();
+};
+App.qaOff=function(k){qaSet(qaGet().filter(function(x){return x!==k;}));App.qaEdit();};
+App.qaOn=function(k){var l=qaGet();if(l.indexOf(k)<0)l.push(k);qaSet(l);App.qaEdit();};
+App.qaReset=function(){try{localStorage.removeItem('mnc_qa');}catch(e){}App.qaEdit();};
+
 vDash=function(){
   const mem=S.members.length,sessN=S.sessions.length;
   let attSum=0,attCnt=0,subDone=0,subCnt=0;
@@ -5500,7 +5598,6 @@ vDash=function(){
     ${tile('trophy',t('boardCard'),'App.genBoardCard()')}
     ${canEdit()?tile('megaphone',t('addAnnounce'),'App.addAnnounce()'):''}
   </div>
-  ${starCard}
   <div class="kpis">
     ${kpiBox('users',t('totalMembers'),mem)}
     ${kpiBox('cal',t('sessHeld'),sessN)}
@@ -5558,7 +5655,7 @@ vDash=function(){
   const me=Cloud.mid?member(Cloud.mid):null;
   const hr=new Date().getHours();
   const gt=hr<5?L('Good night','ليلة سعيدة'):hr<12?L('Good morning','صباح الخير'):hr<18?L('Good afternoon','نهارك سعيد'):L('Good evening','مساء الخير');
-  const first=me?String(me.name||'').split(' ')[0]:'';
+  const who=(me&&me.name)?String(me.name):String((window.Cloud&&Cloud.user)||'');
   const rk=ranked();
   /* star of the month */
   const st=rk[0];const ref=sessN?S.sessions[sessN-1]:null;
@@ -5585,23 +5682,10 @@ vDash=function(){
   ag.sort((a,b)=>a.d<b.d?-1:1);
   const mo=d=>{try{return new Date(d+'T12:00:00').toLocaleString(isAr()?'ar-EG':'en-US',{month:'short'});}catch(e){return '';}};
   const dy=d=>String(d).slice(8,10);
-  const qt=[];
-  if(canEdit()&&lastSid)qt.push(['check',t('takeAtt'),`App.go('sessionDetail','${lastSid}')`]);
-  if(canEdit())qt.push(['plus',t('newSess'),'App.addSession()']);
-  qt.push(['star',t('genCard'),`App.genCard(App._bestSid||(S.sessions[0]&&S.sessions[0].id))`]);
-  qt.push(['trophy',t('boardCard'),'App.genBoardCard()']);
-  if(canEdit())qt.push(['megaphone',t('addAnnounce'),'App.addAnnounce()']);
-  qt.push(['users',t('members'),`App.go('members')`]);
-  qt.push(['chart',t('points'),`App.go('points')`]);
-  qt.push(['chart',L('Insights','نظرة عامة'),`App.go('insights')`]);
-  qt.push(['heart',L('Analytics','تحليلات'),`App.go('analytics')`]);
-  qt.push(['users',L('Head to head','وجه لوجه'),`App.go('versus')`]);
-  qt.push(['spark',L('Toolkit','الأدوات'),`App.go('toolkit')`]);
-  qt.push(['sliders',t('more'),`App.go('more')`]);
   const pod=top.length?(()=>{const ord=top.length>=3?[1,0,2]:top.length===2?[1,0]:[0];return `<div class="pod">${ord.map(i=>{const r=top[i];return `<div class="p p${i+1}" onclick="App.go('profile','${r.m.id}')"><div class="av2">${av(r.m)}</div><div class="nm">${esc(r.m.name.split(' ')[0])}</div><div class="pt">${r.p.total} ${t('pts')}</div><div class="bar">${i+1}</div></div>`;}).join('')}</div>`;})():emptyBox('users',t('noRisk'));
   return `
   <div class="hh">
-    <div class="top"><div class="gr"><small>Enactus Alex · M&amp;M</small><h2>${gt}${first?(isAr()?'، ':', ')+esc(first):''}</h2><div class="sm" style="color:#cfe4f7;margin-top:3px">${esc(new Date().toLocaleDateString(isAr()?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div></div>
+    <div class="top"><div class="gr"><small>Enactus Alex · M&amp;M</small><h2>${gt}${who?(isAr()?'، ':', ')+esc(who):''}</h2><div class="sm" style="color:#cfe4f7;margin-top:3px">${esc(new Date().toLocaleDateString(isAr()?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div></div>
       <button class="sbtn" onclick="App.gSearch()" aria-label="search">${ic('search')}</button></div>
     <div class="mid"><div class="ring">${ringSvg(pct)}<b>${pct}<small>${sessN}/${g}</small></b></div>
       <div class="info">
@@ -5614,14 +5698,14 @@ vDash=function(){
     </div>
   </div>
   ${canEdit()&&(!mem||!sessN)?`<div class="card">${cardHead('spark',t('startT'))}<div class="sm" style="margin-bottom:10px">${t('startD')}</div><div class="btnrow" style="margin:0">${!mem?`<button class="btn2" onclick="App.addMember()">${ic('plus','ic-s')} ${t('startMem')}</button>`:''}${!sessN?`<button class="btn2" onclick="App.addSession()">${ic('plus','ic-s')} ${t('newSess')}</button>`:''}</div></div>`:''}
-  ${starCard}
+  <div class="card">${cardHead('spark',t('quickActions'),`<button class="btn2 fix" style="padding:7px 12px" onclick="App.qaEdit()">${ic('sliders','ic-s')} ${L('Edit','تعديل')}</button>`)}<div class="qt">${qaTilesDash()}</div></div>
   <div class="kp2">
     <div class="k"><div class="l">${ic('users','ic-s')}${t('totalMembers')}</div><b>${mem}</b></div>
     <div class="k"><div class="l">${ic('cal','ic-s')}${t('sessHeld')}</div><b>${sessN}</b>${spark(perS,'#4d9be0')}</div>
     <div class="k"><div class="l">${ic('chart','ic-s')}${t('avgAtt')}</div><b>${avgAtt}<small>%</small></b>${spark(perS,'#2fbf71')}</div>
     <div class="k g"><div class="l">${ic('check','ic-s')}${t('subRate')}</div><b>${subRate}<small>%</small></b>${spark(perT,'#febb14')}</div>
   </div>
-  <div class="card">${cardHead('spark',t('quickActions'))}<div class="qt">${qt.map(q=>`<button onclick="${q[2]}"><span class="i">${ic(q[0])}</span>${q[1]}</button>`).join('')}</div></div>
+  ${starCard}
   <div class="cols">
     <div>
       <div class="card">${cardHead('trophy',L('Top 3','أعلى 3'),`<button class="btn2 fix" style="padding:7px 12px" onclick="App.go('points')">${ic('chev','ic-s')}</button>`)}${pod}</div>
@@ -5956,7 +6040,7 @@ function vRecap(mid){
     return `<div class="cl${isB?' best':''}"><b>${v}</b><i style="height:${Math.max(4,Math.round(v/mx*72))}px"></i><span>S${x.n||''}</span></div>`;}).join('');
   return `<div class="an rc"><div class="hdr-row" style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><button class="btn2 fix" onclick="App.go('profile','${mid}')" style="padding:8px 12px">${ic('back','ic-s')}</button><h3 style="font-size:19px;margin:0">${L('Season recap','قصة الموسم')}</h3></div>
   <div class="card" style="display:flex;align-items:center;gap:12px">${av(m)}<div class="grow"><div class="nm" style="font-size:16px">${esc(m.name)}</div><div class="sm">${esc(m.track||'')}</div></div><span class="chip c-gold">${ic('trophy','ic-s')} #${pos||'-'}</span></div>
-  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">${kpiBox('trophy',L('Points','النقط'),p.total,'gold')}${kpiBox('chart',L('Attendance','الحضور'),ar+'<small>%</small>')}${kpiBox('fire',L('Best streak','أطول سلسلة'),bs)}</div>
+  <div class="kpis k3">${kpiBox('trophy',L('Points','النقط'),p.total,'gold')}${kpiBox('chart',L('Attendance','الحضور'),ar+'<small>%</small>')}${kpiBox('fire',L('Best streak','أطول سلسلة'),bs)}</div>
   ${sn.length?`<div class="card">${cardHead('chart',L('Points per session','النقط في كل سيشن'))}<div class="cols">${cols}</div><div class="sm" style="margin-top:8px">${best&&best.v>0?L('Best session: ','أفضل سيشن: ')+esc(best.x.title||'')+' ('+best.v+' '+L('pts','نقطة')+')':L('No points yet','لسه مفيش نقط')}</div></div>`:''}
   <div class="card">${cardHead('check',L('Tasks','التاسكات'))}<div class="rc"><div class="big"><b>${td}<span>/ ${myT.length}</span></b><span>${L('done','مكتمل')}</span></div><div class="prog" style="height:10px"><i style="width:${tr}%"></i></div></div></div>
   <div class="card">${cardHead('fire',L('Streaks','السلاسل'))}<div class="kv"><span>${L('Current streak','السلسلة الحالية')}</span><span>${cur}</span></div><div class="kv"><span>${L('Best streak','أطول سلسلة')}</span><span>${bs}</span></div></div>
@@ -6640,7 +6724,7 @@ function vWeek(){
  const grp=[['over',L('Overdue','متأخر'),it=>it.k!=='s'&&it.d&&n(it.d)<0],['today',L('Today','النهارده'),it=>it.d&&n(it.d)===0],['week',L('Next 7 days','الـ٧ أيام الجايين'),it=>it.d&&n(it.d)>=1&&n(it.d)<=7],['later',L('Later / no date','بعدين / من غير تاريخ'),it=>!it.d||n(it.d)>7]];
  const cnt=g=>items.filter(g[2]).length;
  html+=`<div class="sm" style="margin:0 2px 8px">${me&&!team?esc(words3(me.name))+(me.track?' · '+esc(me.track):''):L('All members','كل الأعضاء')}</div>
- <div class="kpis" style="grid-template-columns:repeat(3,1fr)">${kpiBox('warn',L('Overdue','متأخر'),cnt(grp[0]),cnt(grp[0])?'gold':'')}${kpiBox('cal',L('Today','النهارده'),cnt(grp[1]))}${kpiBox('check',L('Next 7 days','٧ أيام'),cnt(grp[2]))}</div>`;
+ <div class="kpis k3">${kpiBox('warn',L('Overdue','متأخر'),cnt(grp[0]),cnt(grp[0])?'gold':'')}${kpiBox('cal',L('Today','النهارده'),cnt(grp[1]))}${kpiBox('check',L('Next 7 days','٧ أيام'),cnt(grp[2]))}</div>`;
  let any=false;
  grp.forEach(g=>{const l=items.filter(g[2]).sort((a,b)=>key(a)-key(b)).slice(0,g[0]==='later'?8:12);if(!l.length)return;any=true;
   html+=`<div class="section-title"><b>${g[1]}</b></div><div class="list">${l.map(it=>`<div class="row" onclick="${it.go}"><div class="avatar" style="${g[0]==='over'?'background:rgba(235,80,80,.25)':''}">${ic(it.ic,'ic-s')}</div><div class="grow"><div class="nm">${esc(it.t)}</div><div class="sm">${it.sub}</div></div><span class="chip ${g[0]==='over'?'c-red':'c-gray'}">${esc(rel(it.d))}</span></div>`).join('')}</div>`;});
@@ -6668,7 +6752,7 @@ function vProjects(){
  const chips=[['running',L('Running','شغالة')],['idea',L('Ideas','أفكار')],['done',L('Completed','خلصت')],['all',L('All','الكل')]].concat(me?[['mine',L('Mine','بتاعتي')]]:[]);
  const ppl=all.reduce((a,p)=>a+nint((p.impact||{}).people),0),inc=all.reduce((a,p)=>a+nint((p.impact||{}).income),0);
  let html=`<div class="hdr-row"><button class="back" onclick="App.back('more')">${ic('back','ic-s')}</button><div class="ttl">${L('Projects','المشاريع')}</div><span class="chip c-gray">${all.length}</span></div>
- <div class="kpis" style="grid-template-columns:repeat(3,1fr)">${kpiBox('trophy',L('Projects','المشاريع'),all.length,'gold')}${kpiBox('users',L('People reached','وصلنا لـ'),ppl)}${kpiBox('chart',L('Income (EGP)','الدخل (جنيه)'),inc)}</div>
+ <div class="kpis k3">${kpiBox('trophy',L('Projects','المشاريع'),all.length,'gold')}${kpiBox('users',L('People reached','وصلنا لـ'),ppl)}${kpiBox('chart',L('Income (EGP)','الدخل (جنيه)'),inc)}</div>
  <div class="seg" style="flex-wrap:wrap">${chips.map(c=>`<button class="pill ${f===c[0]?'on':''}" onclick="App._prf='${c[0]}';render()">${c[1]} · ${cnt[c[0]]}</button>`).join('')}</div>`;
  if(!list.length)html+=emptyBox('trophy',all.length?L('Nothing here.','مفيش حاجة هنا.'):L('No projects yet. Tap + to add the first one.','لسه مفيش مشاريع. دوس + وضيف أول مشروع.'));
  else{html+='<div class="list">';
@@ -6693,7 +6777,7 @@ function vProject(id){
  let html=`<div class="hdr-row"><button class="back" onclick="App.back('projects')">${ic('back','ic-s')}</button><div class="ttl">${esc(p.title)}</div>${canEdit()?`<button class="btn2 fix" onclick="App.editProject('${esc(p.id)}')">${ic('edit','ic-s')}</button>`:''}</div>
  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 10px"><span class="chip ${st[3]}">${esc(S.lang==='ar'?st[2]:st[1])}</span>${ld?`<span class="chip c-gold">${L('Lead','المسؤول')}: ${esc(words3(ld.name))}</span>`:''}</div>
  ${p.goal?`<div class="card"><div class="sm" style="white-space:pre-wrap;color:var(--txt)">${esc(p.goal)}</div></div>`:''}
- <div class="kpis" style="grid-template-columns:repeat(3,1fr)">${kpiBox('users',L('People reached','وصلنا لـ'),nint(im.people))}${kpiBox('chart',L('Income (EGP)','الدخل (جنيه)'),nint(im.income))}${kpiBox('check',L('Milestones','المراحل'),mm.filter(x=>x.done).length+'<small>/'+mm.length+'</small>')}</div>
+ <div class="kpis k3">${kpiBox('users',L('People reached','وصلنا لـ'),nint(im.people))}${kpiBox('chart',L('Income (EGP)','الدخل (جنيه)'),nint(im.income))}${kpiBox('check',L('Milestones','المراحل'),mm.filter(x=>x.done).length+'<small>/'+mm.length+'</small>')}</div>
  ${impBlock(p)}
  <div class="section-title"><b>${L('Team','الفريق')}</b></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 2px">${projTeam(p).length?projTeam(p).map(i=>`<button class="chip c-gray" onclick="App.go('profile','${esc(i)}')">${esc(words3(member(i).name))}</button>`).join(''):`<span class="sm">${L('No team members added.','لسه محدش في الفريق.')}</span>`}</div>
  <div class="section-title"><b>${L('Milestones','المراحل')}</b></div><div class="list">${mm.length?mm.map(m=>`<div class="row" ${canEdit()?`onclick="App.toggleMile('${esc(p.id)}','${esc(m.id)}')"`:''}><div class="avatar" style="${m.done?'background:rgba(60,200,120,.25)':''}">${ic(m.done?'check':'cal','ic-s')}</div><div class="grow"><div class="nm" style="${m.done?'text-decoration:line-through;opacity:.7':''}">${esc(m.t)}</div>${m.d?`<div class="sm">${esc(m.d)}</div>`:''}</div>${canEdit()?`<button class="btn2 danger fix" onclick="event.stopPropagation();App.delMile('${esc(p.id)}','${esc(m.id)}')">${ic('trash','ic-s')}</button>`:''}</div>`).join(''):`<div class="sm" style="padding:6px 4px">${L('No milestones yet.','لسه مفيش مراحل.')}</div>`}</div>
@@ -7667,7 +7751,7 @@ function vChat(){
   return head+setup+rooms+
     '<div id="chatstate" class="cstate"></div>'+
     '<div id="chatlist" class="clist">'+chatListHtml(c)+'</div>'+
-    '<div class="cbar"><input id="chat_in" class="cinput" placeholder="'+L('Message '+roomName+'…','اكتب في '+roomName+'…')+'" value="'+esc(chatDraft(c))+'" oninput="Chat.draft(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();Chat.send();}">'+
+    '<div class="cbar"><textarea id="chat_in" class="cinput" rows="1" placeholder="'+L('Message '+roomName+'…','اكتب في '+roomName+'…')+'" oninput="Chat.draft(this.value);Chat.grow(this)" onkeydown="return Chat.key(event)">'+esc(chatDraft(c))+'</textarea>'+
     '<button class="csend" onclick="Chat.send()" aria-label="send">'+ic('chev')+'</button></div>';
 }
 var Chat={
@@ -8385,7 +8469,7 @@ try{Object.assign(App,window.__appHack||{});}catch(e){}
    with the newest change when it is newer than this build.
    The full history is inside the app, newest first.
    ============================================================ */
-const CHANGELOG=[{"v": "29.1", "d": "2026-12-07", "lines": ["TASK works wherever the word sits in the message: at the start, after the task lines, or alone at the end.", "Picking TASK from the @ picker moves it to the front of the message, so what you see is what gets read.", "Every other line becomes a task, with or without a bullet or a number, and the @mentions and the bullet are taken out of the task title.", "A message that holds nothing but TASK still says no task lines found."], "version": "v29.1.0"},{"v": "29.0", "d": "2026-12-07", "lines": ["A system notification for every new chat message from someone else, showing the room, the sender and the text - including while the app is open.", "It never notifies for the room you are looking at, or for your own messages.", "Settings has a Chat notifications card: one switch for everything and a switch per room, kept on the phone.", "Tapping the notification opens that room, once the next APK is installed. With the current APK it opens the app.", "Messages are picked up while the app is open or alive in the background. If Android kills the app, nothing arrives until you open it again."], "version": "v29.0.0"},{"v": "28.2", "d": "2026-12-07", "lines": ["Settings now shows a notification diagnostic: whether the installed app shell is there, what the shell replied when a test was scheduled, and whether the test alarm is still sitting in the phone's alarm store.", "That tells apart the three failures: the alarm was never scheduled, the alarm was scheduled but never fired, or it fired and the notification was blocked.", "A Check now button re-reads it, Copy diagnostic gives a block to send, and there are two buttons to record whether the test actually arrived.", "The card lists the exact Android settings to check, in order, for reminders that never arrive."], "version": "v28.2.0"},{"v": "28.1", "d": "2026-12-07", "lines": ["A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.", "A line that only lists @mentions is read as assignees, not as a task.", "The same parsing applies to a message typed as TASK in capitals and to one that starts with the TASK chip."], "version": "v28.1.0"},{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
+const CHANGELOG=[{"v": "29.4", "d": "2026-12-07", "lines": ["The home screen now leads with what a head needs at the start of a session: the greeting carries the signed-in name, quick actions come next, then the numbers, then the star of the month.", "Quick actions are yours to arrange: Edit on the card picks which ones show and in what order.", "The chat icon is gone from the top bar. Chat stays in the bottom bar.", "The bottom bar no longer vanishes when the scope is All or when you open a list. It stays on every screen except over a sheet.", "Desktops get a real layout: one centred column, quick actions filling the width, nothing running past the margins at 1280, 1440 or 1920.", "Phones in portrait and landscape: the hero card wraps instead of clipping, and nothing hides under the bottom bar."]}, {"v": "29.3", "d": "2026-12-07", "lines": ["A TASK message now fills the heads' To-Do board instead of creating member tasks: one To-Do per task line, with its deadline, status not started, and a note holding the original line.", "The people you mention become the person the To-Do is for; with more than one name, the note lists them all.", "The chips under the message open the To-Do items that were created.", "The update bar tells the truth: if a reload did not land on the new version, it says so instead of asking again, and the copy that came inside the app is named as such."], "version": "v29.3.0"},{"v": "29.2", "d": "2026-12-07", "lines": ["The chat box is now a multi-line field. It grows as you type, up to about five lines, then scrolls.", "Enter makes a new line instead of sending. The send arrow sends, and on a keyboard Ctrl+Enter or Cmd+Enter sends too.", "A TASK message with several lines now creates several tasks in one go.", "If the app is running the copy that came inside it instead of the live page, a bar says so and opens the live app.", "The Update button asks the app to load the page again from the server with a fresh address, and the bundled copy opens the live app instead."], "version": "v29.2.0"},{"v": "29.1", "d": "2026-12-07", "lines": ["TASK works wherever the word sits in the message: at the start, after the task lines, or alone at the end.", "Picking TASK from the @ picker moves it to the front of the message, so what you see is what gets read.", "Every other line becomes a task, with or without a bullet or a number, and the @mentions and the bullet are taken out of the task title.", "A message that holds nothing but TASK still says no task lines found."], "version": "v29.1.0"},{"v": "29.0", "d": "2026-12-07", "lines": ["A system notification for every new chat message from someone else, showing the room, the sender and the text - including while the app is open.", "It never notifies for the room you are looking at, or for your own messages.", "Settings has a Chat notifications card: one switch for everything and a switch per room, kept on the phone.", "Tapping the notification opens that room, once the next APK is installed. With the current APK it opens the app.", "Messages are picked up while the app is open or alive in the background. If Android kills the app, nothing arrives until you open it again."], "version": "v29.0.0"},{"v": "28.2", "d": "2026-12-07", "lines": ["Settings now shows a notification diagnostic: whether the installed app shell is there, what the shell replied when a test was scheduled, and whether the test alarm is still sitting in the phone's alarm store.", "That tells apart the three failures: the alarm was never scheduled, the alarm was scheduled but never fired, or it fired and the notification was blocked.", "A Check now button re-reads it, Copy diagnostic gives a block to send, and there are two buttons to record whether the test actually arrived.", "The card lists the exact Android settings to check, in order, for reminders that never arrive."], "version": "v28.2.0"},{"v": "28.1", "d": "2026-12-07", "lines": ["A TASK message is more forgiving: every line under the TASK line becomes a task, with or without a bullet or a number.", "A line that only lists @mentions is read as assignees, not as a task.", "The same parsing applies to a message typed as TASK in capitals and to one that starts with the TASK chip."], "version": "v28.1.0"},{"v": "28.0", "d": "2026-12-07", "lines": ["The bottom bar is now Home, Team, Sessions, Tasks, Chat, More. Members and Points live together under Team, in two views you switch between at the top.", "Swipe a message to the side to reply to it. Your reply shows the quoted message above it, and tapping the quote jumps back to the original.", "Long-press a message to open its actions: reply, react, or delete. Delete asks you to confirm first, so a stray long-press never removes anything. You can delete your own messages, heads and admins can delete anyone's, and it disappears for everyone.", "React to a message with heart, laugh, sad, thumbs up, fire or wow. One reaction per person per message, tap again to take it back, and the counts show under the bubble.", "Type @ to mention someone: the picker lists the members, All for the whole team, and TASK. A mention shows in blue inside the message, and tapping it opens that member.", "A message that starts with TASK becomes real tasks (pick TASK from the @ picker, or type it in capitals). Name the members on the TASK line, put each task on its own line starting with - or *, and end a line with 'by' and a date or time for its deadline. Each created task shows in the message as a blue chip that opens it.", "The chat needs a one-time setup on Supabase for replies, reactions and deleting. Open the chat and press the setup button, or copy the SQL from there."], "version": "v28.0.0"}, {"v": "27.2", "d": "2026-12-07", "lines": ["A task deadline can now take a time as well as a date: pick the day and the hour when you add or edit a task.", "Reminders follow the time you set, and the task row shows the date and the time, with how long is left.", "Older tasks that only had a date keep working exactly as before, with no time.", "Settings has a Test notification button: it fires a reminder about a minute later so you can see it arrive with the app closed."], "version": "v27.2.0"}, {"v": "27.1", "d": "2026-12-07", "lines": ["Alerts: a red count on the Tasks tab for what is still open for you, a count on the chat button, and a card on open telling you what is new since you last looked (chat messages, tasks for you, announcements).", "Due-soon strip: tasks that are overdue, due today or due tomorrow show at the top until they are submitted.", "Weekly report for heads and admins: attendance percentage per committee, who missed 3 or more sessions, and which tasks are still open. Copy it, share it, or send it on WhatsApp as text.", "Recurring tasks: tick 'repeats every week' and the deadline rolls to the next week on its own. A reminder is scheduled before the deadline.", "Export to Excel now writes a second sheet with every task, its deadline, who it is for, and how many finished it.", "Audit log for admins: who added, edited or deleted a member, session, task or announcement, who changed attendance or a submission, and when.", "The language toggle moved into Settings. Nothing was removed from the app.", "The To-Do list puts the items the President or Vice assigned at the top, then a divider, then the head's own items.", "A To-Do page for heads, separate from member tasks: deadline, status (not started, in progress, done) and a note under each item that anyone in the committee can add. Every to-do shows who set it, and the President and Vice can assign one to any head in any committee. Only the person who set it, the admin, the President and the Vice can edit it; the head it is assigned to can move the status. Admin, President and Vice see every committee; each committee splits into All and one tab per head. Everyone in a committee sees the committee's whole To-Do board, with a Mine tab for only their own items. Nobody can edit someone else's item.", "Every task and to-do now carries a reminder at 20% of its own run-up to the deadline (ten days out, two days before; ten hours out, two hours before), and the reminder time is printed on the item.", "A team-wide chat room next to the committee rooms. The app chat is called Enactus chat everywhere, and the buttons that message one member now just say Message."], "version": "v27.1.0"}, {"v": "27.0", "d": "2026-12-07", "lines": ["Every person's committee and role is approved by an admin, and the server enforces it: a member of one committee cannot read or write another committee's data.", "HR, the President and the Vice President see the whole team; everyone else sees their own committee.", "A chat room per committee, with a clear notice when the server side is not set up yet.", "Optional member photo (shrunk on the phone) or initials by default.", "Live updates instead of waiting for the 20-second refresh.", "The app now tells you when a new version is published, with a version history inside the app."]}, {"v": "26.0", "d": "2026-12-06", "lines": ["The app runs the whole team, not only Media & Marketing: committees, President and Vice President.", "A committee switcher for HR, the President and the Vice President, including an All view.", "The admin panel opens on the phone."]}, {"v": "25.2", "d": "", "lines": ["Committee boxes kept separate so one committee's data never mixes with another's.", "Existing data moved into Media & Marketing unchanged."]}, {"v": "11.9.6", "d": "", "lines": ["Bulk actions removed.", "Viewers can no longer run editing actions, even from a stale screen."]}, {"v": "11.9.5", "d": "", "lines": ["Safer sync: changes from two phones are merged instead of one overwriting the other."]}, {"v": "11.9.4", "d": "", "lines": ["Cleaner More and Settings: one status strip, one updates card.", "Restore from backup moved into its own card."]}, {"v": "11.9.3", "d": "", "lines": ["Update check from the server, sync state and the queue of unsent changes.", "Points history and attendance by track."]}, {"v": "11.9", "d": "", "lines": ["Bigger touch targets and status icons next to the colours.", "Font size option, idle lock, 6-digit PIN.", "Pinned announcements with read receipts, and a faster launch."]}];
 
 /* modals must sit above the sign-in gate */
 (function(){try{var st=document.createElement('style');st.textContent='#modalroot{position:relative;z-index:120}.modal{z-index:120}';document.head.appendChild(st);}catch(e){}})();
@@ -8430,15 +8514,37 @@ Upd.check=async function(manual){
 const _updBar=updBar;
 updBar=function(){
   const el=document.getElementById('updbar');if(!el)return;
+  let bundled=false;
+  try{bundled=(location.protocol==='file:');}catch(e){}
+  if(bundled&&!Upd.dismiss){
+    el.className='on';
+    el.innerHTML='<div style="flex:1;line-height:1.35">'+L('This is the copy that came inside the app.','دي النسخة اللي جوه التطبيق.')+
+      '<div class="tiny" style="margin-top:3px">'+L('Open the live app for the newest version','افتح النسخة اللي على السيرفر عشان تاخد أحدث نسخة')+'</div></div>'+
+      '<button onclick="appReload()">'+L('Open','افتح')+'</button>'+
+      '<button class="updx" aria-label="close" onclick="Upd.dismiss=true;updBar()">✕</button>';
+    return;
+  }
+  let tryInfo=null;
+  try{tryInfo=JSON.parse(localStorage.getItem('mnc_upd_try')||'null');}catch(e){}
+  if(tryInfo&&vnum(APP_VER)>=vnum(tryInfo.to)){try{localStorage.removeItem('mnc_upd_try');}catch(e){}tryInfo=null;}
   if(Upd.newer()&&!Upd.dismiss){
     el.className='on';
+    const stuck=!!(tryInfo&&vnum(tryInfo.to)>vnum(APP_VER)&&(Date.now()-tryInfo.at)>45000);
+    if(stuck){
+      el.innerHTML='<div style="flex:1;line-height:1.35">'+
+        L('The update to v'+esc(tryInfo.to)+' did not load. This page is still v'+APP_VER+'.','التحديث لـv'+esc(tryInfo.to)+' مانزلش. الصفحة دي لسه v'+APP_VER+'.')+
+        '<div class="tiny" style="margin-top:3px">'+L('Close the app completely and open it again, or open the live page.','اقفل التطبيق خالص وافتحه تاني، أو افتح النسخة اللي على السيرفر.')+'</div></div>'+
+        '<button onclick="appReload()">'+L('Try again','جرب تاني')+'</button>'+
+        '<button class="updx" aria-label="close" onclick="Upd.dismiss=true;updBar()">✕</button>';
+      return;
+    }
     const note=(Upd.notes&&Upd.notes[0])?esc(Upd.notes[0]):t('newVerReady');
     el.innerHTML='<div style="flex:1;line-height:1.35">'+note+' <b>v'+esc(Upd.server)+'</b>'+
       '<div class="tiny" style="margin-top:3px">'+t('youAreOn')+' v'+APP_VER+' · '+
       '<span style="text-decoration:underline;cursor:pointer" onclick="window.openChangelog()">'+L('What changed','إيه اللي اتغير')+'</span></div></div>'+
       '<button onclick="appReload()">'+L('Update','تحديث')+'</button>'+
       '<button class="updx" aria-label="close" onclick="Upd.dismiss=true;updBar()">✕</button>';
-  }else el.className='';
+  }else{Upd.dismiss=false;el.className='';}
 };
 
 /* resume + a slow periodic check */
@@ -8653,6 +8759,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
       var rest=(v.slice(0,st.start)+v.slice(st.pos)).replace(/(^|\s)TASK(?=\s|$)/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
       inp.value='TASK'+(rest?' '+rest:'');
       try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){}
+      try{Chat.grow(inp);}catch(e){}
       try{Chat.draft(inp.value);}catch(e){}
       closeMention();return;
     }
@@ -8660,6 +8767,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
     if(!name){closeMention();return;}
     inp.value=v.slice(0,st.start)+'@'+name+' '+v.slice(st.pos);
     var caret=st.start+name.length+2;
+    try{Chat.grow(inp);}catch(e){}
     try{inp.focus();inp.setSelectionRange(caret,caret);}catch(e){}
     try{Chat.draft(inp.value);}catch(e){}
     closeMention();
@@ -8761,7 +8869,27 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
     }catch(e){}
   }
   var _chatPaint=chatPaint;
-  chatPaint=function(){_chatPaint.apply(this,arguments);try{layoutChatBars();paintReplyBar();wireChat();}catch(e){}};
+  chatPaint=function(){_chatPaint.apply(this,arguments);try{layoutChatBars();paintReplyBar();wireChat();Chat.grow();}catch(e){}};
+  /* the composer is a textarea: it grows to five lines, then scrolls */
+  Chat.grow=function(el){
+    try{
+      var t=el||document.getElementById('chat_in');if(!t||t.tagName!=='TEXTAREA')return;
+      t.style.height='auto';
+      var cs=getComputedStyle(t);
+      var lh=parseFloat(cs.lineHeight)||19.6;
+      var pad=(parseFloat(cs.paddingTop)||11)+(parseFloat(cs.paddingBottom)||11);
+      var max=Math.round(lh*5+pad);
+      t.style.height=Math.min(t.scrollHeight,max)+'px';
+      t.style.overflowY=(t.scrollHeight>max)?'auto':'hidden';
+    }catch(e){}
+  };
+  /* Enter is a new line; Ctrl+Enter or Cmd+Enter sends; the arrow button sends */
+  Chat.key=function(e){
+    try{
+      if(e&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();Chat.send();return false;}
+    }catch(err){}
+    return true;
+  };
   window.addEventListener('resize',function(){try{layoutChatBars();paintReplyBar();}catch(e){}});
 
   /* ---------- chat: actions ---------- */
@@ -8967,7 +9095,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
       var dl='';
       var bm=txt.match(/\s+by\s+(.+)$/i);
       if(bm){var d=parseByDate(bm[1]);if(d){dl=d;txt=txt.slice(0,txt.length-bm[0].length).trim();}}
-      if(txt)items.push({title:txt,deadline:dl});
+      if(txt)items.push({title:txt,deadline:dl,raw:raw.trim()});
     });
     names=names.concat(extra);
     var all=false;
@@ -8993,18 +9121,27 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
     var box=(S.__c||{})[k];if(!box)return null;
     var p=taskMsgParse(body,box.members||S.members||[]);
     var mm=p.all?{ids:((box.members&&box.members.length?box.members:(S.members||[])).map(function(m){return m.id;})),miss:[]}:matchMembers(p.names,box);
-    var rec={at:Date.now(),by:(Cloud.user||''),room:k,ids:[],miss:mm.miss,named:p.names.length,count:p.items.length};
+    var sender=(Cloud.user||'');
+    var rec={at:Date.now(),by:sender,room:k,ids:[],miss:[],named:p.names.length,count:p.items.length,kind:'todo'};
     if(!p.items.length)rec.err='noitems';
-    else if(!mm.ids.length)rec.err='nowho';
     else{
-      var sid=(box.sessions&&box.sessions.length)?box.sessions[box.sessions.length-1].id:'';
-      if(!Array.isArray(box.tasks))box.tasks=[];
+      /* a TASK message fills the heads' To-Do board, not member tasks */
+      var forList=p.all?[L('All','الكل')]:p.names.slice();
+      var headName=p.all?sender:(p.names[0]||sender);
+      if(!Array.isArray(box.todo))box.todo=[];
+      var made=[];
       p.items.forEach(function(it){
-        var id='t'+Date.now()+Math.floor(Math.random()*900+100);
-        box.tasks.push({id:id,sessionId:sid,title:it.title,deadline:it.deadline||'',track:'',who:mm.ids.slice(),at:Date.now(),fromChat:String(msgId)});
+        var id='td'+Date.now()+Math.floor(Math.random()*900+100);
+        var noteTxt=String(it.raw||it.title);
+        if(p.all||forList.length>1)noteTxt=noteTxt+' · '+L('For','لـ')+': '+forList.join(', ');
+        made.push({id:id,head:headName,by:sender,title:it.title,
+          deadline:it.deadline||'',status:'new',
+          notes:[{at:Date.now(),by:sender,text:noteTxt.slice(0,600)}],
+          at:Date.now(),fromChat:String(msgId)});
         rec.ids.push(id);
       });
-      try{auditAdd('TASK from chat',p.items.length+' task(s)');}catch(e){}
+      box.todo=made.concat(box.todo);
+      try{auditAdd('to-do from chat',p.items.length+' to-do(s)');}catch(e){}
     }
     if(!Array.isArray(box.taskmsg))box.taskmsg=[];
     box.taskmsg.push({id:String(msgId),rec:rec});
@@ -9024,12 +9161,19 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
       return '<div class="ctask" style="color:#ffcf7a">'+esc(msg)+'</div>';
     }
     if(r.err==='noitems')return '<div class="ctask" style="color:#ffcf7a">'+L('No task lines found. Add at least one task line to the message.','مفيش سطور تاسكات. ضيف سطر تاسك واحد على الأقل في الرسالة.')+'</div>';
+    var isTodo=(r.kind==='todo');
     var links=(r.ids||[]).map(function(id){
+      if(isTodo){
+        var hit=(typeof todoFind==='function')?todoFind(id):null;
+        var ttl=(hit&&hit.x)?hit.x.title:L('to-do','تودو');
+        return '<a class="mchip" onclick="event.stopPropagation();App.todoSheet(\''+esc(String(id))+'\')">'+esc(ttl)+'</a>';
+      }
       var tk=findTaskAny(id);
       return '<a class="mchip" onclick="event.stopPropagation();App.go(\'taskDetail\',\''+esc(String(id))+'\')">'+esc(tk?tk.title:L('task','تاسك'))+'</a>';
     }).join('');
     var miss=(r.miss&&r.miss.length)?('<div style="color:#ffcf7a">'+L('Not found: ','مش لاقي: ')+esc(r.miss.join(', '))+'</div>'):'';
-    return '<div class="ctask"><b style="color:var(--ok)">'+L('Tasks created: ','اتعمل ')+(r.ids||[]).length+'</b>'+miss+'<div style="margin-top:3px">'+links+'</div></div>';
+    var headTxt=(isTodo?L('To-dos created: ','اتعمل '):L('Tasks created: ','اتعمل '))+(r.ids||[]).length;
+    return '<div class="ctask"><b style="color:var(--ok)">'+headTxt+'</b>'+miss+'<div style="margin-top:3px">'+links+'</div></div>';
   }
 
   /* exposed for the in-app self test and for debugging */
