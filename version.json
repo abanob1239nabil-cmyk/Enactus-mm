@@ -1,9 +1,9 @@
 {
-  "version": "30.2.0",
-  "date": "2026-12-07",
+  "version": "30.52.3",
+  "build": "30.52.3",
+  "file": "index.html",
   "notes": [
-    "The computer menu stays whole at every window height: the committee and pinned blocks sit under it and the sidebar scrolls on a short window.",
-    "Reactions, replies and deletes now refresh on messages you already had, so a reaction someone else adds reaches your phone.",
-    "Switching accounts on one phone drops the previous person's chat cache and drafts."
+    "The app no longer uses emoji in its own screens. The chat button, the lock button and the empty states use the same line icons as the rest of the app.",
+    "The PIN lock now stores a fingerprint of the PIN instead of the PIN itself, so it cannot be read out of the phone's saved data. The lock screen works exactly as before, and a PIN set before this update keeps working."
   ]
 }
