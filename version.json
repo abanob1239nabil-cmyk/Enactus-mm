@@ -1,9 +1,9 @@
 {
-  "version": "30.52.3",
-  "build": "30.52.3",
+  "version": "30.52.7",
+  "build": "30.52.7",
   "file": "index.html",
   "notes": [
-    "The app no longer uses emoji in its own screens. The chat button, the lock button and the empty states use the same line icons as the rest of the app.",
-    "The PIN lock now stores a fingerprint of the PIN instead of the PIN itself, so it cannot be read out of the phone's saved data. The lock screen works exactly as before, and a PIN set before this update keeps working."
+    "لون التطبيق بقى اختيار في الإعدادات: كحلي أو أزرق، والافتراضي أزرق. بيتطبق على التطبيق كله ويفضل زي ما هو بعد ما تقفل التطبيق.",
+    "مكتبة الكروت بقت على بعد ضغطة واحدة: زرار جديد جنب البحث في الهيدر بيفتح استوديو الكروت على طول، والاستوديو بيعرض الـ15 تصميم كصور مصغرة بدل الأرقام."
   ]
 }
