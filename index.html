@@ -13,11 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Enactus Alex · Team Hub</title>
+<title>Enactus Alex</title>
 <meta name="description" content="منصة فريق إنكتس أكسندرية: الأعضاء، السيشنات، التاسكات، الحضور والنقاط في مكان واحد.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Enactus Alex · Team Hub">
-<meta property="og:title" content="Enactus Alex · Team Hub">
+<meta property="og:site_name" content="Enactus Alex">
+<meta property="og:title" content="Enactus Alex">
 <meta property="og:description" content="منصة فريق إنكتس أكسندرية: الأعضاء، السيشنات، التاسكات، الحضور والنقاط في مكان واحد.">
 <meta property="og:url" content="https://abanob1239nabil-cmyk.github.io/Enactus-mm/">
 <meta property="og:image" content="https://abanob1239nabil-cmyk.github.io/Enactus-mm/og-image.png?v=30532">
@@ -25,14 +25,28 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Enactus Alex · Team Hub">
+<meta property="og:image:alt" content="Enactus Alex">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Enactus Alex · Team Hub">
+<meta name="twitter:title" content="Enactus Alex">
 <meta name="twitter:description" content="منصة فريق إنكتس أكسندرية: الأعضاء، السيشنات، التاسكات، الحضور والنقاط في مكان واحد.">
 <meta name="twitter:image" content="https://abanob1239nabil-cmyk.github.io/Enactus-mm/og-image.png?v=30532">
 
 <style>
+/* v30.54: the studio */
+.stPrev{background:rgba(0,0,0,.18);border-radius:16px;padding:10px;display:flex;justify-content:center}
+.stPrev canvas{width:100%;max-width:330px;height:auto;border-radius:10px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.stRail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:2px 0 4px}
+.stTh{flex:none;background:none;border:2px solid transparent;border-radius:12px;padding:4px;color:var(--mut);font-size:10px;font-weight:800}
+.stTh.on{border-color:#F5C33B;background:rgba(245,195,59,.12);color:#fff}
+.stTh canvas{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:4px}
+.stTabs{margin:0 0 10px}
+.stTools{padding:12px}
+.stLb{display:block;font-size:13px;font-weight:800;color:var(--txt);margin:14px 2px 8px}
+.stTools input[type=range]{width:100%;height:26px;accent-color:#F5C33B}
+.stTools .btn2{width:100%}
+/* v30.53.8: the name stands alone under the logo - no subtitle line. */
+#hdrsub:empty,#sidesub:empty{display:none}
 /* v30.53.4: no scrollbar is drawn anywhere - page or inner list. Wheel, touch swipe and drag still scroll. */
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;height:0;display:none}
@@ -654,14 +668,14 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
   <div class="glogo">
    <img data-logo alt="Enactus" style="height:70px">
    <div style="font-weight:800;font-size:19px;margin-top:8px">Enactus Alex</div>
-   <div class="tiny">Team Hub &middot; كل الكوميتيز</div>
+   <div class="tiny">كل الكوميتيز</div>
   </div>
   <div id="g_body"></div>
   <div id="g_ver" style="text-align:center;font-size:11px;color:rgba(255,255,255,.42);margin-top:14px">v30.51.1</div>
  </div>
 </div>
 <aside id="side">
- <div class="brand"><img data-logo alt="Enactus"><div><div class="t1">Enactus Alex</div><div class="t2" id="sidesub">Team Hub</div></div></div>
+ <div class="brand"><img data-logo alt="Enactus"><div><div class="t1">Enactus Alex</div><div class="t2" id="sidesub"></div></div></div>
  <nav id="snav"></nav>
  <div id="sideComm"></div>
  <div id="sideColour"></div>
@@ -672,7 +686,7 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
  </div>
 </aside>
 <header id="appbar">
- <div class="brand"><img data-logo alt="Enactus"><div style="min-width:0"><div class="t1">Enactus Alex</div><div class="t2" id="hdrsub">Team Hub</div></div></div>
+ <div class="brand"><img data-logo alt="Enactus"><div style="min-width:0"><div class="t1">Enactus Alex</div><div class="t2" id="hdrsub"></div></div></div>
  <button id="hnBell" class="ibtn ghost" onclick="App.hnOpen()" aria-label="announcements" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="hnDot" class="hndot"></span></button>
  <button class="ibtn ghost" onclick="openSearchPalette()" aria-label="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
  <button id="syncPill" class="syncpill" onclick="App.syncSheet()" aria-label="sync"><i class="sd"></i><span>…</span></button>
@@ -1844,7 +1858,7 @@ function canEdit(){
  var c=curComm();
  return c!=='all'&&c===homeComm();
 }
-const SETUP_SQL="-- ============================================================\n--  MNC Hub v11  -  one-time setup\n--  Paste this whole file in Supabase -> SQL Editor -> Run.\n--  BEFORE running: replace YOUR-ADMIN-CODE below with your own\n--  code of 8 or more characters, using letters AND numbers.\n--  You type that code to sign in as admin. Keep it private.\n--  Safe to run twice: it never deletes team data.\n-- ============================================================\nbegin;\n\ncreate extension if not exists pgcrypto with schema extensions;\n\ncreate table if not exists public.mnc_auth (\n  member_id   text primary key,\n  role        text not null default 'head',\n  name        text,\n  pin_hash    text,\n  device_id   text,\n  device_at   timestamptz,\n  active      boolean not null default true,\n  claimed     boolean not null default false,\n  created_at  timestamptz not null default now()\n);\nalter table public.mnc_auth add column if not exists name text;\nalter table public.mnc_auth add column if not exists claimed boolean not null default false;\n\ncreate table if not exists public.mnc_sessions (\n  token_hash text primary key,\n  member_id  text not null,\n  device_id  text,\n  role       text not null default 'head',\n  created_at timestamptz not null default now(),\n  last_seen  timestamptz not null default now(),\n  revoked    boolean not null default false\n);\n\ncreate table if not exists public.mnc_devices (\n  member_id  text not null,\n  device_id  text not null,\n  status     text not null default 'pending',\n  created_at timestamptz not null default now(),\n  primary key (member_id, device_id)\n);\n\ncreate table if not exists public.mnc_attempts (\n  id        bigserial primary key,\n  device_id text,\n  member_id text,\n  ok        boolean not null default false,\n  at        timestamptz not null default now()\n);\n\ncreate table if not exists public.mnc_photos (\n  member_id  text primary key,\n  data_url   text not null,\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.mnc_cfg (\n  key text primary key,\n  val jsonb not null\n);\ninsert into public.mnc_cfg (key,val) values ('approve_devices','true'::jsonb)\n  on conflict (key) do nothing;\n\n-- ---------- name helper (spacing, capitals, Arabic spelling variants) ----------\ncreate or replace function public.mnc_norm(s text)\nreturns text language sql immutable as $$\n  select regexp_replace(\n           regexp_replace(btrim(translate(lower(coalesce(s,'')),'\u0623\u0625\u0622\u0671\u0649\u0629\u0640','\u0627\u0627\u0627\u0627\u064a\u0647\u0640')), '[^[:alnum:] ]','','g'),\n         '\\s+',' ','g');\n$$;\n\n-- ---------- sign in: 4-digit PIN (head) or long code (admin) ----------\ncreate or replace function public.mnc_login(pin text, dev text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare a public.mnc_auth; fails int; tok text; ap boolean;\nbegin\n  pin := coalesce(pin,''); dev := coalesce(dev,'');\n  if length(pin) < 4 or length(dev) < 6 then\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  select count(*) into fails from public.mnc_attempts\n   where device_id = dev and not ok and at > now() - interval '15 minutes';\n  if fails >= 5 then\n    return jsonb_build_object('ok',false,'err','locked');\n  end if;\n  select * into a from public.mnc_auth\n   where active and pin_hash is not null and pin_hash = crypt(pin, pin_hash)\n   order by (role='admin') desc limit 1;\n  if a.member_id is null then\n    -- a head who registered but is waiting for approval\n    if exists(select 1 from public.mnc_auth x where not x.active and x.pin_hash is not null\n                and x.pin_hash = crypt(pin, x.pin_hash)) then\n      return jsonb_build_object('ok',false,'err','pending');\n    end if;\n    insert into public.mnc_attempts(device_id, ok) values (dev, false);\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  if a.role = 'head' then\n    select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key='approve_devices'), true) into ap;\n    if a.device_id is null then\n      update public.mnc_auth set device_id = dev, device_at = now() where member_id = a.member_id;\n    elsif a.device_id <> dev and ap then\n      insert into public.mnc_devices(member_id, device_id, status) values (a.member_id, dev, 'pending')\n        on conflict (member_id, device_id) do update set status = 'pending', created_at = now();\n      insert into public.mnc_attempts(device_id, member_id, ok) values (dev, a.member_id, false);\n      return jsonb_build_object('ok',false,'err','pending');\n    elsif a.device_id <> dev then\n      update public.mnc_auth set device_id = dev, device_at = now() where member_id = a.member_id;\n    end if;\n  end if;\n  tok := encode(gen_random_bytes(24),'hex');\n  insert into public.mnc_sessions(token_hash, member_id, device_id, role)\n    values (encode(digest(tok,'sha256'),'hex'), a.member_id, dev, a.role);\n  insert into public.mnc_attempts(device_id, member_id, ok) values (dev, a.member_id, true);\n  return jsonb_build_object('ok',true,'token',tok,'member_id',a.member_id,'role',a.role);\nend $$;\n\n-- ---------- first open: type your name once, choose a 4-digit PIN ----------\ncreate or replace function public.mnc_register(nm text, pin text, dev text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare a public.mnc_auth; tok text; ap boolean; q text; cnt int;\nbegin\n  pin := coalesce(pin,''); dev := coalesce(dev,''); q := public.mnc_norm(nm);\n  if q = '' then return jsonb_build_object('ok',false,'err','name'); end if;\n  if pin !~ '^[0-9]{4}$' then return jsonb_build_object('ok',false,'err','pinformat'); end if;\n  if pin in ('0000','1111','2222','3333','4444','5555','6666','7777','8888','9999','1234','4321','1212','2121','1122','1010') then\n    return jsonb_build_object('ok',false,'err','pinweak');\n  end if;\n  if length(dev) < 6 then return jsonb_build_object('ok',false,'err','bad'); end if;\n  if exists(select 1 from public.mnc_auth x where x.pin_hash is not null and x.role in ('head','admin')\n              and x.pin_hash = crypt(pin, x.pin_hash)) then\n    return jsonb_build_object('ok',false,'err','pintaken');\n  end if;\n\n  select * into a from public.mnc_auth\n   where role = 'head' and not claimed and public.mnc_norm(name) = q limit 1;\n  if a.member_id is null then\n    select count(*) into cnt from public.mnc_auth\n     where role = 'head' and not claimed and public.mnc_norm(name) like q || ' %';\n    if cnt = 1 then\n      select * into a from public.mnc_auth\n       where role = 'head' and not claimed and public.mnc_norm(name) like q || ' %' limit 1;\n    else\n      return jsonb_build_object('ok',false,'err','name');\n    end if;\n  end if;\n\n  select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key='approve_devices'), true) into ap;\n\n  update public.mnc_auth\n     set pin_hash = crypt(pin, gen_salt('bf',8)), claimed = true, device_id = dev, device_at = now(),\n         active = (not ap)\n   where member_id = a.member_id;\n  update public.mnc_sessions set revoked = true where member_id = a.member_id;\n\n  if ap then\n    insert into public.mnc_devices(member_id, device_id, status) values (a.member_id, dev, 'pending')\n      on conflict (member_id, device_id) do update set status = 'pending', created_at = now();\n    return jsonb_build_object('ok',false,'err','pending','mid',a.member_id);\n  end if;\n\n  tok := encode(gen_random_bytes(24),'hex');\n  insert into public.mnc_sessions(token_hash, member_id, device_id, role)\n    values (encode(digest(tok,'sha256'),'hex'), a.member_id, dev, 'head');\n  return jsonb_build_object('ok',true,'token',tok,'member_id',a.member_id,'role','head');\nend $$;\n\n-- ---------- read the team state (phones removed for heads) ----------\ncreate or replace function public.mnc_state(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; d jsonb; up timestamptz; mem jsonb; nm text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_sessions set last_seen = now() where token_hash = s.token_hash;\n  select data, updated_at into d, up from public.team_state where id = 1;\n  if d is null then d := '{}'::jsonb; end if;\n  if s.role <> 'admin' then\n    select jsonb_agg(case when (e->>'phone') is null then e else jsonb_set(e,'{phone}','\"\"'::jsonb) end)\n      into mem from jsonb_array_elements(coalesce(d->'members','[]'::jsonb)) e;\n    d := jsonb_set(d,'{members}',coalesce(mem,'[]'::jsonb),true);\n  end if;\n  select coalesce(name,'') into nm from public.mnc_auth where member_id = s.member_id;\n  return jsonb_build_object('ok',true,'role',s.role,'member_id',s.member_id,\n    'name', coalesce(nullif(nm,''), case when s.role='admin' then 'Admin' else '' end),\n    'data', d, 'updated_at', coalesce(up, now()));\nend $$;\n\n-- ---------- write the team state (admin and heads) ----------\ncreate or replace function public.mnc_push(tok text, data jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; fixed jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role not in ('admin','head') then return jsonb_build_object('ok',false,'err','denied'); end if;\n  if data is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  if s.role = 'head' then\n    -- a head never sends phone numbers: put back exactly what the admin stored\n    select jsonb_agg(jsonb_set(e,'{phone}', to_jsonb(coalesce(cur.phone,''))))\n      into fixed\n      from jsonb_array_elements(coalesce(data->'members','[]'::jsonb)) e\n      left join (select e2->>'id' as id, e2->>'phone' as phone\n                   from public.team_state t2, jsonb_array_elements(coalesce(t2.data->'members','[]'::jsonb)) e2\n                  where t2.id = 1) cur on cur.id = e->>'id';\n    data := jsonb_set(data,'{members}',coalesce(fixed,'[]'::jsonb),true);\n  end if;\n\n  update public.team_state set data = mnc_push.data, updated_at = now() where id = 1;\n  if not found then\n    insert into public.team_state(id, data, updated_at) values (1, mnc_push.data, now());\n  end if;\n  return jsonb_build_object('ok',true,'updated_at',now());\nend $$;\n\n-- ---------- photos ----------\ncreate or replace function public.mnc_photos(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; r jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  select coalesce(jsonb_object_agg(member_id, data_url),'{}'::jsonb) into r from public.mnc_photos;\n  return r;\nend $$;\n\ncreate or replace function public.mnc_photo_set(tok text, mid text, data text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  if mid is null or coalesce(data,'') !~ '^data:image/' or length(data) > 400000 then\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  if coalesce(data,'') = '' then\n    delete from public.mnc_photos where member_id = mid;\n    return jsonb_build_object('ok',true);\n  end if;\n  insert into public.mnc_photos(member_id, data_url, updated_at) values (mid, data, now())\n    on conflict (member_id) do update set data_url = excluded.data_url, updated_at = now();\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- sign out ----------\ncreate or replace function public.mnc_logout(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\nbegin\n  update public.mnc_sessions set revoked = true\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex');\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- setup check ----------\ncreate or replace function public.mnc_health()\nreturns jsonb language sql security definer set search_path = public, extensions as $$\n  select jsonb_build_object('ok',true,'v','11',\n    'admin', exists(select 1 from public.mnc_auth where role='admin'),\n    'accounts', (select count(*) from public.mnc_auth),\n    'state', exists(select 1 from public.team_state where id=1));\n$$;\n\n-- ---------- claim the admin account (runs once) ----------\ncreate or replace function public.mnc_claim_admin(code text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\nbegin\n  if exists(select 1 from public.mnc_auth where role='admin') then\n    return jsonb_build_object('ok',false,'err','exists');\n  end if;\n  if length(coalesce(code,'')) < 8 then return jsonb_build_object('ok',false,'err','short'); end if;\n  if code !~ '[A-Za-z]' or code !~ '[0-9]' then return jsonb_build_object('ok',false,'err','weak'); end if;\n  insert into public.mnc_auth(member_id, role, name, pin_hash, active, claimed)\n    values ('admin','admin','Admin', crypt(code, gen_salt('bf',10)), true, true);\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- admin panel actions ----------\ncreate or replace function public.mnc_admin(tok text, act text, arg jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; mid text; dv text; r jsonb; nm text; newid text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  mid := nullif(arg->>'mid',''); dv := nullif(arg->>'dev',''); nm := nullif(btrim(coalesce(arg->>'name','')),'');\n\n  if act = 'overview' then\n    select jsonb_build_object(\n      'pending', coalesce((select jsonb_agg(jsonb_build_object('mid',d.member_id,'dev',d.device_id,'at',d.created_at,\n                    'name', coalesce((select a.name from public.mnc_auth a where a.member_id = d.member_id), d.member_id))\n                    order by d.created_at desc)\n                  from public.mnc_devices d where d.status='pending'), '[]'::jsonb),\n      'heads', coalesce((select jsonb_agg(jsonb_build_object('mid',a.member_id,'name',coalesce(a.name,a.member_id),\n                    'active',a.active,'claimed',a.claimed,'dev',a.device_id,'at',a.device_at) order by coalesce(a.name,a.member_id))\n                  from public.mnc_auth a where a.role='head'), '[]'::jsonb),\n      'attempts', coalesce((select jsonb_agg(jsonb_build_object('at',x.at,'mid',x.member_id,'dev',x.device_id) order by x.at desc)\n                  from (select * from public.mnc_attempts where not ok order by at desc limit 15) x), '[]'::jsonb),\n      'cfg', coalesce((select jsonb_object_agg(key,val) from public.mnc_cfg), '{}'::jsonb)\n    ) into r;\n    return jsonb_build_object('ok',true,'data',r);\n\n  elsif act = 'head_add' then\n    if nm is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    if exists(select 1 from public.mnc_auth where role='head' and public.mnc_norm(name) = public.mnc_norm(nm)) then\n      return jsonb_build_object('ok',false,'err','dup');\n    end if;\n    newid := 'h' || lower(substr(encode(gen_random_bytes(4),'hex'),1,8));\n    insert into public.mnc_auth(member_id, role, name, active, claimed) values (newid,'head',nm,true,false);\n    return jsonb_build_object('ok',true,'mid',newid);\n\n  elsif act = 'head_rename' then\n    if nm is null or mid is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    update public.mnc_auth set name = nm where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'head_del' then\n    delete from public.mnc_auth where member_id = mid and role='head';\n    delete from public.mnc_sessions where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'approve' then\n    update public.mnc_auth set device_id = dv, device_at = now(), active = true where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    update public.mnc_devices set status='approved' where member_id = mid and device_id = dv;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'deny' then\n    update public.mnc_devices set status='denied' where member_id = mid and device_id = dv;\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head' and not active;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'reset' then\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'unbind' then\n    update public.mnc_auth set device_id = null, device_at = null where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'disable' then\n    update public.mnc_auth set active = false where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'enable' then\n    update public.mnc_auth set active = true where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'cfg' then\n    insert into public.mnc_cfg(key,val) values (arg->>'key', coalesce(arg->'val','false'::jsonb))\n      on conflict (key) do update set val = excluded.val;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'attempts_clear' then\n    delete from public.mnc_attempts where not ok;\n    return jsonb_build_object('ok',true);\n\n  end if;\n  return jsonb_build_object('ok',false,'err','act');\nend $$;\n\n-- ---------- close every table to the public key ----------\nalter table public.mnc_auth     enable row level security;\nalter table public.mnc_sessions enable row level security;\nalter table public.mnc_devices  enable row level security;\nalter table public.mnc_attempts enable row level security;\nalter table public.mnc_photos   enable row level security;\nalter table public.mnc_cfg      enable row level security;\nalter table public.team_state   enable row level security;\n\ndo $$\ndeclare r record;\nbegin\n  for r in select policyname, tablename from pg_policies\n            where schemaname='public'\n              and tablename in ('team_state','mnc_auth','mnc_sessions','mnc_devices','mnc_attempts','mnc_photos','mnc_cfg')\n  loop\n    execute format('drop policy %I on public.%I', r.policyname, r.tablename);\n  end loop;\nend $$;\n\nrevoke all on public.mnc_auth, public.mnc_sessions, public.mnc_devices, public.mnc_attempts,\n              public.mnc_photos, public.mnc_cfg, public.team_state\n  from anon, authenticated;\n\ngrant execute on function\n  public.mnc_login(text,text), public.mnc_register(text,text,text), public.mnc_norm(text),\n  public.mnc_state(text), public.mnc_push(text,jsonb), public.mnc_photos(text), public.mnc_photo_set(text,text,text),\n  public.mnc_logout(text), public.mnc_health(), public.mnc_claim_admin(text), public.mnc_admin(text,text,jsonb)\nto anon, authenticated;\n\n-- ---------- create the admin account ----------\ndo $$\ndeclare r jsonb;\nbegin\n  r := public.mnc_claim_admin('YOUR-ADMIN-CODE');\n  if coalesce((r->>'ok')::boolean, false) is not true then\n    if r->>'err' = 'exists' then\n      raise notice 'Admin account already exists - left as it is.';\n    else\n      raise exception 'Admin code rejected (%). Replace YOUR-ADMIN-CODE with 8+ characters that include letters and numbers, then run again.', r->>'err';\n    end if;\n  end if;\nend $$;\n\ncommit;\n\n-- Optional cleanup: remove the unused email accounts from the earlier plan.\n-- Harmless if you never ran that script.\n-- delete from auth.users where email like 'mnc.%@%';\n";
+const SETUP_SQL="-- ============================================================\n--  Enactus Alex  -  one-time setup\n--  Paste this whole file in Supabase -> SQL Editor -> Run.\n--  BEFORE running: replace YOUR-ADMIN-CODE below with your own\n--  code of 8 or more characters, using letters AND numbers.\n--  You type that code to sign in as admin. Keep it private.\n--  Safe to run twice: it never deletes team data.\n-- ============================================================\nbegin;\n\ncreate extension if not exists pgcrypto with schema extensions;\n\ncreate table if not exists public.mnc_auth (\n  member_id   text primary key,\n  role        text not null default 'head',\n  name        text,\n  pin_hash    text,\n  device_id   text,\n  device_at   timestamptz,\n  active      boolean not null default true,\n  claimed     boolean not null default false,\n  created_at  timestamptz not null default now()\n);\nalter table public.mnc_auth add column if not exists name text;\nalter table public.mnc_auth add column if not exists claimed boolean not null default false;\n\ncreate table if not exists public.mnc_sessions (\n  token_hash text primary key,\n  member_id  text not null,\n  device_id  text,\n  role       text not null default 'head',\n  created_at timestamptz not null default now(),\n  last_seen  timestamptz not null default now(),\n  revoked    boolean not null default false\n);\n\ncreate table if not exists public.mnc_devices (\n  member_id  text not null,\n  device_id  text not null,\n  status     text not null default 'pending',\n  created_at timestamptz not null default now(),\n  primary key (member_id, device_id)\n);\n\ncreate table if not exists public.mnc_attempts (\n  id        bigserial primary key,\n  device_id text,\n  member_id text,\n  ok        boolean not null default false,\n  at        timestamptz not null default now()\n);\n\ncreate table if not exists public.mnc_photos (\n  member_id  text primary key,\n  data_url   text not null,\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.mnc_cfg (\n  key text primary key,\n  val jsonb not null\n);\ninsert into public.mnc_cfg (key,val) values ('approve_devices','true'::jsonb)\n  on conflict (key) do nothing;\n\n-- ---------- name helper (spacing, capitals, Arabic spelling variants) ----------\ncreate or replace function public.mnc_norm(s text)\nreturns text language sql immutable as $$\n  select regexp_replace(\n           regexp_replace(btrim(translate(lower(coalesce(s,'')),'\u0623\u0625\u0622\u0671\u0649\u0629\u0640','\u0627\u0627\u0627\u0627\u064a\u0647\u0640')), '[^[:alnum:] ]','','g'),\n         '\\s+',' ','g');\n$$;\n\n-- ---------- sign in: 4-digit PIN (head) or long code (admin) ----------\ncreate or replace function public.mnc_login(pin text, dev text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare a public.mnc_auth; fails int; tok text; ap boolean;\nbegin\n  pin := coalesce(pin,''); dev := coalesce(dev,'');\n  if length(pin) < 4 or length(dev) < 6 then\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  select count(*) into fails from public.mnc_attempts\n   where device_id = dev and not ok and at > now() - interval '15 minutes';\n  if fails >= 5 then\n    return jsonb_build_object('ok',false,'err','locked');\n  end if;\n  select * into a from public.mnc_auth\n   where active and pin_hash is not null and pin_hash = crypt(pin, pin_hash)\n   order by (role='admin') desc limit 1;\n  if a.member_id is null then\n    -- a head who registered but is waiting for approval\n    if exists(select 1 from public.mnc_auth x where not x.active and x.pin_hash is not null\n                and x.pin_hash = crypt(pin, x.pin_hash)) then\n      return jsonb_build_object('ok',false,'err','pending');\n    end if;\n    insert into public.mnc_attempts(device_id, ok) values (dev, false);\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  if a.role = 'head' then\n    select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key='approve_devices'), true) into ap;\n    if a.device_id is null then\n      update public.mnc_auth set device_id = dev, device_at = now() where member_id = a.member_id;\n    elsif a.device_id <> dev and ap then\n      insert into public.mnc_devices(member_id, device_id, status) values (a.member_id, dev, 'pending')\n        on conflict (member_id, device_id) do update set status = 'pending', created_at = now();\n      insert into public.mnc_attempts(device_id, member_id, ok) values (dev, a.member_id, false);\n      return jsonb_build_object('ok',false,'err','pending');\n    elsif a.device_id <> dev then\n      update public.mnc_auth set device_id = dev, device_at = now() where member_id = a.member_id;\n    end if;\n  end if;\n  tok := encode(gen_random_bytes(24),'hex');\n  insert into public.mnc_sessions(token_hash, member_id, device_id, role)\n    values (encode(digest(tok,'sha256'),'hex'), a.member_id, dev, a.role);\n  insert into public.mnc_attempts(device_id, member_id, ok) values (dev, a.member_id, true);\n  return jsonb_build_object('ok',true,'token',tok,'member_id',a.member_id,'role',a.role);\nend $$;\n\n-- ---------- first open: type your name once, choose a 4-digit PIN ----------\ncreate or replace function public.mnc_register(nm text, pin text, dev text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare a public.mnc_auth; tok text; ap boolean; q text; cnt int;\nbegin\n  pin := coalesce(pin,''); dev := coalesce(dev,''); q := public.mnc_norm(nm);\n  if q = '' then return jsonb_build_object('ok',false,'err','name'); end if;\n  if pin !~ '^[0-9]{4}$' then return jsonb_build_object('ok',false,'err','pinformat'); end if;\n  if pin in ('0000','1111','2222','3333','4444','5555','6666','7777','8888','9999','1234','4321','1212','2121','1122','1010') then\n    return jsonb_build_object('ok',false,'err','pinweak');\n  end if;\n  if length(dev) < 6 then return jsonb_build_object('ok',false,'err','bad'); end if;\n  if exists(select 1 from public.mnc_auth x where x.pin_hash is not null and x.role in ('head','admin')\n              and x.pin_hash = crypt(pin, x.pin_hash)) then\n    return jsonb_build_object('ok',false,'err','pintaken');\n  end if;\n\n  select * into a from public.mnc_auth\n   where role = 'head' and not claimed and public.mnc_norm(name) = q limit 1;\n  if a.member_id is null then\n    select count(*) into cnt from public.mnc_auth\n     where role = 'head' and not claimed and public.mnc_norm(name) like q || ' %';\n    if cnt = 1 then\n      select * into a from public.mnc_auth\n       where role = 'head' and not claimed and public.mnc_norm(name) like q || ' %' limit 1;\n    else\n      return jsonb_build_object('ok',false,'err','name');\n    end if;\n  end if;\n\n  select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key='approve_devices'), true) into ap;\n\n  update public.mnc_auth\n     set pin_hash = crypt(pin, gen_salt('bf',8)), claimed = true, device_id = dev, device_at = now(),\n         active = (not ap)\n   where member_id = a.member_id;\n  update public.mnc_sessions set revoked = true where member_id = a.member_id;\n\n  if ap then\n    insert into public.mnc_devices(member_id, device_id, status) values (a.member_id, dev, 'pending')\n      on conflict (member_id, device_id) do update set status = 'pending', created_at = now();\n    return jsonb_build_object('ok',false,'err','pending','mid',a.member_id);\n  end if;\n\n  tok := encode(gen_random_bytes(24),'hex');\n  insert into public.mnc_sessions(token_hash, member_id, device_id, role)\n    values (encode(digest(tok,'sha256'),'hex'), a.member_id, dev, 'head');\n  return jsonb_build_object('ok',true,'token',tok,'member_id',a.member_id,'role','head');\nend $$;\n\n-- ---------- read the team state (phones removed for heads) ----------\ncreate or replace function public.mnc_state(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; d jsonb; up timestamptz; mem jsonb; nm text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_sessions set last_seen = now() where token_hash = s.token_hash;\n  select data, updated_at into d, up from public.team_state where id = 1;\n  if d is null then d := '{}'::jsonb; end if;\n  if s.role <> 'admin' then\n    select jsonb_agg(case when (e->>'phone') is null then e else jsonb_set(e,'{phone}','\"\"'::jsonb) end)\n      into mem from jsonb_array_elements(coalesce(d->'members','[]'::jsonb)) e;\n    d := jsonb_set(d,'{members}',coalesce(mem,'[]'::jsonb),true);\n  end if;\n  select coalesce(name,'') into nm from public.mnc_auth where member_id = s.member_id;\n  return jsonb_build_object('ok',true,'role',s.role,'member_id',s.member_id,\n    'name', coalesce(nullif(nm,''), case when s.role='admin' then 'Admin' else '' end),\n    'data', d, 'updated_at', coalesce(up, now()));\nend $$;\n\n-- ---------- write the team state (admin and heads) ----------\ncreate or replace function public.mnc_push(tok text, data jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; fixed jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role not in ('admin','head') then return jsonb_build_object('ok',false,'err','denied'); end if;\n  if data is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  if s.role = 'head' then\n    -- a head never sends phone numbers: put back exactly what the admin stored\n    select jsonb_agg(jsonb_set(e,'{phone}', to_jsonb(coalesce(cur.phone,''))))\n      into fixed\n      from jsonb_array_elements(coalesce(data->'members','[]'::jsonb)) e\n      left join (select e2->>'id' as id, e2->>'phone' as phone\n                   from public.team_state t2, jsonb_array_elements(coalesce(t2.data->'members','[]'::jsonb)) e2\n                  where t2.id = 1) cur on cur.id = e->>'id';\n    data := jsonb_set(data,'{members}',coalesce(fixed,'[]'::jsonb),true);\n  end if;\n\n  update public.team_state set data = mnc_push.data, updated_at = now() where id = 1;\n  if not found then\n    insert into public.team_state(id, data, updated_at) values (1, mnc_push.data, now());\n  end if;\n  return jsonb_build_object('ok',true,'updated_at',now());\nend $$;\n\n-- ---------- photos ----------\ncreate or replace function public.mnc_photos(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; r jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  select coalesce(jsonb_object_agg(member_id, data_url),'{}'::jsonb) into r from public.mnc_photos;\n  return r;\nend $$;\n\ncreate or replace function public.mnc_photo_set(tok text, mid text, data text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  if mid is null or coalesce(data,'') !~ '^data:image/' or length(data) > 400000 then\n    return jsonb_build_object('ok',false,'err','bad');\n  end if;\n  if coalesce(data,'') = '' then\n    delete from public.mnc_photos where member_id = mid;\n    return jsonb_build_object('ok',true);\n  end if;\n  insert into public.mnc_photos(member_id, data_url, updated_at) values (mid, data, now())\n    on conflict (member_id) do update set data_url = excluded.data_url, updated_at = now();\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- sign out ----------\ncreate or replace function public.mnc_logout(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\nbegin\n  update public.mnc_sessions set revoked = true\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex');\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- setup check ----------\ncreate or replace function public.mnc_health()\nreturns jsonb language sql security definer set search_path = public, extensions as $$\n  select jsonb_build_object('ok',true,'v','11',\n    'admin', exists(select 1 from public.mnc_auth where role='admin'),\n    'accounts', (select count(*) from public.mnc_auth),\n    'state', exists(select 1 from public.team_state where id=1));\n$$;\n\n-- ---------- claim the admin account (runs once) ----------\ncreate or replace function public.mnc_claim_admin(code text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\nbegin\n  if exists(select 1 from public.mnc_auth where role='admin') then\n    return jsonb_build_object('ok',false,'err','exists');\n  end if;\n  if length(coalesce(code,'')) < 8 then return jsonb_build_object('ok',false,'err','short'); end if;\n  if code !~ '[A-Za-z]' or code !~ '[0-9]' then return jsonb_build_object('ok',false,'err','weak'); end if;\n  insert into public.mnc_auth(member_id, role, name, pin_hash, active, claimed)\n    values ('admin','admin','Admin', crypt(code, gen_salt('bf',10)), true, true);\n  return jsonb_build_object('ok',true);\nend $$;\n\n-- ---------- admin panel actions ----------\ncreate or replace function public.mnc_admin(tok text, act text, arg jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; mid text; dv text; r jsonb; nm text; newid text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  mid := nullif(arg->>'mid',''); dv := nullif(arg->>'dev',''); nm := nullif(btrim(coalesce(arg->>'name','')),'');\n\n  if act = 'overview' then\n    select jsonb_build_object(\n      'pending', coalesce((select jsonb_agg(jsonb_build_object('mid',d.member_id,'dev',d.device_id,'at',d.created_at,\n                    'name', coalesce((select a.name from public.mnc_auth a where a.member_id = d.member_id), d.member_id))\n                    order by d.created_at desc)\n                  from public.mnc_devices d where d.status='pending'), '[]'::jsonb),\n      'heads', coalesce((select jsonb_agg(jsonb_build_object('mid',a.member_id,'name',coalesce(a.name,a.member_id),\n                    'active',a.active,'claimed',a.claimed,'dev',a.device_id,'at',a.device_at) order by coalesce(a.name,a.member_id))\n                  from public.mnc_auth a where a.role='head'), '[]'::jsonb),\n      'attempts', coalesce((select jsonb_agg(jsonb_build_object('at',x.at,'mid',x.member_id,'dev',x.device_id) order by x.at desc)\n                  from (select * from public.mnc_attempts where not ok order by at desc limit 15) x), '[]'::jsonb),\n      'cfg', coalesce((select jsonb_object_agg(key,val) from public.mnc_cfg), '{}'::jsonb)\n    ) into r;\n    return jsonb_build_object('ok',true,'data',r);\n\n  elsif act = 'head_add' then\n    if nm is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    if exists(select 1 from public.mnc_auth where role='head' and public.mnc_norm(name) = public.mnc_norm(nm)) then\n      return jsonb_build_object('ok',false,'err','dup');\n    end if;\n    newid := 'h' || lower(substr(encode(gen_random_bytes(4),'hex'),1,8));\n    insert into public.mnc_auth(member_id, role, name, active, claimed) values (newid,'head',nm,true,false);\n    return jsonb_build_object('ok',true,'mid',newid);\n\n  elsif act = 'head_rename' then\n    if nm is null or mid is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    update public.mnc_auth set name = nm where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'head_del' then\n    delete from public.mnc_auth where member_id = mid and role='head';\n    delete from public.mnc_sessions where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'approve' then\n    update public.mnc_auth set device_id = dv, device_at = now(), active = true where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    update public.mnc_devices set status='approved' where member_id = mid and device_id = dv;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'deny' then\n    update public.mnc_devices set status='denied' where member_id = mid and device_id = dv;\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head' and not active;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'reset' then\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'unbind' then\n    update public.mnc_auth set device_id = null, device_at = null where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'disable' then\n    update public.mnc_auth set active = false where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'enable' then\n    update public.mnc_auth set active = true where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'cfg' then\n    insert into public.mnc_cfg(key,val) values (arg->>'key', coalesce(arg->'val','false'::jsonb))\n      on conflict (key) do update set val = excluded.val;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'attempts_clear' then\n    delete from public.mnc_attempts where not ok;\n    return jsonb_build_object('ok',true);\n\n  end if;\n  return jsonb_build_object('ok',false,'err','act');\nend $$;\n\n-- ---------- close every table to the public key ----------\nalter table public.mnc_auth     enable row level security;\nalter table public.mnc_sessions enable row level security;\nalter table public.mnc_devices  enable row level security;\nalter table public.mnc_attempts enable row level security;\nalter table public.mnc_photos   enable row level security;\nalter table public.mnc_cfg      enable row level security;\nalter table public.team_state   enable row level security;\n\ndo $$\ndeclare r record;\nbegin\n  for r in select policyname, tablename from pg_policies\n            where schemaname='public'\n              and tablename in ('team_state','mnc_auth','mnc_sessions','mnc_devices','mnc_attempts','mnc_photos','mnc_cfg')\n  loop\n    execute format('drop policy %I on public.%I', r.policyname, r.tablename);\n  end loop;\nend $$;\n\nrevoke all on public.mnc_auth, public.mnc_sessions, public.mnc_devices, public.mnc_attempts,\n              public.mnc_photos, public.mnc_cfg, public.team_state\n  from anon, authenticated;\n\ngrant execute on function\n  public.mnc_login(text,text), public.mnc_register(text,text,text), public.mnc_norm(text),\n  public.mnc_state(text), public.mnc_push(text,jsonb), public.mnc_photos(text), public.mnc_photo_set(text,text,text),\n  public.mnc_logout(text), public.mnc_health(), public.mnc_claim_admin(text), public.mnc_admin(text,text,jsonb)\nto anon, authenticated;\n\n-- ---------- create the admin account ----------\ndo $$\ndeclare r jsonb;\nbegin\n  r := public.mnc_claim_admin('YOUR-ADMIN-CODE');\n  if coalesce((r->>'ok')::boolean, false) is not true then\n    if r->>'err' = 'exists' then\n      raise notice 'Admin account already exists - left as it is.';\n    else\n      raise exception 'Admin code rejected (%). Replace YOUR-ADMIN-CODE with 8+ characters that include letters and numbers, then run again.', r->>'err';\n    end if;\n  end if;\nend $$;\n\ncommit;\n\n-- Optional cleanup: remove the unused email accounts from the earlier plan.\n-- Harmless if you never ran that script.\n-- delete from auth.users where email like 'mnc.%@%';\n";
 /* ============ v11 cloud: PIN sign-in, token sessions, photos ============ */
 const MNC_DEV='mnc_device';
 function devId(){
@@ -2029,7 +2043,7 @@ window.Cloud=Cloud;
  };
 })();
 
-const SETUP_SQL_V26="-- ============================================================\n--  Enactus Alex · Team Hub  v27\n--  Committees, roles, chat rooms and member photos.\n--\n--  Run this ONCE in Supabase -> SQL Editor -> Run.\n--  Run it AFTER the v11 setup (it builds on mnc_auth,\n--  mnc_sessions, mnc_devices and team_state).\n--  Safe to run more than once. It never deletes team data.\n--\n--  What it enforces, on the server, not on the phone:\n--   * every account carries an approved committee and role;\n--   * a person only ever receives their own committee's data;\n--   * only an approved HR / President / Vice President / admin\n--     receives every committee;\n--   * a head can only write their own committee's slice of the\n--     team state - other committees are untouched by their push;\n--   * the chat checks the same approved committee on every read\n--     and every send.\n--  The anon key in the page cannot read any table directly:\n--  RLS is on and all table privileges are revoked, so the only\n--  way in is through these functions.\n-- ============================================================\nbegin;\n\n-- ---------- 1. approved committee + role on the account row ----------\nalter table public.mnc_auth add column if not exists comm     text;\nalter table public.mnc_auth add column if not exists pos      text not null default 'member';\nalter table public.mnc_auth add column if not exists req_comm text;\nalter table public.mnc_auth add column if not exists req_pos  text;\n\n-- ---------- 2. accounts that already existed are Media & Marketing ----------\ndo $$\ndeclare done boolean;\nbegin\n  select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key = 'v27_migrated'), false) into done;\n  if not done then\n    update public.mnc_auth set comm = 'mm' where role <> 'admin' and comm is null;\n    insert into public.mnc_cfg(key,val) values ('v27_migrated','true'::jsonb)\n      on conflict (key) do update set val = 'true'::jsonb;\n  end if;\nend $$;\n\n-- ---------- 3. chat table ----------\ncreate table if not exists public.mnc_chat (\n  id         bigserial primary key,\n  comm       text not null,\n  member_id  text,\n  name       text,\n  body       text not null,\n  created_at timestamptz not null default now()\n);\ncreate index if not exists mnc_chat_comm_id_idx on public.mnc_chat (comm, id desc);\nalter table public.mnc_chat enable row level security;\n\n-- ---------- 4. helpers ----------\ncreate or replace function public.mnc_who(tok text)\nreturns public.mnc_auth language sql stable security definer set search_path = public, extensions as $$\n  select a.* from public.mnc_auth a\n   where a.member_id = (select s.member_id from public.mnc_sessions s\n                         where s.token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex')\n                           and not s.revoked\n                         limit 1)\n   limit 1;\n$$;\n\ncreate or replace function public.mnc_sees_all(a public.mnc_auth)\nreturns boolean language sql immutable as $$\n  select coalesce(a.role = 'admin' or a.comm = 'hr' or a.pos in ('president','vice'), false);\n$$;\n\ncreate or replace function public.mnc_can_comm(a public.mnc_auth, comm text)\nreturns boolean language sql immutable as $$\n  select coalesce(a.member_id is not null\n                  and (a.role = 'admin' or a.comm = 'hr' or a.pos in ('president','vice') or comm = a.comm\n                       or (comm = 'team' and a.role = 'head')),\n                  false);\n$$;\n\ncreate or replace function public.mnc_my_comm(a public.mnc_auth)\nreturns text language sql immutable as $$ select a.comm; $$;\n\n-- ---------- 5. the person asks for a committee; it is not granted yet ----------\ncreate or replace function public.mnc_req_role(nm text, pin text, comm text, pos text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth;\nbegin\n  comm := nullif(btrim(coalesce(comm,'')),'');\n  pos  := nullif(btrim(coalesce(pos,'')),'');\n  if comm is null or comm not in ('mm','hr','pr','pm','ps') then\n    return jsonb_build_object('ok',false,'err','comm');\n  end if;\n  select * into a from public.mnc_auth\n   where role = 'head' and pin_hash is not null\n     and pin_hash = crypt(coalesce(pin,''), pin_hash)\n   limit 1;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_auth\n     set req_comm = comm,\n         req_pos  = coalesce(pos, case when comm in ('pres','vice') then comm else 'member' end)\n   where member_id = a.member_id;\n  return jsonb_build_object('ok',true,'comm',a.comm,'pos',a.pos,'req_comm',comm);\nend $$;\n\n-- ---------- 6. read the team state: filtered by approved committee ----------\ncreate or replace function public.mnc_state(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare s public.mnc_sessions; a public.mnc_auth; d jsonb; d2 jsonb; up timestamptz; mem jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_sessions set last_seen = now() where token_hash = s.token_hash;\n  select * into a from public.mnc_auth where member_id = s.member_id;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n\n  select data, updated_at into d, up from public.team_state where id = 1;\n  if d is null then d := '{}'::jsonb; end if;\n\n  if not public.mnc_sees_all(a) then\n    if a.comm is null then\n      d := jsonb_build_object('__c','{}'::jsonb);\n    else\n      d := jsonb_build_object(\n             'lang',     d->'lang',\n             'notifHour',d->'notifHour',\n             '__c',      jsonb_build_object(a.comm, coalesce(d->'__c'->a.comm,'{}'::jsonb)));\n    end if;\n  end if;\n\n  -- phone numbers: admin and the see-all roles keep every number.\n  -- A head keeps the numbers of the members inside their own committee only.\n  if a.role <> 'admin' and not public.mnc_sees_all(a) then\n    select coalesce(jsonb_object_agg(k,\n             case when k = a.comm then v\n                  else jsonb_set(v,'{members}',coalesce((\n                        select jsonb_agg(case when (e->>'phone') is null then e else jsonb_set(e,'{phone}','\"\"'::jsonb) end)\n                          from jsonb_array_elements(coalesce(v->'members','[]'::jsonb)) e),'[]'::jsonb),true)\n             end),'{}'::jsonb)\n      into d2\n      from jsonb_each(coalesce(d->'__c','{}'::jsonb)) as x(k,v);\n    d := jsonb_set(d,'{__c}',coalesce(d2,'{}'::jsonb),true);\n  end if;\n\n  return jsonb_build_object('ok',true,\n    'role', a.role,\n    'member_id', a.member_id,\n    'name', coalesce(nullif(a.name,''), case when a.role = 'admin' then 'Admin' else '' end),\n    'comm', a.comm,\n    'pos',  coalesce(a.pos,'member'),\n    'req_comm', a.req_comm,\n    'data', d,\n    'updated_at', coalesce(up, now()));\nend $$;\n\n-- ---------- 7. write: a head can only replace their own committee ----------\ncreate or replace function public.mnc_push(tok text, data jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; a public.mnc_auth; box jsonb; fixed jsonb; cur jsonb; nd jsonb;\nbegin\n  nd := data;\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  select * into a from public.mnc_auth where member_id = s.member_id;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if not a.active then return jsonb_build_object('ok',false,'err','disabled'); end if;\n  if nd is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  if a.role = 'admin' then\n    update public.team_state t set data = nd, updated_at = now() where t.id = 1;\n    if not found then\n      insert into public.team_state(id, data, updated_at) values (1, nd, now());\n    end if;\n    return jsonb_build_object('ok',true,'updated_at',now());\n  end if;\n\n  if a.comm is null then return jsonb_build_object('ok',false,'err','nocomm'); end if;\n  box := nd->'__c'->a.comm;\n  if box is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  select t.data into cur from public.team_state t where t.id = 1;\n  select jsonb_agg(jsonb_set(e,'{phone}', to_jsonb(coalesce(old.phone,''))))\n    into fixed\n    from jsonb_array_elements(coalesce(box->'members','[]'::jsonb)) e\n    left join (select e2->>'id' as id, e2->>'phone' as phone\n                 from jsonb_array_elements(coalesce(cur->'__c'->a.comm->'members','[]'::jsonb)) e2) old\n      on old.id = e->>'id';\n  box := jsonb_set(box,'{members}', coalesce(fixed,'[]'::jsonb), true);\n\n  update public.team_state t\n     set data = jsonb_set(coalesce(t.data,'{}'::jsonb), array['__c',a.comm], box, true),\n         updated_at = now()\n   where t.id = 1;\n  if not found then\n    insert into public.team_state(id, data, updated_at)\n      values (1, jsonb_build_object('__c', jsonb_build_object(a.comm, box)), now());\n  end if;\n  return jsonb_build_object('ok',true,'updated_at',now());\nend $$;\n\n-- ---------- 8. chat: same approved committee on every read and send ----------\ncreate or replace function public.mnc_chat_list(tok text, comm text default '', after bigint default 0, lim int default 80)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth; r jsonb;\nbegin\n  a := public.mnc_who(tok);\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if coalesce(comm,'') <> '' and not public.mnc_can_comm(a, comm) then\n    return jsonb_build_object('ok',false,'err','denied');\n  end if;\n  select coalesce(jsonb_agg(x order by x.id), '[]'::jsonb) into r from (\n    select c.id, c.comm, c.member_id, c.name, c.body, c.created_at\n      from public.mnc_chat c\n     where c.id > coalesce(after,0)\n       and ( (coalesce(comm,'') <> '' and c.comm = comm)\n             or (coalesce(comm,'') =  '' and public.mnc_can_comm(a, c.comm)) )\n     order by c.id desc\n     limit greatest(1, least(coalesce(lim,80), 200))\n  ) x;\n  return jsonb_build_object('ok',true,'comm',a.comm,'msgs',coalesce(r,'[]'::jsonb));\nend $$;\n\ncreate or replace function public.mnc_chat_send(tok text, comm text, body text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth; row public.mnc_chat;\nbegin\n  a := public.mnc_who(tok);\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  body := btrim(coalesce(body,''));\n  if body = '' then return jsonb_build_object('ok',false,'err','empty'); end if;\n  if not public.mnc_can_comm(a, comm) then return jsonb_build_object('ok',false,'err','denied'); end if;\n  insert into public.mnc_chat (comm, member_id, name, body)\n    values (comm, a.member_id, coalesce(a.name,''), left(body, 2000))\n    returning * into row;\n  return jsonb_build_object('ok',true,'msg',jsonb_build_object(\n    'id',row.id,'comm',row.comm,'member_id',row.member_id,'name',row.name,'body',row.body,'created_at',row.created_at));\nend $$;\n\n-- ---------- 9. photo bucket ----------\ninsert into storage.buckets (id, name, public)\n  values ('mnc-photos','mnc-photos', true)\n  on conflict (id) do update set public = true;\n\ndrop policy if exists mnc_photos_read on storage.objects;\ncreate policy mnc_photos_read on storage.objects\n  for select to anon, authenticated using (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_write on storage.objects;\ncreate policy mnc_photos_write on storage.objects\n  for insert to anon, authenticated with check (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_update on storage.objects;\ncreate policy mnc_photos_update on storage.objects\n  for update to anon, authenticated using (bucket_id = 'mnc-photos') with check (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_delete on storage.objects;\ncreate policy mnc_photos_delete on storage.objects\n  for delete to anon, authenticated using (bucket_id = 'mnc-photos');\n\n-- ---------- 10. admin panel: approve committee + role ----------\ncreate or replace function public.mnc_admin(tok text, act text, arg jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare s public.mnc_sessions; acc public.mnc_auth; mid text; dv text; r jsonb; nm text; newid text; ck text; pk text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  mid := nullif(arg->>'mid',''); dv := nullif(arg->>'dev',''); nm := nullif(btrim(coalesce(arg->>'name','')),'');\n  ck := nullif(arg->>'comm',''); pk := nullif(arg->>'pos','');\n\n  if act = 'overview' then\n    select jsonb_build_object(\n      'pending', coalesce((select jsonb_agg(jsonb_build_object('mid',d.member_id,'dev',d.device_id,'at',d.created_at,\n                    'name', coalesce((select a.name from public.mnc_auth a where a.member_id = d.member_id), d.member_id),\n                    'req_comm', (select a.req_comm from public.mnc_auth a where a.member_id = d.member_id),\n                    'comm', (select a.comm from public.mnc_auth a where a.member_id = d.member_id))\n                    order by d.created_at desc)\n                  from public.mnc_devices d where d.status='pending'), '[]'::jsonb),\n      'heads', coalesce((select jsonb_agg(jsonb_build_object('mid',a.member_id,'name',coalesce(a.name,a.member_id),\n                    'active',a.active,'claimed',a.claimed,'dev',a.device_id,'at',a.device_at,\n                    'comm',a.comm,'pos',a.pos,'req_comm',a.req_comm)\n                    order by coalesce(a.name,a.member_id))\n                  from public.mnc_auth a where a.role='head'), '[]'::jsonb),\n      'attempts', coalesce((select jsonb_agg(jsonb_build_object('at',x.at,'mid',x.member_id,'dev',x.device_id) order by x.at desc)\n                  from (select * from public.mnc_attempts where not ok order by at desc limit 15) x), '[]'::jsonb),\n      'cfg', coalesce((select jsonb_object_agg(key,val) from public.mnc_cfg), '{}'::jsonb)\n    ) into r;\n    return jsonb_build_object('ok',true,'data',r);\n\n  elsif act = 'head_add' then\n    if nm is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    if exists(select 1 from public.mnc_auth where role='head' and public.mnc_norm(name) = public.mnc_norm(nm)) then\n      return jsonb_build_object('ok',false,'err','dup');\n    end if;\n    newid := 'h' || lower(substr(encode(gen_random_bytes(4),'hex'),1,8));\n    insert into public.mnc_auth(member_id, role, name, active, claimed, comm, pos)\n      values (newid,'head',nm,true,false,ck,coalesce(pk,'member'));\n    return jsonb_build_object('ok',true,'mid',newid);\n\n  elsif act = 'set_comm' then\n    if mid is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    select * into acc from public.mnc_auth where member_id = mid and role = 'head';\n    if acc.member_id is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    ck := coalesce(ck, acc.comm, 'mm');\n    pk := coalesce(pk, 'member');\n    update public.mnc_auth set comm = ck, pos = pk, req_comm = null, req_pos = null\n     where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true,'comm',ck,'pos',pk);\n\n  elsif act = 'head_rename' then\n    if nm is null or mid is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    update public.mnc_auth set name = nm where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'head_del' then\n    delete from public.mnc_auth where member_id = mid and role='head';\n    delete from public.mnc_sessions where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'approve' then\n    if mid is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    select * into acc from public.mnc_auth where member_id = mid;\n    if acc.member_id is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    ck := coalesce(ck, acc.comm, acc.req_comm, 'mm');\n    pk := coalesce(pk, case when acc.comm is null then coalesce(nullif(acc.req_pos,''),'member')\n                            else coalesce(acc.pos,'member') end);\n    \n    update public.mnc_auth set device_id = dv, device_at = now(), active = true, comm = ck, pos = pk\n     where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    update public.mnc_devices set status='approved' where member_id = mid and device_id = dv;\n    return jsonb_build_object('ok',true,'comm',ck,'pos',pk);\n\n  elsif act = 'deny' then\n    update public.mnc_devices set status='denied' where member_id = mid and device_id = dv;\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head' and not active;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'reset' then\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'unbind' then\n    update public.mnc_auth set device_id = null, device_at = null where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'disable' then\n    update public.mnc_auth set active = false where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'enable' then\n    update public.mnc_auth set active = true where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'cfg' then\n    insert into public.mnc_cfg(key,val) values (arg->>'key', coalesce(arg->'val','false'::jsonb))\n      on conflict (key) do update set val = excluded.val;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'attempts_clear' then\n    delete from public.mnc_attempts where not ok;\n    return jsonb_build_object('ok',true);\n\n  end if;\n  return jsonb_build_object('ok',false,'err','act');\nend $$;\n\n-- ---------- 11. lock the tables down (RLS on, no direct access) ----------\nalter table public.mnc_auth     enable row level security;\nalter table public.mnc_sessions enable row level security;\nalter table public.mnc_devices  enable row level security;\nalter table public.mnc_attempts enable row level security;\nalter table public.mnc_photos   enable row level security;\nalter table public.mnc_cfg      enable row level security;\nalter table public.team_state   enable row level security;\nalter table public.mnc_chat     enable row level security;\n\ndo $$\ndeclare r record;\nbegin\n  for r in select policyname, tablename from pg_policies\n            where schemaname='public'\n              and tablename in ('team_state','mnc_auth','mnc_sessions','mnc_devices','mnc_attempts','mnc_photos','mnc_cfg','mnc_chat')\n  loop\n    execute format('drop policy %I on public.%I', r.policyname, r.tablename);\n  end loop;\nend $$;\n\nrevoke all on public.mnc_auth, public.mnc_sessions, public.mnc_devices, public.mnc_attempts,\n              public.mnc_photos, public.mnc_cfg, public.team_state, public.mnc_chat\n  from anon, authenticated;\n\ngrant execute on function\n  public.mnc_login(text,text), public.mnc_register(text,text,text), public.mnc_norm(text),\n  public.mnc_state(text), public.mnc_push(text,jsonb),\n  public.mnc_photos(text), public.mnc_photo_set(text,text,text),\n  public.mnc_logout(text), public.mnc_health(), public.mnc_claim_admin(text),\n  public.mnc_admin(text,text,jsonb),\n  public.mnc_req_role(text,text,text,text),\n  public.mnc_who(text), public.mnc_sees_all(public.mnc_auth), public.mnc_can_comm(public.mnc_auth,text),\n  public.mnc_my_comm(public.mnc_auth),\n  public.mnc_chat_list(text,text,bigint,int), public.mnc_chat_send(text,text,text)\nto anon, authenticated;\n\ncommit;\n"
+const SETUP_SQL_V26="-- ============================================================\n--  Enactus Alex  v27\n--  Committees, roles, chat rooms and member photos.\n--\n--  Run this ONCE in Supabase -> SQL Editor -> Run.\n--  Run it AFTER the v11 setup (it builds on mnc_auth,\n--  mnc_sessions, mnc_devices and team_state).\n--  Safe to run more than once. It never deletes team data.\n--\n--  What it enforces, on the server, not on the phone:\n--   * every account carries an approved committee and role;\n--   * a person only ever receives their own committee's data;\n--   * only an approved HR / President / Vice President / admin\n--     receives every committee;\n--   * a head can only write their own committee's slice of the\n--     team state - other committees are untouched by their push;\n--   * the chat checks the same approved committee on every read\n--     and every send.\n--  The anon key in the page cannot read any table directly:\n--  RLS is on and all table privileges are revoked, so the only\n--  way in is through these functions.\n-- ============================================================\nbegin;\n\n-- ---------- 1. approved committee + role on the account row ----------\nalter table public.mnc_auth add column if not exists comm     text;\nalter table public.mnc_auth add column if not exists pos      text not null default 'member';\nalter table public.mnc_auth add column if not exists req_comm text;\nalter table public.mnc_auth add column if not exists req_pos  text;\n\n-- ---------- 2. accounts that already existed are Media & Marketing ----------\ndo $$\ndeclare done boolean;\nbegin\n  select coalesce((select (val #>> '{}')::boolean from public.mnc_cfg where key = 'v27_migrated'), false) into done;\n  if not done then\n    update public.mnc_auth set comm = 'mm' where role <> 'admin' and comm is null;\n    insert into public.mnc_cfg(key,val) values ('v27_migrated','true'::jsonb)\n      on conflict (key) do update set val = 'true'::jsonb;\n  end if;\nend $$;\n\n-- ---------- 3. chat table ----------\ncreate table if not exists public.mnc_chat (\n  id         bigserial primary key,\n  comm       text not null,\n  member_id  text,\n  name       text,\n  body       text not null,\n  created_at timestamptz not null default now()\n);\ncreate index if not exists mnc_chat_comm_id_idx on public.mnc_chat (comm, id desc);\nalter table public.mnc_chat enable row level security;\n\n-- ---------- 4. helpers ----------\ncreate or replace function public.mnc_who(tok text)\nreturns public.mnc_auth language sql stable security definer set search_path = public, extensions as $$\n  select a.* from public.mnc_auth a\n   where a.member_id = (select s.member_id from public.mnc_sessions s\n                         where s.token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex')\n                           and not s.revoked\n                         limit 1)\n   limit 1;\n$$;\n\ncreate or replace function public.mnc_sees_all(a public.mnc_auth)\nreturns boolean language sql immutable as $$\n  select coalesce(a.role = 'admin' or a.comm = 'hr' or a.pos in ('president','vice'), false);\n$$;\n\ncreate or replace function public.mnc_can_comm(a public.mnc_auth, comm text)\nreturns boolean language sql immutable as $$\n  select coalesce(a.member_id is not null\n                  and (a.role = 'admin' or a.comm = 'hr' or a.pos in ('president','vice') or comm = a.comm\n                       or (comm = 'team' and a.role = 'head')),\n                  false);\n$$;\n\ncreate or replace function public.mnc_my_comm(a public.mnc_auth)\nreturns text language sql immutable as $$ select a.comm; $$;\n\n-- ---------- 5. the person asks for a committee; it is not granted yet ----------\ncreate or replace function public.mnc_req_role(nm text, pin text, comm text, pos text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth;\nbegin\n  comm := nullif(btrim(coalesce(comm,'')),'');\n  pos  := nullif(btrim(coalesce(pos,'')),'');\n  if comm is null or comm not in ('mm','hr','pr','pm','ps') then\n    return jsonb_build_object('ok',false,'err','comm');\n  end if;\n  select * into a from public.mnc_auth\n   where role = 'head' and pin_hash is not null\n     and pin_hash = crypt(coalesce(pin,''), pin_hash)\n   limit 1;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_auth\n     set req_comm = comm,\n         req_pos  = coalesce(pos, case when comm in ('pres','vice') then comm else 'member' end)\n   where member_id = a.member_id;\n  return jsonb_build_object('ok',true,'comm',a.comm,'pos',a.pos,'req_comm',comm);\nend $$;\n\n-- ---------- 6. read the team state: filtered by approved committee ----------\ncreate or replace function public.mnc_state(tok text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare s public.mnc_sessions; a public.mnc_auth; d jsonb; d2 jsonb; up timestamptz; mem jsonb;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  update public.mnc_sessions set last_seen = now() where token_hash = s.token_hash;\n  select * into a from public.mnc_auth where member_id = s.member_id;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n\n  select data, updated_at into d, up from public.team_state where id = 1;\n  if d is null then d := '{}'::jsonb; end if;\n\n  if not public.mnc_sees_all(a) then\n    if a.comm is null then\n      d := jsonb_build_object('__c','{}'::jsonb);\n    else\n      d := jsonb_build_object(\n             'lang',     d->'lang',\n             'notifHour',d->'notifHour',\n             '__c',      jsonb_build_object(a.comm, coalesce(d->'__c'->a.comm,'{}'::jsonb)));\n    end if;\n  end if;\n\n  -- phone numbers: admin and the see-all roles keep every number.\n  -- A head keeps the numbers of the members inside their own committee only.\n  if a.role <> 'admin' and not public.mnc_sees_all(a) then\n    select coalesce(jsonb_object_agg(k,\n             case when k = a.comm then v\n                  else jsonb_set(v,'{members}',coalesce((\n                        select jsonb_agg(case when (e->>'phone') is null then e else jsonb_set(e,'{phone}','\"\"'::jsonb) end)\n                          from jsonb_array_elements(coalesce(v->'members','[]'::jsonb)) e),'[]'::jsonb),true)\n             end),'{}'::jsonb)\n      into d2\n      from jsonb_each(coalesce(d->'__c','{}'::jsonb)) as x(k,v);\n    d := jsonb_set(d,'{__c}',coalesce(d2,'{}'::jsonb),true);\n  end if;\n\n  return jsonb_build_object('ok',true,\n    'role', a.role,\n    'member_id', a.member_id,\n    'name', coalesce(nullif(a.name,''), case when a.role = 'admin' then 'Admin' else '' end),\n    'comm', a.comm,\n    'pos',  coalesce(a.pos,'member'),\n    'req_comm', a.req_comm,\n    'data', d,\n    'updated_at', coalesce(up, now()));\nend $$;\n\n-- ---------- 7. write: a head can only replace their own committee ----------\ncreate or replace function public.mnc_push(tok text, data jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\ndeclare s public.mnc_sessions; a public.mnc_auth; box jsonb; fixed jsonb; cur jsonb; nd jsonb;\nbegin\n  nd := data;\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  select * into a from public.mnc_auth where member_id = s.member_id;\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if not a.active then return jsonb_build_object('ok',false,'err','disabled'); end if;\n  if nd is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  if a.role = 'admin' then\n    update public.team_state t set data = nd, updated_at = now() where t.id = 1;\n    if not found then\n      insert into public.team_state(id, data, updated_at) values (1, nd, now());\n    end if;\n    return jsonb_build_object('ok',true,'updated_at',now());\n  end if;\n\n  if a.comm is null then return jsonb_build_object('ok',false,'err','nocomm'); end if;\n  box := nd->'__c'->a.comm;\n  if box is null then return jsonb_build_object('ok',false,'err','empty'); end if;\n\n  select t.data into cur from public.team_state t where t.id = 1;\n  select jsonb_agg(jsonb_set(e,'{phone}', to_jsonb(coalesce(old.phone,''))))\n    into fixed\n    from jsonb_array_elements(coalesce(box->'members','[]'::jsonb)) e\n    left join (select e2->>'id' as id, e2->>'phone' as phone\n                 from jsonb_array_elements(coalesce(cur->'__c'->a.comm->'members','[]'::jsonb)) e2) old\n      on old.id = e->>'id';\n  box := jsonb_set(box,'{members}', coalesce(fixed,'[]'::jsonb), true);\n\n  update public.team_state t\n     set data = jsonb_set(coalesce(t.data,'{}'::jsonb), array['__c',a.comm], box, true),\n         updated_at = now()\n   where t.id = 1;\n  if not found then\n    insert into public.team_state(id, data, updated_at)\n      values (1, jsonb_build_object('__c', jsonb_build_object(a.comm, box)), now());\n  end if;\n  return jsonb_build_object('ok',true,'updated_at',now());\nend $$;\n\n-- ---------- 8. chat: same approved committee on every read and send ----------\ncreate or replace function public.mnc_chat_list(tok text, comm text default '', after bigint default 0, lim int default 80)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth; r jsonb;\nbegin\n  a := public.mnc_who(tok);\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if coalesce(comm,'') <> '' and not public.mnc_can_comm(a, comm) then\n    return jsonb_build_object('ok',false,'err','denied');\n  end if;\n  select coalesce(jsonb_agg(x order by x.id), '[]'::jsonb) into r from (\n    select c.id, c.comm, c.member_id, c.name, c.body, c.created_at\n      from public.mnc_chat c\n     where c.id > coalesce(after,0)\n       and ( (coalesce(comm,'') <> '' and c.comm = comm)\n             or (coalesce(comm,'') =  '' and public.mnc_can_comm(a, c.comm)) )\n     order by c.id desc\n     limit greatest(1, least(coalesce(lim,80), 200))\n  ) x;\n  return jsonb_build_object('ok',true,'comm',a.comm,'msgs',coalesce(r,'[]'::jsonb));\nend $$;\n\ncreate or replace function public.mnc_chat_send(tok text, comm text, body text)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare a public.mnc_auth; row public.mnc_chat;\nbegin\n  a := public.mnc_who(tok);\n  if a.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  body := btrim(coalesce(body,''));\n  if body = '' then return jsonb_build_object('ok',false,'err','empty'); end if;\n  if not public.mnc_can_comm(a, comm) then return jsonb_build_object('ok',false,'err','denied'); end if;\n  insert into public.mnc_chat (comm, member_id, name, body)\n    values (comm, a.member_id, coalesce(a.name,''), left(body, 2000))\n    returning * into row;\n  return jsonb_build_object('ok',true,'msg',jsonb_build_object(\n    'id',row.id,'comm',row.comm,'member_id',row.member_id,'name',row.name,'body',row.body,'created_at',row.created_at));\nend $$;\n\n-- ---------- 9. photo bucket ----------\ninsert into storage.buckets (id, name, public)\n  values ('mnc-photos','mnc-photos', true)\n  on conflict (id) do update set public = true;\n\ndrop policy if exists mnc_photos_read on storage.objects;\ncreate policy mnc_photos_read on storage.objects\n  for select to anon, authenticated using (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_write on storage.objects;\ncreate policy mnc_photos_write on storage.objects\n  for insert to anon, authenticated with check (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_update on storage.objects;\ncreate policy mnc_photos_update on storage.objects\n  for update to anon, authenticated using (bucket_id = 'mnc-photos') with check (bucket_id = 'mnc-photos');\ndrop policy if exists mnc_photos_delete on storage.objects;\ncreate policy mnc_photos_delete on storage.objects\n  for delete to anon, authenticated using (bucket_id = 'mnc-photos');\n\n-- ---------- 10. admin panel: approve committee + role ----------\ncreate or replace function public.mnc_admin(tok text, act text, arg jsonb)\nreturns jsonb language plpgsql security definer set search_path = public, extensions as $$\n#variable_conflict use_variable\ndeclare s public.mnc_sessions; acc public.mnc_auth; mid text; dv text; r jsonb; nm text; newid text; ck text; pk text;\nbegin\n  select * into s from public.mnc_sessions\n   where token_hash = encode(digest(coalesce(tok,''),'sha256'),'hex') and not revoked limit 1;\n  if s.member_id is null then return jsonb_build_object('ok',false,'err','auth'); end if;\n  if s.role <> 'admin' then return jsonb_build_object('ok',false,'err','denied'); end if;\n  mid := nullif(arg->>'mid',''); dv := nullif(arg->>'dev',''); nm := nullif(btrim(coalesce(arg->>'name','')),'');\n  ck := nullif(arg->>'comm',''); pk := nullif(arg->>'pos','');\n\n  if act = 'overview' then\n    select jsonb_build_object(\n      'pending', coalesce((select jsonb_agg(jsonb_build_object('mid',d.member_id,'dev',d.device_id,'at',d.created_at,\n                    'name', coalesce((select a.name from public.mnc_auth a where a.member_id = d.member_id), d.member_id),\n                    'req_comm', (select a.req_comm from public.mnc_auth a where a.member_id = d.member_id),\n                    'comm', (select a.comm from public.mnc_auth a where a.member_id = d.member_id))\n                    order by d.created_at desc)\n                  from public.mnc_devices d where d.status='pending'), '[]'::jsonb),\n      'heads', coalesce((select jsonb_agg(jsonb_build_object('mid',a.member_id,'name',coalesce(a.name,a.member_id),\n                    'active',a.active,'claimed',a.claimed,'dev',a.device_id,'at',a.device_at,\n                    'comm',a.comm,'pos',a.pos,'req_comm',a.req_comm)\n                    order by coalesce(a.name,a.member_id))\n                  from public.mnc_auth a where a.role='head'), '[]'::jsonb),\n      'attempts', coalesce((select jsonb_agg(jsonb_build_object('at',x.at,'mid',x.member_id,'dev',x.device_id) order by x.at desc)\n                  from (select * from public.mnc_attempts where not ok order by at desc limit 15) x), '[]'::jsonb),\n      'cfg', coalesce((select jsonb_object_agg(key,val) from public.mnc_cfg), '{}'::jsonb)\n    ) into r;\n    return jsonb_build_object('ok',true,'data',r);\n\n  elsif act = 'head_add' then\n    if nm is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    if exists(select 1 from public.mnc_auth where role='head' and public.mnc_norm(name) = public.mnc_norm(nm)) then\n      return jsonb_build_object('ok',false,'err','dup');\n    end if;\n    newid := 'h' || lower(substr(encode(gen_random_bytes(4),'hex'),1,8));\n    insert into public.mnc_auth(member_id, role, name, active, claimed, comm, pos)\n      values (newid,'head',nm,true,false,ck,coalesce(pk,'member'));\n    return jsonb_build_object('ok',true,'mid',newid);\n\n  elsif act = 'set_comm' then\n    if mid is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    select * into acc from public.mnc_auth where member_id = mid and role = 'head';\n    if acc.member_id is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    ck := coalesce(ck, acc.comm, 'mm');\n    pk := coalesce(pk, 'member');\n    update public.mnc_auth set comm = ck, pos = pk, req_comm = null, req_pos = null\n     where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true,'comm',ck,'pos',pk);\n\n  elsif act = 'head_rename' then\n    if nm is null or mid is null then return jsonb_build_object('ok',false,'err','name'); end if;\n    update public.mnc_auth set name = nm where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'head_del' then\n    delete from public.mnc_auth where member_id = mid and role='head';\n    delete from public.mnc_sessions where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'approve' then\n    if mid is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    select * into acc from public.mnc_auth where member_id = mid;\n    if acc.member_id is null then return jsonb_build_object('ok',false,'err','mid'); end if;\n    ck := coalesce(ck, acc.comm, acc.req_comm, 'mm');\n    pk := coalesce(pk, case when acc.comm is null then coalesce(nullif(acc.req_pos,''),'member')\n                            else coalesce(acc.pos,'member') end);\n    \n    update public.mnc_auth set device_id = dv, device_at = now(), active = true, comm = ck, pos = pk\n     where member_id = mid;\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    update public.mnc_devices set status='approved' where member_id = mid and device_id = dv;\n    return jsonb_build_object('ok',true,'comm',ck,'pos',pk);\n\n  elsif act = 'deny' then\n    update public.mnc_devices set status='denied' where member_id = mid and device_id = dv;\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head' and not active;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'reset' then\n    update public.mnc_auth set pin_hash = null, claimed = false, device_id = null, device_at = null\n     where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    delete from public.mnc_devices where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'unbind' then\n    update public.mnc_auth set device_id = null, device_at = null where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'disable' then\n    update public.mnc_auth set active = false where member_id = mid and role='head';\n    update public.mnc_sessions set revoked = true where member_id = mid;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'enable' then\n    update public.mnc_auth set active = true where member_id = mid and role='head';\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'cfg' then\n    insert into public.mnc_cfg(key,val) values (arg->>'key', coalesce(arg->'val','false'::jsonb))\n      on conflict (key) do update set val = excluded.val;\n    return jsonb_build_object('ok',true);\n\n  elsif act = 'attempts_clear' then\n    delete from public.mnc_attempts where not ok;\n    return jsonb_build_object('ok',true);\n\n  end if;\n  return jsonb_build_object('ok',false,'err','act');\nend $$;\n\n-- ---------- 11. lock the tables down (RLS on, no direct access) ----------\nalter table public.mnc_auth     enable row level security;\nalter table public.mnc_sessions enable row level security;\nalter table public.mnc_devices  enable row level security;\nalter table public.mnc_attempts enable row level security;\nalter table public.mnc_photos   enable row level security;\nalter table public.mnc_cfg      enable row level security;\nalter table public.team_state   enable row level security;\nalter table public.mnc_chat     enable row level security;\n\ndo $$\ndeclare r record;\nbegin\n  for r in select policyname, tablename from pg_policies\n            where schemaname='public'\n              and tablename in ('team_state','mnc_auth','mnc_sessions','mnc_devices','mnc_attempts','mnc_photos','mnc_cfg','mnc_chat')\n  loop\n    execute format('drop policy %I on public.%I', r.policyname, r.tablename);\n  end loop;\nend $$;\n\nrevoke all on public.mnc_auth, public.mnc_sessions, public.mnc_devices, public.mnc_attempts,\n              public.mnc_photos, public.mnc_cfg, public.team_state, public.mnc_chat\n  from anon, authenticated;\n\ngrant execute on function\n  public.mnc_login(text,text), public.mnc_register(text,text,text), public.mnc_norm(text),\n  public.mnc_state(text), public.mnc_push(text,jsonb),\n  public.mnc_photos(text), public.mnc_photo_set(text,text,text),\n  public.mnc_logout(text), public.mnc_health(), public.mnc_claim_admin(text),\n  public.mnc_admin(text,text,jsonb),\n  public.mnc_req_role(text,text,text,text),\n  public.mnc_who(text), public.mnc_sees_all(public.mnc_auth), public.mnc_can_comm(public.mnc_auth,text),\n  public.mnc_my_comm(public.mnc_auth),\n  public.mnc_chat_list(text,text,bigint,int), public.mnc_chat_send(text,text,text)\nto anon, authenticated;\n\ncommit;\n"
 Object.assign(window.__appHack=window.__appHack||{},{
  showChatSetup(){
   openModal('<h3>'+L('Chat + photos setup','إعداد الشات والصور')+'</h3>'+
@@ -2267,13 +2281,12 @@ const App={
  toggleAtt(mid,sid){
    if(!S.att[mid])S.att[mid]={};
    const cur=S.att[mid][sid];
-   window._attUndo={mid:mid,sid:sid,prev:cur||''};
    const nxt=cur==='present'?'absent':cur==='absent'?'excused':'present';
    S.att[mid][sid]=nxt;
    if(!S.attAt)S.attAt={};if(!S.attAt[mid])S.attAt[mid]={};S.attAt[mid][sid]=Date.now();
    if(!S.attTime)S.attTime={};if(!S.attTime[mid])S.attTime[mid]={};
    if(nxt==='present')S.attTime[mid][sid]=new Date().toISOString();else delete S.attTime[mid][sid];
-   save();render();attUndoBar();
+   save();render();
    if(nxt==='excused'){const m=member(mid);
      openModal(`<h3>${esc(m.name)} · ${t('excused')}</h3>
      <label>${t('reason')}</label><input id="f_exc">
@@ -2514,7 +2527,7 @@ const App={
      if(y>278){doc.addPage();y=18;}};
    try{doc.addImage(LOGO,'PNG',14,10,30,29);y=48;}catch(e){}
    line('Team Report — Enactus Alex M&M',18,'bold',[11,42,99]);
-   line('Enactus Alex · Media & Marketing · '+new Date().toISOString().slice(0,10),10,'normal',[120,120,130]);
+   line('Enactus Alex · '+new Date().toISOString().slice(0,10),10,'normal',[120,120,130]);
    y+=4;
    line(S.members.length+' members · '+S.sessions.length+' sessions · '+S.tasks.length+' tasks',12,'bold');
    y+=2;
@@ -3592,7 +3605,7 @@ function needsItems(){
   });
   if(unAtt.length)out.push({i:'check',c:'#febb14',n:unAtt.length,
     t:L('Sessions with no attendance','سيشنات من غير حضور'),sub:titles(unAtt),
-    go:unAtt.length===1?("App.go('sessionday','"+unAtt[0].id+"')"):"App.go('sessions')"});
+    go:unAtt.length===1?("App.go('sessionDetail','"+unAtt[0].id+"')"):"App.go('sessions')"});
 
   var soon=null;
   (S.sessions||[]).forEach(function(x){
@@ -4430,20 +4443,12 @@ function vMore(){
       <div class="grow"><div class="nm">${esc(who)}</div><div class="sm">${isAdmin()?t('roleAdmin'):t('roleHead')} · ${t('deviceOn')}</div></div>
       <button class="btn2 fix" onclick="Cloud.logout()">${ic('x','ic-s')} ${t('signOut')}</button>
     </div>
-    <div class="row" onclick="Chat.open()">
-      <div class="grow"><div class="nm">${L('Chat','الشات')}</div><div class="sm">${esc(commName(chatRoom()))}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.myCommSheet()">
       <div class="grow"><div class="nm">${L('My committee','الكوميتي بتاعي')}</div><div class="sm">${esc(commName(myComm()))}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.toggleLang()">
       <div class="grow"><div class="nm">${t('langRow')}</div><div class="sm" id="langNow">${S.lang==='ar'?'العربية':'English'}</div></div>${ic('chev','ic-s')}</div>
-    ${seesAll()?`<div class="row" onclick="App.setComm('all')">
-      <div class="grow"><div class="nm">${L('Whole team','التيم كله')}</div><div class="sm">${L('All committees together','كل الكوميتيز مع بعض')}</div></div>${ic('chev','ic-s')}</div>`:''}
-    ${isAdmin()?`<div class="row" onclick="App.go('admin')">
-      <div class="grow"><div class="nm">${t('admin')}</div><div class="sm">${L('Heads, devices, security','الهيدات والأجهزة والأمان')}</div></div>${ic('chev','ic-s')}</div>`:''}
-    ${(isAdmin()||isHead())?`<div class="row" onclick="App.reportSheet()">
-      <div class="grow"><div class="nm">${t('wkRepT')}</div><div class="sm">${t('wkRepD')}</div></div>${ic('chev','ic-s')}</div>`:''}
-    ${isAdmin()?`<div class="row" onclick="App.auditSheet()">
-      <div class="grow"><div class="nm">${t('auditT')}</div><div class="sm">${t('auditD')}</div></div>${ic('chev','ic-s')}</div>`:''}
+    <div class="row" onclick="App.uiTheme()">
+      <div class="grow"><div class="nm">${L('Colour','اللون')}</div><div class="sm" id="uiNow">${S.uiTheme==='navy'?L('Navy','كحلي'):L('Blue','أزرق')}</div></div>${ic('chev','ic-s')}</div>
   </div>
   ${isAdmin()?`<div class="card">
     ${cardHead('sliders',t('settings'))}
@@ -4890,13 +4895,16 @@ function render(){
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
   try{updScopeBar();}catch(e){}
+  /* v30.53.8: the header carries the logo and the name only. The sector lives in the
+     chips row, so these two subtitle lines stay empty. */
   const _hs=document.getElementById('hdrsub');
-  if(_hs)_hs.textContent='Enactus Alex · '+(_all?L('Whole team','التيم كله'):commShort(curComm()));
+  if(_hs)_hs.textContent='';
   const _ss=document.getElementById('sidesub');
-  if(_ss)_ss.textContent=_all?L('Whole team','التيم كله'):commShort(curComm());
+  if(_ss)_ss.textContent='';
   const _sst=document.getElementById('ssearchTxt');
   if(_sst)_sst.textContent=L('Search','بحث');
-  if(_all&&App.tab!=='todo'&&App.tab!=='designs'&&App.tab!=='lead')html=vAll();
+  if(_all&&App.tab!=='todo'&&App.tab!=='designs'&&App.tab!=='lead'&&App.tab!=='studio')html=vAll();
+  else if(App.tab==='studio')html=vStudio();
   else if(App.tab==='dash')html=vDash();
   else if(App.tab==='team')html=vTeam();
   else if(App.tab==='members')html=vMembers();
@@ -4950,7 +4958,7 @@ function render(){
   if(_same&&_sy>0){const _rst=function(){try{window.scrollTo(0,_sy);}catch(e){}};_rst();requestAnimationFrame(_rst);setTimeout(_rst,90);}
   if(App.tab==='admin'&&!App._adm)setTimeout(()=>App.admRefresh(),0);
   if(App.tab==='lead'&&!App._adm&&typeof isAdmin==='function'&&isAdmin())setTimeout(()=>{try{App.admRefresh();}catch(e){}},0);
-  if(App.tab==='chat'&&!((typeof curComm==='function')&&curComm()==='all'))setTimeout(function(){
+  if(App.tab==='chat')setTimeout(function(){
     var c=chatRoom();
     chatLoad(c,chatMsgs(c).length?chatLastId(c):0).then(function(){chatPaint();});
     chatEnsurePoll();
@@ -4992,12 +5000,12 @@ function scheduleReminders(){
   S.sessions.forEach((s,i)=>{
     MNC.clearNotif(1000+i);
     if(s.date){const at=new Date(s.date+'T'+String(S.notifHour==null?9:S.notifHour).padStart(2,'0')+':00:00').getTime()-86400000;
-      if(at>now)MNC.scheduleNotif(1000+i,at,'Enactus M&M · '+s.title,S.lang==='ar'?'السيشن بكرة':'Session tomorrow');}
+      if(at>now)MNC.scheduleNotif(1000+i,at,'Enactus Alex · '+s.title,S.lang==='ar'?'السيشن بكرة':'Session tomorrow');}
   });
   S.tasks.forEach((tk,i)=>{
     MNC.clearNotif(2000+i);
     if(tk.deadline){const at=dlDayBeforeMs(tk.deadline);
-      if(at>now)MNC.scheduleNotif(2000+i,at,'Enactus M&M · '+tk.title,S.lang==='ar'?'الديدلاين بكرة ⏳':'Deadline tomorrow ⏳');}
+      if(at>now)MNC.scheduleNotif(2000+i,at,'Enactus Alex · '+tk.title,S.lang==='ar'?'الديدلاين بكرة ⏳':'Deadline tomorrow ⏳');}
   });
 }
 window._firstSync=!localStorage.getItem(DB)&&!NKV.get('db');
@@ -5034,7 +5042,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='30.53.5';
+const APP_VER='30.59';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -5133,6 +5141,348 @@ function syncState(){
   if(c.dirty||(c.pending||0)>0)return{cls:'warn',txt:L('Waiting ','مستني ')+((c.pending||0)||1)};
   return{cls:'ok',txt:L('Synced','متزامن')};
 }
+/* ============================================================
+   v30.54 — الاستوديو
+   A page of its own for post cards: 24 templates in 6 families,
+   two themes, two accents, three formats. Canvas only, no libraries.
+   ============================================================ */
+const STU={
+  fmt:{post:[1080,1350],sq:[1080,1080],story:[1080,1920]},
+  fam:['band','frame','diag','bleed','type','grid'],
+  name:[['band','الشريط'],['frame','الإطار'],['diag','المائل'],['bleed','الصورة الكاملة'],['type','الخط'],['grid','الشبكة']],
+  st(){ if(!S.studio||typeof S.studio!=='object')S.studio={};
+    const x=S.studio;
+    if(typeof x.tpl!=='number'||x.tpl<0||x.tpl>23)x.tpl=0;
+    if(!x.theme)x.theme='navy';
+    if(!x.accent)x.accent='gold';
+    if(!x.fmt||!this.fmt[x.fmt])x.fmt='post';
+    if(typeof x.zoom!=='number')x.zoom=1;
+    if(typeof x.ox!=='number')x.ox=0;
+    if(typeof x.oy!=='number')x.oy=0;
+    if(!x.mask)x.mask='square';
+    if(typeof x.name!=='string')x.name='';
+    if(typeof x.sub!=='string')x.sub='';
+    if(typeof x.tag!=='string')x.tag='';
+    if(typeof x.badge!=='string')x.badge='';
+    return x;
+  },
+  pal(t){ return t==='navy'
+    ? {bg:'#0D2740',bg2:'#14335A',ink:'#FFFFFF',soft:'rgba(255,255,255,.74)',line:'rgba(255,255,255,.20)',deep:'#081A2C'}
+    : {bg:'#3173B0',bg2:'#2A679F',ink:'#FFFFFF',soft:'rgba(255,255,255,.82)',line:'rgba(255,255,255,.26)',deep:'#1F4A71'}; },
+  acc(a){ return a==='white'?'#FFFFFF':'#F5C33B'; }
+};
+
+function stuData(){
+  const x=STU.st(), m=(S.members||[]).filter(Boolean);
+  const selfM=Cloud.mid?member(Cloud.mid):null;
+  const nm=x.name||(selfM?selfM.name:(m[0]?m[0].name:''));
+  const tg=x.tag||commName(curComm()==='all'?homeComm():curComm());
+  return {name:nm, sub:x.sub||L('Enactus Alexandria','إنكتس أكسندرية'), tag:tg, badge:x.badge||'S'+(S.sessions.length||1),
+          photo:x.photo||null, P:STU.pal(x.theme), A:STU.acc(x.accent)};
+}
+
+/* ---------- drawing helpers ---------- */
+function rr(x,a,b,w,h,r){ x.beginPath(); r=Math.min(r,w/2,h/2);
+  x.moveTo(a+r,b); x.lineTo(a+w-r,b); x.quadraticCurveTo(a+w,b,a+w,b+r);
+  x.lineTo(a+w,b+h-r); x.quadraticCurveTo(a+w,b+h,a+w-r,b+h);
+  x.lineTo(a+r,b+h); x.quadraticCurveTo(a,b+h,a,b+h-r);
+  x.lineTo(a,b+r); x.quadraticCurveTo(a,b,a+r,b); x.closePath(); }
+
+function stuFit(x,txt,maxW,size,weight){
+  let s=size;
+  do{ x.font=(weight||'bold')+' '+s+'px GreekD,sans-serif'; if(x.measureText(txt).width<=maxW)break; s-=2; }while(s>18);
+  return s;
+}
+function stuTxt(x,txt,cx,cy,maxW,size,color,align){
+  x.direction='rtl'; x.textAlign=align||'center'; x.textBaseline='middle';
+  stuFit(x,txt,maxW,size,'bold'); x.fillStyle=color; x.fillText(txt,cx,cy);
+}
+function stuPhotoBox(x,a,b,w,h,rad,mask,d,plain){
+  x.save(); x.beginPath();
+  if(mask==='circle')x.arc(a+w/2,b+h/2,Math.min(w,h)/2,0,7); else rr(x,a,b,w,h,rad||0);
+  x.clip();
+  x.fillStyle='rgba(255,255,255,.10)'; x.fillRect(a,b,w,h);
+  if(d.photoImg&&d.photoImg.complete&&d.photoImg.naturalWidth){
+    const im=d.photoImg, z=STU.st().zoom||1;
+    const sc=Math.max(w/im.naturalWidth,h/im.naturalHeight)*z;
+    const iw=im.naturalWidth*sc, ih=im.naturalHeight*sc;
+    const dx=a+(w-iw)/2+(STU.st().ox||0)*w, dy=b+(h-ih)/2+(STU.st().oy||0)*h;
+    x.drawImage(im,dx,dy,iw,ih);
+  }else{
+    const mn=Math.min(w,h), cx0=a+w/2, cy0=plain?b+h*0.30:b+h/2-mn*0.03;
+    if(!plain){
+      x.setLineDash([mn*0.055,mn*0.045]); x.lineWidth=Math.max(2,mn*0.012); x.strokeStyle='rgba(255,255,255,.34)';
+      if(mask==='circle'){ x.beginPath(); x.arc(a+w/2,b+h/2,mn*0.385,0,7); x.stroke(); }
+      else { rr(x,a+w*0.11,b+h*0.11,w*0.78,h*0.78,mn*0.09); x.stroke(); }
+      x.setLineDash([]);
+    }
+    const cw=mn*0.20, cy=cy0-mn*0.045;
+    x.fillStyle='rgba(255,255,255,.30)';
+    rr(x,cx0-cw/2,cy-cw*0.30,cw,cw*0.62,cw*0.13); x.fill();
+    x.fillRect(cx0-cw*0.17,cy-cw*0.45,cw*0.34,cw*0.17);
+    x.strokeStyle='rgba(255,255,255,.30)'; x.lineWidth=cw*0.09;
+    x.beginPath(); x.arc(cx0,cy+cw*0.02,cw*0.15,0,7); x.stroke();
+    x.fillStyle='rgba(255,255,255,.50)'; x.font='bold '+Math.round(mn*0.058)+'px GreekD,sans-serif';
+    x.textAlign='center'; x.textBaseline='middle'; x.direction='rtl';
+    x.fillText('صورة',cx0,cy+mn*0.135);
+  }
+  x.restore();
+}
+function stuLogo(x,a,b,w,d){
+  if(!logoImg||!logoImg.complete||!logoImg.naturalWidth)return;
+  const h=w*logoImg.naturalHeight/logoImg.naturalWidth;
+  x.drawImage(logoImg,a,b,w,h);
+}
+function stuChip(x,txt,a,b,d){
+  if(!txt)return;
+  x.font='bold 30px GreekD,sans-serif'; x.direction='rtl'; x.textAlign='center'; x.textBaseline='middle';
+  const w=x.measureText(txt).width+46, h=58;
+  x.fillStyle=d.A; rr(x,a,b,w,h,29); x.fill();
+  x.fillStyle='#0D2740'; x.fillText(txt,a+w/2,b+h/2+1);
+}
+function stuBg(x,W,H,d,kind){
+  const g=x.createLinearGradient(0,0,W*0.4,H);
+  g.addColorStop(0,d.P.bg2); g.addColorStop(1,d.P.bg);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  if(kind==='glow'){ const rg=x.createRadialGradient(W*0.5,H*0.34,0,W*0.5,H*0.34,W*0.7);
+    rg.addColorStop(0,'rgba(255,255,255,.13)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=rg; x.fillRect(0,0,W,H); }
+}
+
+/* ---------- the 6 families, 4 variants each ---------- */
+function stuDraw(x,W,H,i){
+  const d=stuData(), v=i%4, fam=STU.fam[Math.floor(i/4)], P=d.P, A=d.A;
+  x.clearRect(0,0,W,H); x.direction='rtl'; x.textBaseline='middle';
+  const pad=Math.round(W*0.075);
+
+  if(fam==='band'){
+    stuBg(x,W,H,d,'glow');
+    const bh=H*0.46;
+    if(v===0){ x.fillStyle=P.deep; x.fillRect(0,0,W,bh*0.52); x.fillStyle=A; x.fillRect(0,bh*0.52,W,10); }
+    else if(v===1){ x.fillStyle=P.deep; x.fillRect(0,H-bh,W,bh); x.fillStyle=A; x.fillRect(0,H-bh-10,W,10); }
+    else if(v===2){ x.fillStyle=P.deep; x.fillRect(0,0,W*0.34,H); x.fillStyle=A; x.fillRect(W*0.34,0,10,H); }
+    else { x.fillStyle=A; x.fillRect(0,H*0.44,W,H*0.12); x.fillStyle=P.deep; x.fillRect(0,H*0.56,W,H*0.44); }
+    const cx = v===2? W*0.34+(W-W*0.34)/2 : W/2;
+    const py = v===1? H*0.10 : (v===0? H*0.30 : H*0.14);
+    stuPhotoBox(x,cx-W*0.19,py,W*0.38,W*0.38,W*0.06,'circle',d);
+    const ty = v===1? H*0.58 : (v===0? H*0.73 : H*0.60);
+    stuTxt(x,d.name,cx,ty,W*0.8,W*0.085,P.ink);
+    stuTxt(x,d.sub,cx,ty+H*0.075,W*0.8,W*0.036,P.soft);
+    stuChip(x,d.tag,cx-W*0.1,ty+H*0.14,d);
+    stuLogo(x,pad,pad,W*0.13,d);
+  }
+  else if(fam==='frame'){
+    stuBg(x,W,H,d,'');
+    if(v===0){ x.strokeStyle=A; x.lineWidth=4; x.strokeRect(pad*0.7,pad*0.7,W-pad*1.4,H-pad*1.4);
+               x.strokeStyle=P.line; x.lineWidth=2; x.strokeRect(pad*0.7+14,pad*0.7+14,W-pad*1.4-28,H-pad*1.4-28); }
+    else if(v===1){ x.strokeStyle=A; x.lineWidth=16; x.strokeRect(pad*0.5,pad*0.5,W-pad,H-pad); }
+    else if(v===2){ x.strokeStyle=A; x.lineWidth=8; const q=pad*0.8, L=W*0.16;
+      [[q,q,1,1],[W-q,q,-1,1],[q,H-q,1,-1],[W-q,H-q,-1,-1]].forEach(function(c){
+        x.beginPath(); x.moveTo(c[0]+c[2]*L,c[1]); x.lineTo(c[0],c[1]); x.lineTo(c[0],c[1]+c[3]*L); x.stroke(); }); }
+    else { x.fillStyle='rgba(255,255,255,.06)'; rr(x,pad*0.55,pad*0.55,W-pad*1.1,H-pad*1.1,34); x.fill();
+           x.strokeStyle=A; x.lineWidth=3; rr(x,pad*0.55,pad*0.55,W-pad*1.1,H-pad*1.1,34); x.stroke(); }
+    const s=W*0.44;
+    stuPhotoBox(x,W/2-s/2,H*0.17,s,s,v===1?W*0.22:W*0.05,v===3?'circle':'square',d);
+    stuTxt(x,d.name,W/2,H*0.62,W*0.78,W*0.082,P.ink);
+    x.fillStyle=A; x.fillRect(W/2-60,H*0.665,120,6);
+    stuTxt(x,d.sub,W/2,H*0.71,W*0.78,W*0.034,P.soft);
+    stuChip(x,d.tag,W/2-W*0.09,H*0.77,d);
+    stuLogo(x,W/2-W*0.065,pad*0.85,W*0.13,d);
+  }
+  else if(fam==='diag'){
+    stuBg(x,W,H,d,'glow');
+    x.fillStyle=A; x.beginPath();
+    if(v===0){ x.moveTo(0,H*0.52); x.lineTo(W,H*0.30); x.lineTo(W,H*0.42); x.lineTo(0,H*0.64); }
+    else if(v===1){ x.moveTo(0,H); x.lineTo(W,H*0.62); x.lineTo(W,H); }
+    else if(v===2){ x.moveTo(0,0); x.lineTo(W*0.55,0); x.lineTo(0,H*0.42); }
+    else { x.moveTo(0,H*0.30); x.lineTo(W,0); x.lineTo(W,H*0.14); x.lineTo(0,H*0.44); }
+    x.closePath(); x.fill();
+    const s=W*0.42, py=v===2?H*0.30:H*0.13;
+    stuPhotoBox(x,W/2-s/2,py,s,s,W*0.04,'square',d);
+    const ty=v===2?H*0.62:H*0.60;
+    stuTxt(x,d.name,W/2,ty,W*0.8,W*0.084,P.ink);
+    stuTxt(x,d.sub,W/2,ty+H*0.072,W*0.8,W*0.034,P.soft);
+    stuChip(x,d.tag,W/2-W*0.09,ty+H*0.135,d);
+    stuLogo(x,pad,pad,W*0.12,d);
+  }
+  else if(fam==='bleed'){
+    x.fillStyle=P.deep; x.fillRect(0,0,W,H);
+    stuPhotoBox(x,0,0,W,H,0,'square',d,true);
+    const g=x.createLinearGradient(0,H*0.42,0,H);
+    g.addColorStop(0,'rgba(8,26,44,0)'); g.addColorStop(1,'rgba(8,26,44,.94)');
+    if(v===1){ const g2=x.createLinearGradient(0,0,0,H*0.55); g2.addColorStop(0,'rgba(8,26,44,.92)'); g2.addColorStop(1,'rgba(8,26,44,0)'); x.fillStyle=g2; x.fillRect(0,0,W,H*0.55); }
+    else if(v===2){ const g3=x.createLinearGradient(W*0.35,0,0,0); g3.addColorStop(0,'rgba(8,26,44,0)'); g3.addColorStop(1,'rgba(8,26,44,.9)'); x.fillStyle=g3; x.fillRect(0,0,W,H); }
+    else if(v===3){ x.fillStyle='rgba(13,39,64,.62)'; x.fillRect(0,0,W,H); }
+    if(v!==1){ x.fillStyle=g; x.fillRect(0,H*0.42,W,H*0.58); }
+    x.fillStyle=A; x.fillRect(0,v===1?H*0.30:H*0.66,W,10);
+    const ty=v===1?H*0.38:H*0.73;
+    stuTxt(x,d.name,W/2,ty,W*0.84,W*0.088,'#FFFFFF');
+    stuTxt(x,d.sub,W/2,ty+H*0.072,W*0.84,W*0.034,'rgba(255,255,255,.82)');
+    stuChip(x,d.tag,W/2-W*0.09,ty+H*0.135,d);
+    stuLogo(x,pad,pad,W*0.13,d);
+  }
+  else if(fam==='type'){
+    stuBg(x,W,H,d,'glow');
+    x.fillStyle=A; if(v===0){ x.fillRect(pad,H*0.30,10,H*0.42); }
+    else if(v===2){ x.beginPath(); x.arc(W/2,H*0.30,W*0.10,0,7); x.fill(); }
+    const big=(d.name||'').split(/\s+/);
+    const l1=big[0]||'', l2=big.slice(1).join(' ');
+    if(v===1){ stuTxt(x,l1,W/2,H*0.34,W*0.84,W*0.13,'rgba(255,255,255,.22)'); }
+    stuTxt(x,l1,v===0?W/2+40:W/2,H*0.40,W*0.8,W*0.115,P.ink);
+    if(l2)stuTxt(x,l2,v===0?W/2+40:W/2,H*0.51,W*0.8,W*0.085,A);
+    x.fillStyle=P.line; x.fillRect(W*0.2,H*0.58,W*0.6,2);
+    stuTxt(x,d.sub,W/2,H*0.63,W*0.8,W*0.036,P.soft);
+    stuTxt(x,d.tag,W/2,H*0.70,W*0.8,W*0.032,A);
+    stuLogo(x,W/2-W*0.065,H*0.80,W*0.13,d);
+  }
+  else {
+    stuBg(x,W,H,d,'');
+    if(v===0){ x.fillStyle=P.deep; x.fillRect(0,0,W*0.5,H); }
+    else if(v===1){ x.fillStyle=P.deep; x.fillRect(0,0,W,H*0.30); x.fillStyle=A; x.fillRect(0,H*0.30,W,8); }
+    else if(v===2){ x.fillStyle='rgba(255,255,255,.06)'; x.fillRect(0,0,W*0.5,H*0.5); x.fillRect(W*0.5,H*0.5,W*0.5,H*0.5); }
+    else { x.fillStyle=A; x.fillRect(0,H*0.75,W,H*0.012); }
+    const s=W*0.40, px=v===0?W*0.25:W/2, py=v===1?H*0.30:H*0.16;
+    stuPhotoBox(x,px-s/2,py,s,s,W*0.05,'square',d);
+    const ty=v===1?H*0.70:(v===3?H*0.53:(v===0?H*0.52:H*0.62)), tx=v===0?W*0.72:W/2;
+    stuTxt(x,d.name,tx,ty,W*0.42,W*0.072,P.ink);
+    stuTxt(x,d.sub,tx,ty+H*0.062,W*0.42,W*0.030,P.soft);
+    stuChip(x,d.tag,tx-W*0.06,ty+H*0.115,d);
+    stuLogo(x,pad,pad,W*0.12,d);
+  }
+}
+
+/* ---------- preview, thumbs, export ---------- */
+const _stuImg={}; let _stuCache={};
+function stuPhotoImg(){
+  const x=STU.st();
+  if(!x.photo)return null;
+  if(!_stuImg.src||_stuImg.src!==x.photo){ const im=new Image(); im.src=x.photo; _stuImg.src=x.photo; _stuImg.im=im; return im; }
+  return _stuImg.im;
+}
+function stuPaint(){
+  const x=STU.st(), f=STU.fmt[x.fmt], cv=document.getElementById('stCv');
+  if(!cv)return;
+  cv.width=f[0]; cv.height=f[1];
+  const d=stuData(); d.photoImg=stuPhotoImg();
+  stuDraw(cv.getContext('2d'),f[0],f[1],x.tpl);
+  document.querySelectorAll('[data-th]').forEach(function(el){
+    const i=+el.getAttribute('data-th'), t=el.querySelector('canvas');
+    if(!t)return;
+    const key=i+'|'+x.theme+'|'+x.accent;
+    if(_stuCache[key]){ const im=new Image(); im.onload=function(){const g=t.getContext('2d');g.clearRect(0,0,t.width,t.height);g.drawImage(im,0,0,t.width,t.height);}; im.src=_stuCache[key]; return; }
+    t.width=108; t.height=134;
+    const c=t.getContext('2d'); c.save(); c.scale(108/f[0],134/f[1]);
+    stuDraw(c,f[0],f[1],i); c.restore();
+    try{_stuCache[key]=t.toDataURL('image/png');}catch(e){}
+  });
+  const lbl=document.getElementById('stName'); if(lbl)lbl.textContent=(Math.floor(x.tpl/4)+1)+'.'+(x.tpl%4+1)+' · '+STU.name[Math.floor(x.tpl/4)][1];
+}
+function stuSet(k,v){
+  const x=STU.st(); x[k]=v;
+  if(k==='tpl'||k==='theme'||k==='accent'||k==='fmt')_stuCache={};
+  save();
+  if(k==='fmt'||k==='tpl'){render();}
+  else{stuPaint(); if(k==='theme'||k==='accent')render();}
+}
+
+function stuLive(k,el){ STU.st()[k]=el.value; clearTimeout(window._stT);
+  window._stT=setTimeout(function(){try{stuPaint();}catch(e){}},250); }
+function vStudio(){
+  const x=STU.st(), f=STU.fmt[x.fmt], dd=stuData();
+  setTimeout(function(){try{stuPaint();}catch(e){}},40);
+  const thumbs=Array.from({length:24},function(_,i){
+    return '<button class="stTh'+(i===x.tpl?' on':'')+'" data-th="'+i+'" onclick="stuSet(\'tpl\','+i+')"><canvas width="108" height="134"></canvas><span>'+(Math.floor(i/4)+1)+'.'+(i%4+1)+'</span></button>';
+  }).join('');
+  const tab=App._stTab||'tpl';
+  let tools='';
+  if(tab==='tpl'){
+    tools='<div class="seg" style="margin-bottom:10px">'+Object.keys(STU.fmt).map(function(k){
+      return '<button class="pill '+(x.fmt===k?'on':'')+'" onclick="stuSet(\'fmt\',\''+k+'\')">'+(k==='post'?'بوست':k==='sq'?'مربع':'ستوري')+'</button>';}).join('')+'</div>'
+      +'<div class="tiny" style="margin:0 2px 8px">'+L('24 designs in 6 families','٢٤ تصميم في ٦ عائلات')+'</div>'
+      +'<div class="stRail">'+thumbs+'</div>';
+  }else if(tab==='photo'){
+    tools='<div class="btnrow" style="margin-bottom:10px">'
+      +'<button class="btn2" onclick="App.studioPhoto()">'+ic('plus','ic-s')+' '+L('Choose a photo','اختار صورة')+'</button>'
+      +(x.photo?'<button class="btn2" onclick="stuSet(\'photo\',null)">'+ic('x','ic-s')+' '+L('Remove','شيل')+'</button>':'')+'</div>'
+      +'<label class="stLb">'+L('Zoom','تكبير')+'</label><input type="range" min="1" max="2.2" step="0.02" value="'+(x.zoom||1)+'" oninput="stuSet(\'zoom\',+this.value)">'
+      +'<label class="stLb">'+L('Move sideways','حرّك يمين وشمال')+'</label><input type="range" min="-0.35" max="0.35" step="0.01" value="'+(x.ox||0)+'" oninput="stuSet(\'ox\',+this.value)">'
+      +'<label class="stLb">'+L('Move up and down','حرّك فوق وتحت')+'</label><input type="range" min="-0.35" max="0.35" step="0.01" value="'+(x.oy||0)+'" oninput="stuSet(\'oy\',+this.value)">';
+  }else if(tab==='text'){
+    tools='<label class="stLb">'+L('Name','الاسم')+'</label><input id="stN" value="'+esc(dd.name)+'" maxlength="40" oninput="stuLive(\'name\',this)">'
+      +'<label class="stLb">'+L('Second line','السطر التاني')+'</label><input id="stS" value="'+esc(dd.sub)+'" maxlength="46" oninput="stuLive(\'sub\',this)">'
+      +'<label class="stLb">'+L('Sector tag','تاج السيكتور')+'</label><input id="stT" value="'+esc(dd.tag)+'" maxlength="30" oninput="stuLive(\'tag\',this)">'
+      +'<label class="stLb">'+L('Badge','البادج')+'</label><input id="stB" value="'+esc(dd.badge)+'" maxlength="12" oninput="stuLive(\'badge\',this)">'
+      +'<button class="btn" style="margin-top:10px" onclick="save();stuPaint();toast(t(\'saved\'))">'+t('save')+'</button>';
+  }else{
+    tools='<label class="stLb">'+L('Theme','الألوان')+'</label><div class="seg" style="margin-bottom:12px">'
+      +'<button class="pill '+(x.theme==='navy'?'on':'')+'" onclick="stuSet(\'theme\',\'navy\')">كحلي</button>'
+      +'<button class="pill '+(x.theme==='blue'?'on':'')+'" onclick="stuSet(\'theme\',\'blue\')">أزرق</button></div>'
+      +'<label class="stLb">'+L('Accent','لون التمييز')+'</label><div class="seg">'
+      +'<button class="pill '+(x.accent==='gold'?'on':'')+'" onclick="stuSet(\'accent\',\'gold\')">أصفر</button>'
+      +'<button class="pill '+(x.accent==='white'?'on':'')+'" onclick="stuSet(\'accent\',\'white\')">أبيض</button></div>';
+  }
+  return `<div class="hdr-row"><button class="back" onclick="App.back('more')">${ic('back','ic-s')}</button>
+    <div class="ttl">${L('Studio','الاستوديو')}</div><span class="chip c-gray" id="stName">${(Math.floor(x.tpl/4)+1)+'.'+(x.tpl%4+1)+' · '+STU.name[Math.floor(x.tpl/4)][1]}</span></div>
+  <div class="stPrev"><canvas id="stCv" width="${f[0]}" height="${f[1]}"></canvas></div>
+  <div class="btnrow" style="margin:12px 0">
+    <button class="btn" onclick="App.studioSave()">${ic('down','ic-s')} ${L('Download','نزّل الصورة')}</button>
+    <button class="btn2" onclick="App.studioShare()">${ic('share','ic-s')} ${L('Share','شارك')}</button>
+  </div>
+  <div class="seg stTabs">
+    ${[['tpl','القالب'],['photo','الصورة'],['text','النص'],['id','الهوية']].map(function(t){
+      return '<button class="pill '+(tab===t[0]?'on':'')+'" onclick="App._stTab=\''+t[0]+'\';render()">'+t[1]+'</button>';}).join('')}
+  </div>
+  <div class="card stTools">${tools}</div>`;
+}
+
+App.studioPhoto=function(){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange=function(){
+    const f=inp.files&&inp.files[0]; if(!f)return;
+    const fr=new FileReader();
+    fr.onload=function(){
+      const im=new Image();
+      im.onload=function(){
+        const side=Math.min(im.width,im.height), S2=760;
+        const cv=document.createElement('canvas'); cv.width=S2; cv.height=S2;
+        const c=cv.getContext('2d');
+        c.drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,S2,S2);
+        stuSet('photo',cv.toDataURL('image/jpeg',0.86));
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  inp.click();
+};
+App.studioSave=function(){
+  try{
+    const x=STU.st(), f=STU.fmt[x.fmt];
+    const cv=document.createElement('canvas'); cv.width=f[0]; cv.height=f[1];
+    const d=stuData(); d.photoImg=stuPhotoImg();
+    stuDraw(cv.getContext('2d'),f[0],f[1],x.tpl);
+    App._cardB64=cv.toDataURL('image/png').split(',')[1];
+    App._cardName='Enactus_'+(x.tpl+1)+'_'+f[0]+'x'+f[1]+'.png';
+    saveFile(App._cardB64,App._cardName,'image/png',true);
+    toast(t('saved'));
+  }catch(e){toast('⚠');}
+};
+App.studioShare=function(){
+  try{
+    const x=STU.st(), f=STU.fmt[x.fmt];
+    const cv=document.createElement('canvas'); cv.width=f[0]; cv.height=f[1];
+    const d=stuData(); d.photoImg=stuPhotoImg();
+    stuDraw(cv.getContext('2d'),f[0],f[1],x.tpl);
+    cv.toBlob(function(b){
+      if(!b){App.studioSave();return;}
+      const file=new File([b],'enactus-card.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'Enactus Alex'}).catch(function(){});
+      }else{ App.studioSave(); }
+    },'image/png');
+  }catch(e){App.studioSave();}
+};
+
 function updSyncPill(){
   /* v30.53.5: a counter left over from an attempt that never sent anything is not a
      pending change. Nothing dirty and nothing in flight means there is nothing to send. */
@@ -5317,7 +5667,7 @@ function vSessionDetail(sid){
   ${list.map(m=>{const a=attOf(m.id,sid);const exc=(S.excuse&&S.excuse[m.id]||{})[sid];
     const tm=S.attTime&&S.attTime[m.id]&&S.attTime[m.id][sid];
     const tmTxt=tm?new Date(tm).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
-    return `<div class="row ${canEdit()?'':'static'}" ${canEdit()?`onclick="App.toggleAtt('${m.id}','${sid}')"`:''}>
+    return `<div class="row attrow ${canEdit()?'':'static'}" ${canEdit()?`onclick="App.toggleAtt('${m.id}','${sid}')"`:''}>
     ${av(m)}
     <div class="grow"><div class="nm">${esc(m.name)}</div>
     ${a==='excused'&&exc?`<div class="sm">${esc(exc)}</div>`:''}
@@ -6194,7 +6544,7 @@ App.saveSession=function(){
   var _tk=App._tnsKey;App._tnsKey=null;
   if(_tk){try{var _bb=box();_bb[_tk]={sid:ns.id,at:Date.now()};}catch(e){}}
   save();closeModal();render();scheduleReminders();
-  if(_tk){toast(L('Session created and linked to this step','السيشن اتعملت واتربطت بالخطوة'));try{App.go('sessionday',ns.id);}catch(e){}}
+  if(_tk){toast(L('Session created and linked to this step','السيشن اتعملت واتربطت بالخطوة'));try{App.go('sessionDetail',ns.id);}catch(e){}}
 };
 App.editSession=function(sid){
   try{App._dateAr=App.arDateLong(((S.sessions||[]).filter(function(x){return x.id===sid;})[0]||{}).date);}catch(e){}
@@ -6379,7 +6729,7 @@ scheduleReminders=function(){
   S.tasks.forEach((tk,i)=>{
     MNC.clearNotif(3000+i);
     if(tk.deadline){const at=dlDayOfMs(tk.deadline);
-      if(at>now)MNC.scheduleNotif(3000+i,at,'Enactus M&M · '+tk.title,S.lang==='ar'?'الديدلاين النهارده ⏳':'Deadline today ⏳');}
+      if(at>now)MNC.scheduleNotif(3000+i,at,'Enactus Alex · '+tk.title,S.lang==='ar'?'الديدلاين النهارده ⏳':'Deadline today ⏳');}
   });
 };
 
@@ -6467,7 +6817,7 @@ Object.assign(App,{
     if(lg.complete&&lg.naturalWidth){cv.width=120;cv.height=Math.round(120*lg.naturalHeight/lg.naturalWidth);cv.getContext('2d').drawImage(lg,0,0,cv.width,cv.height);doc.addImage(cv.toDataURL('image/png'),'PNG',10,5,20,20*lg.naturalHeight/lg.naturalWidth);}}catch(e){}
   const _dn=new Date(),_arM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const _dstr=isAr()?(_dn.getDate()+' '+_arM[_dn.getMonth()]+' '+_dn.getFullYear()):_dn.toLocaleDateString('en-GB');
-  txt('Enactus Alex · M&M',36,14,16,'bold',[255,255,255]);txt(t('reportT')+' · '+_dstr,36,22,10,'normal',[254,187,20]);
+  txt('Enactus Alex',36,14,16,'bold',[255,255,255]);txt(t('reportT')+' · '+_dstr,36,22,10,'normal',[254,187,20]);
   let y=42;
   txt(t('attBySess'),14,y,12,'bold');y+=6;
   attBySession().forEach(r=>{txt(r.s.title,14,y,9);txt(r.marked?r.n+'/'+r.tot+'  '+r.pct+'%':L('not marked yet','لسه متسجلش'),150,y,9);
@@ -6570,12 +6920,12 @@ Object.assign(App,{
 
 /* ---------- onboarding + runbook ---------- */
 const ONB={en:[
- ['Welcome to Enactus M&M','This app keeps the team in one place: members, sessions, attendance, tasks and points.'],
+ ['Welcome to Enactus Alex','This app keeps the team in one place: members, sessions, attendance, tasks and points.'],
  ['Sessions and attendance','Open a session, filter by your track, tap a member to mark present, absent or excused.'],
  ['Tasks and points','Each task has a deadline. Points come from attendance, submissions, grades and bonus. The admin types any reason.'],
  ['Your numbers','Points shows the leaderboard and who moved up. Your profile shows your attendance, tasks and history.']],
  ar:[
- ['أهلاً في Enactus M&M','التطبيق بيجمع الفريق في مكان واحد: الأعضاء والسيشنز والحضور والتاسكات والنقط.'],
+ ['أهلاً في Enactus Alex','التطبيق بيجمع الفريق في مكان واحد: الأعضاء والسيشنز والحضور والتاسكات والنقط.'],
  ['السيشنز والحضور','افتح سيشن، فلتر بالتراك بتاعك، واضغط على العضو يبقى حاضر أو غايب أو معذور.'],
  ['التاسكات والنقط','كل تاسك ليه ديدلاين. النقط من الحضور والتسليم والتقييم والبونص. السبب بيكتبه الأدمن.'],
  ['أرقامك','شاشة النقط فيها الترتيب ومين طلع. وبروفايلك فيه حضورك وتاسكاتك وسجلك.']]};
@@ -6697,7 +7047,7 @@ function annNotify(){
     const n=(S.announce||[]).length,k='mnc_annN';const prev=parseInt(localStorage.getItem(k)||'-1',10);
     localStorage.setItem(k,String(n));
     if(prev>=0&&n>prev&&App.tab!=='board'&&window.MNC&&MNC.scheduleNotif){
-      const a=S.announce[n-1];MNC.scheduleNotif(4000,Date.now()+3000,'Enactus M&M · '+t('newAnn'),a?a.title:t('newAnnB'));
+      const a=S.announce[n-1];MNC.scheduleNotif(4000,Date.now()+3000,'Enactus Alex · '+t('newAnn'),a?a.title:t('newAnnB'));
     }
   }catch(e){}
 }
@@ -6792,13 +7142,17 @@ vMore=function(){
     +row('doc',t('runbookT'),t('runbookD'),'App.runbook()')
     +(isAdmin()?row('sheet',t('autoBkT'),t('autoBkD'),'App.backupSheet()'):'')
     +((S.archive||[]).length?row('cal',t('archT'),t('archD'),'App.termsSheet()'):'')
+    +((isAdmin()||isHead())?row('doc',t('wkRepT'),t('wkRepD'),'App.reportSheet()'):'')
+    +(isAdmin()?row('doc',t('auditT'),t('auditD'),'App.auditSheet()'):'')
     +gTools;
   const sub=(k,ttl,body)=>`<details class="accfold2"${(App._grp&&App._grp[k])?' open':''} ontoggle="(App._grp=App._grp||{})['${k}']=this.open"><summary><span>${ttl}</span><span class="ar">&#8964;</span></summary><div class="accbody">${body}</div></details>`;
   return `<div class="hdr-row"><div class="ttl">${t('more')}</div>${isAdmin()?`<button class="btn2 fix" style="margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px" onclick="App.go('admin')">${ic('lock','ic-s')} ${t('admin')}</button>`:''}</div>`
   +`<div class="mgrid"><div class="mcol">`
   +grp(L('Work','الشغل'),
     row('doc',t('todoT'),(canEdit()?L('To-dos for the heads, with deadline, status and notes','تودو الهيدات بالديدلاين والحالة والملاحظات'):L('The team to-do board — you can read it, heads keep it updated','بورد تودو التيم — تقدر تقراه، والهيدز بيحدّثوه')),"App.go('todo')")
-    +row('sliders',L('Workspace','مساحة العمل'),L('Projects · Content calendar · Partners · Meetings · Equipment · Links','المشاريع · تقويم المحتوى · الشركاء · الاجتماعات · المعدات · اللينكات'),"App.go('hub')"))
+    +row('sliders',L('Workspace','مساحة العمل'),L('Projects · Content calendar · Partners · Meetings · Equipment · Links','المشاريع · تقويم المحتوى · الشركاء · الاجتماعات · المعدات · اللينكات'),"App.go('hub')")
+    +row('spark',L('Studio','الاستوديو'),L('Post cards · 24 designs in 6 families','كروت البوستات · ٢٤ تصميم في ٦ عائلات'),"App.go('studio')")
+    +row('sheet',L('Design library','مكتبة التصميمات'),((function(){var n=0;try{n=((typeof CARD_DESIGNS!=='undefined'?CARD_DESIGNS.length:0)+((window.DZP||[]).length));}catch(e){}var t=String(n);try{if(typeof isAr==='function'?isAr():(S.lang!=='en'))t=t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}catch(e){}return t+' '+L('card designs, as they are','تصميم كارت زي ما هما');})()),"App.go('designs')"))
   +grp(L('Team','الفريق'),
     row('megaphone',L('Team','الفريق'),L('Announcements · Reports','الإعلانات · البلاغات'),"App.go('mhub','team')")
     +row('chart',L('Reports','التقارير'),L('Team report · Season report PDF','تقرير الفريق · تقرير الموسم'),"App.go('mhub','reports')"))
@@ -7202,13 +7556,13 @@ vDash=function(){
         ${me?`<div class="pill">${ic('star','ic-s')}${ptsOf(me.id).total} ${t('pts')}</div>`:`<div class="pill">${ic('users','ic-s')}${mem} ${t('members')}</div>`}
       </div></div>
     ${canEdit()&&lastSid&&!future?`<div class="acts">
-      <button class="btn2" onclick="App.go('sessionday','${lastSid}')">${ic('check','ic-s')} ${t('takeAtt')}</button>
+      <button class="btn2" onclick="App.go('sessionDetail','${lastSid}')">${ic('check','ic-s')} ${t('takeAtt')}</button>
     </div>`:''}
   </div>
   <div class="card">${cardHead('spark',t('quickActions'),`<button class="btn2 fix" style="padding:7px 12px" onclick="App.qaEdit()">${ic('sliders','ic-s')} ${L('Edit','تعديل')}</button>`)}<div class="qt">${qaTilesDash()}</div></div>
   ${canEdit()&&(!mem||!sessN)?`<div class="card">${cardHead('spark',t('startT'))}<div class="sm" style="margin-bottom:10px">${t('startD')}</div><div class="btnrow" style="margin:0">${!mem?`<button class="btn2" onclick="App.addMember()">${ic('plus','ic-s')} ${t('startMem')}</button>`:''}${!sessN?`<button class="btn2" onclick="App.addSession()">${ic('plus','ic-s')} ${t('newSess')}</button>`:''}</div></div>`:''}
   ${needsCard()}
-  ${future?`<div class="card" onclick="App.go('sessionDetail','${future.id}')"><div class="card-h"><div class="ico blue">${ic('cal','ic-s')}</div><div class="ttl">${days===0?L('Session today','سيشن النهاردة'):L('Next session','السيشن الجاية')}</div><span class="chip ${days===0?'c-gold':'c-gray'}">${days===0?t('today'):days+' '+t('daysTo')}</span></div><div class="row" style="border:0"><div class="grow"><div class="nm" style="font-weight:800">${esc(future.title)}</div><div class="sm">${esc(future.date||'')} · ${S.members.filter(m=>attOf(m.id,future.id)==='present').length}/${mem} ${t('attended')}</div></div>${canEdit()?`<button class="btn2 fix" onclick="event.stopPropagation();App.go('sessionday','${future.id}')">${ic('check','ic-s')} ${t('takeAtt')}</button>`:''}</div></div>`:''}
+  ${future?`<div class="card" onclick="App.go('sessionDetail','${future.id}')"><div class="card-h"><div class="ico blue">${ic('cal','ic-s')}</div><div class="ttl">${days===0?L('Session today','سيشن النهاردة'):L('Next session','السيشن الجاية')}</div><span class="chip ${days===0?'c-gold':'c-gray'}">${days===0?t('today'):days+' '+t('daysTo')}</span></div><div class="row" style="border:0"><div class="grow"><div class="nm" style="font-weight:800">${esc(future.title)}</div><div class="sm">${esc(future.date||'')} · ${S.members.filter(m=>attOf(m.id,future.id)==='present').length}/${mem} ${t('attended')}</div></div>${canEdit()?`<button class="btn2 fix" onclick="event.stopPropagation();App.go('sessionDetail','${future.id}')">${ic('check','ic-s')} ${t('takeAtt')}</button>`:''}</div></div>`:''}
   ${balCard()}
   <div class="kp2">
     <div class="k"><div class="l">${ic('users','ic-s')}${t('totalMembers')}</div><b>${mem}</b></div>
@@ -7812,7 +8166,7 @@ App.printSheet=function(sid){
           doc.addImage(cv.toDataURL('image/png'),'PNG',12,5,16,16*lg.naturalHeight/lg.naturalWidth);
         }
       }catch(e){}
-      put('Enactus Alex · M&M',32,12,15,'bold',[255,255,255]);
+      put('Enactus Alex',32,12,15,'bold',[255,255,255]);
       put(t('sheetBtn')+' · '+(s.title||''),32,20,10,'normal',[254,187,20]);
       put((s.date||'')+(s.place?' · '+s.place:''),196,12,9,'normal',[255,255,255],'right');
       put(S.members.length+' '+t('members'),196,20,9,'normal',[254,187,20],'right');
@@ -10547,7 +10901,7 @@ App.setAbsReason=function(mid,sid,txt){
     }
     var at=Date.now()+60000;
     try{
-      MNC.scheduleNotif(9001,at,'Enactus M&M · '+L('Test reminder','تذكير تجريبي'),
+      MNC.scheduleNotif(9001,at,'Enactus Alex · '+L('Test reminder','تذكير تجريبي'),
         L('If this reached you while the app was closed, reminders work.','لو الإشعار ده وصلك والتطبيق مقفول، يبقى التذكيرات شغالة.'));
     }catch(e){
       openModal('<h3>'+title+'</h3><div class="sm" style="line-height:1.9">'+noShell+'</div>'+closeBtn);
@@ -11168,7 +11522,7 @@ App.setAbsReason=function(mid,sid,txt){
 
   /* ---------- the one-time SQL for replies, delete and reactions ---------- */
   window.CHAT_SQL_V28="-- ============================================================\n"+
-"--  Enactus M&M  v28  -  chat replies, delete and reactions\n"+
+"--  Enactus Alex  v28  -  chat replies, delete and reactions\n"+
 "--  Paste this whole file in Supabase -> SQL Editor -> Run.\n"+
 "--  It adds three columns and three functions. Nothing is deleted.\n"+
 "-- ============================================================\n\n"+
@@ -11389,8 +11743,8 @@ App.setAbsReason=function(mid,sid,txt){
       '<button class="btn2" onclick="App.ntArrived(false)">'+L('Nothing arrived','مجاش حاجة')+'</button></div>');
     out.push('<div class="tiny" style="margin-top:10px;line-height:1.9;opacity:.9">'+
       '<b>'+L('If nothing arrives, check in this order:','لو مفيش إشعار، اتأكد بالترتيب:')+'</b><br>'+
-      '1. '+L('Settings > Apps > Enactus M&M > Notifications: allowed, and the "reminders" channel is on.','الإعدادات > التطبيقات > Enactus M&M > الإشعارات: مسموح، وقناة التذكيرات شغالة.')+'<br>'+
-      '2. '+L('Settings > Apps > Enactus M&M > Alarms & reminders: allowed (Android 12 and up).','الإعدادات > التطبيقات > Enactus M&M > المنبّهات والتذكيرات: مسموح (أندرويد 12 وطالع).')+'<br>'+
+      '1. '+L('Settings > Apps > Enactus Alex > Notifications: allowed, and the "reminders" channel is on.','الإعدادات > التطبيقات > Enactus Alex > الإشعارات: مسموح، وقناة التذكيرات شغالة.')+'<br>'+
+      '2. '+L('Settings > Apps > Enactus Alex > Alarms & reminders: allowed (Android 12 and up).','الإعدادات > التطبيقات > Enactus Alex > المنبّهات والتذكيرات: مسموح (أندرويد 12 وطالع).')+'<br>'+
       '3. '+L('Battery: set the app to Unrestricted / no restrictions, and turn off "remove permissions if unused".','البطارية: خلي التطبيق غير مقيّد، واقفل "إزالة الأذونات لو مش مستخدم".')+'<br>'+
       '4. '+L('On Xiaomi, Oppo, Vivo, Realme and Huawei also allow autostart for the app.','على شاومي وأوبو وفيفو وريلمي وهواوي اسمح كمان بالتشغيل التلقائي.')+'</div>');
     el.innerHTML=out.join('');
@@ -11399,7 +11753,7 @@ App.setAbsReason=function(mid,sid,txt){
   App.ntArrived=function(yes){var r=ntRead();r.arrived=yes?'yes':'no';ntWrite(r);App.notifDiag();};
   App.ntCopy=function(){
     var s=App.ntState(),now=new Date();
-    var lines=['Enactus M&M notification diagnostic','version: v'+APP_VER,
+    var lines=['Enactus Alex notification diagnostic','version: v'+APP_VER,
       'time: '+now.toString(),
       'bridge: '+(s.bridge?'yes':'no'),
       'methods: '+(s.methods.join(',')||'none'),
@@ -11425,7 +11779,7 @@ App.setAbsReason=function(mid,sid,txt){
     }
     var at=Date.now()+60000,reply='',err='';
     try{
-      var rv=MNC.scheduleNotif(9001,at,'Enactus M&M · '+L('Test reminder','تذكير تجريبي'),
+      var rv=MNC.scheduleNotif(9001,at,'Enactus Alex · '+L('Test reminder','تذكير تجريبي'),
         L('If this reached you while the app was closed, reminders work.','لو الإشعار ده وصلك والتطبيق مقفول، يبقى التذكيرات شغالة.'));
       reply=(rv===undefined||rv===null)?'(no value)':String(rv);
     }catch(e){err=(e&&e.message)?e.message:String(e);}
@@ -11671,6 +12025,7 @@ App.setAbsReason=function(mid,sid,txt){
      +'.sc-n{font-size:13.5px;font-weight:800;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
      +'.sc-m{font-size:11.5px;color:var(--mut);margin-top:4px}'
      +'.sc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}'
+     +'.sc-cnt{font-size:11px;color:var(--mut);font-weight:700;display:inline-flex;align-items:center;padding:0 4px}'
      +'.sc-chips button{flex:none;padding:5px 9px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--txt);font:inherit;font-size:11px;font-weight:800;cursor:pointer}'
      +'.sc-chips button.on{background:var(--accent);color:#132a3d;border-color:transparent}'
      +'.sc-p{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;border:0;border-radius:10px;background:none;color:var(--txt);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-align:start}'
@@ -11688,16 +12043,20 @@ function paintSideExtras(){
     var nm=(typeof commName==='function')?commName(k):'';
     var sh=(typeof commShort==='function')?commShort(k):'';
     var n=0;try{var db=dataBox();n=(db&&db.members)?db.members.length:0;}catch(e){}
-    var h='<div class="sc-l">'+L('Current committee','الكوميتي الحالي')+'</div>'+
-      '<div class="sc-c"><span class="sc-b">'+esc(sh)+'</span><span class="sc-n">'+esc(nm)+'</span></div>'+
-      '<div class="sc-m">'+n+' '+L('members','عضو')+'</div>';
+    /* v30.53.6: the committee card is gone. The chips row is the only way to switch,
+       and the member count moved next to the sector name in the header, small. */
+    var h='';
     var canAll=false;try{canAll=(typeof seesAll==='function')&&seesAll();}catch(e){}
+    var cnt='<span class="sc-cnt">'+n+' '+L('members','عضو')+'</span>';
     if(canAll){
-      h+='<div class="sc-chips">'+(typeof COMM_KEYS!=='undefined'?COMM_KEYS:[]).map(function(kk){
+      h='<div class="sc-chips">'+(typeof COMM_KEYS!=='undefined'?COMM_KEYS:[]).map(function(kk){
         return '<button class="'+(kk===k?'on':'')+'" onclick="setComm(\''+kk+'\')">'+esc(commShort(kk))+'</button>';
-      }).join('')+'</div>';
+      }).join('')+cnt+'</div>';
+    }else if(n){
+      h='<div class="sc-chips">'+cnt+'</div>';
     }
     box.innerHTML=h;
+    box.style.display=h?'':'none';
     var pin=document.getElementById('sidePin');if(!pin)return;
     var lastSid=(S.sessions&&S.sessions.length)?S.sessions[S.sessions.length-1].id:null;
     var ce=false;try{ce=canEdit();}catch(e){}
@@ -11853,7 +12212,7 @@ function oweText(mid){
     var dl=o.tk.deadline?(' · '+L('deadline','ديدلاين')+' '+dlShow(o.tk.deadline)):'';
     return '- '+o.tk.title+(s?' ('+s.title+')':'')+dl;
   });
-  return L('Hi '+first+', still open on you in Enactus M&M:','مرحبا '+first+'، فاضل عليك في إنكتس M&M:')+'\n'+lines.join('\n')+'\n\n'+L('Tell me if anything is blocking you.','قولي لو في حاجة واقفة قدامك.');
+  return L('Hi '+first+', still open on you in Enactus Alex:','مرحبا '+first+'، فاضل عليك في إنكتس M&M:')+'\n'+lines.join('\n')+'\n\n'+L('Tell me if anything is blocking you.','قولي لو في حاجة واقفة قدامك.');
 }
 App.oweRemind=function(mid){
   var txt=oweText(mid);if(!txt)return;
@@ -13022,7 +13381,7 @@ App.seasonPDF=function(opts){
       doc.text(ar?shape(v):v,x,y,align?{align:align}:undefined);};
     doc.setFillColor(46,113,174);doc.rect(0,0,210,26,'F');
     doc.setFillColor(254,187,20);doc.rect(0,26,210,2,'F');
-    put('Enactus Alex · M&M',196,12,15,'bold',[255,255,255],'right');
+    put('Enactus Alex',196,12,15,'bold',[255,255,255],'right');
     put(L('Season report','تقرير الموسم'),196,20,10,'normal',[254,187,20],'right');
     var _dt=new Date(),_ds=('0'+_dt.getDate()).slice(-2)+'/'+('0'+(_dt.getMonth()+1)).slice(-2)+'/'+_dt.getFullYear();
     put(_ds,14,12,9,'normal',[255,255,255]);
@@ -13198,7 +13557,8 @@ vMore=function(){
     var sp=document.getElementById('syncPill');
     if(sp&&sp.parentNode===bar)bar.insertBefore(b,sp);else bar.appendChild(b);
   }
-  if(document.readyState!=='loading')addBtn();else document.addEventListener('DOMContentLoaded',addBtn);
+  /* v30.55: the card-library shortcut is gone from the top bar. One way in: the studio in المزيد. */
+  try{document.getElementById('libBtn')&&document.getElementById('libBtn').remove();}catch(e){}
 })();
 </script>
 <script>
@@ -14868,5 +15228,227 @@ window.DZP=CARDS;
 @media(min-width:1100px){.sqgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.lt{font-size:20px}.sqnm{font-size:15px}}
 </style>
+<script>
+/* ================= v30.55 · one release: chat rooms, a quiet home, fewer pages ================= */
+(function(){
+'use strict';
+
+/* ---------- 1. the chat room the person opened is the room the app paints ----------
+   chatRoom() used to recompute the room from the view scope on every call, and the
+   reaction handler re-read it after an await. Any scope change in between painted a
+   different, empty room over the chat, and a refused read painted an empty room with
+   a "not allowed" line. The room is now pinned, and never resolves to a key that is
+   not a real room. */
+function roomOk(k){return k==='team'||(typeof COMM_KEYS!=='undefined'&&COMM_KEYS.indexOf(k)>=0);}
+window.chatRoom=function(){
+  if(CH.comm&&roomOk(CH.comm))return CH.comm;
+  var c='';
+  try{c=(typeof curComm==='function')?curComm():'mm';}catch(e){}
+  if(c&&c!=='all'&&roomOk(c))return c;
+  var h='';try{h=homeComm();}catch(e){}
+  if(h&&roomOk(h))return h;
+  try{var me=member(Cloud.mid);if(me&&roomOk(me.comm))return me.comm;}catch(e){}
+  return 'team';
+};
+
+if(window.Chat){
+  Chat.setRoom=function(k){
+    if(!roomOk(k))return;
+    CH.comm=k;CH.err='';
+    try{render();}catch(e){}
+    chatLoad(k,0).then(function(){try{chatPaint();}catch(e){}});
+  };
+  function findMsgIn(room,id){
+    var a=chatMsgs(room);
+    for(var i=0;i<a.length;i++){if(String(a[i].id)===String(id))return a[i];}
+    return null;
+  }
+  Chat.react=async function(id,emoji){
+    var room=chatRoom();
+    var m=findMsgIn(room,id);if(!m)return;
+    var mroom=(m.comm&&roomOk(m.comm))?m.comm:room;
+    try{closeModal();}catch(e){}
+    if(!Cloud.token()){toast(L('Sign in first','سجل دخول الأول'));return;}
+    var prev={};try{prev=JSON.parse(JSON.stringify(m.reactions||{}));}catch(e){prev={};}
+    var cur=prev[Cloud.mid]||'';
+    var next={};try{next=JSON.parse(JSON.stringify(prev));}catch(e){next={};}
+    if(cur===emoji){try{delete next[Cloud.mid];}catch(e){}}else{next[Cloud.mid]=emoji;}
+    m.reactions=next;
+    if(chatRoom()===mroom)chatPaint();
+    var r=await Cloud.rpc('mnc_chat_react',{tok:Cloud.token(),id:Number(id),emoji:(cur===emoji?'':emoji)});
+    if(r.error||!r.data||!r.data.ok){
+      m.reactions=prev;
+      if(chatRoom()===mroom)chatPaint();
+      if(r.code==='PGRST202'||/schema cache|does not exist|function/i.test(String(r.error||''))){try{App.showChatSetup();}catch(e){toast(L('Chat setup needed','محتاج إعداد الشات'));}return;}
+      var why=(r.data&&r.data.err)||r.error||'err';
+      if(why==='auth')toast(L('Your session ended — sign in again to react','جلستك خلصت — سجّل دخول تاني عشان تتفاعل'));
+      else if(why==='denied')toast(L('You cannot react in this room','مش مسموحلك تتفاعل في الغرفة دي'));
+      else if(why==='gone')toast(L('That message is no longer on the server','الرسالة دي مابقتش على السيرفر'));
+      else toast(L('Reaction not saved','التفاعل ماحصلش')+' · '+String(why).slice(0,40));
+      return;
+    }
+    if(r.data.reactions)m.reactions=r.data.reactions;
+    try{chatSaveCache(mroom,chatMsgs(mroom));}catch(e){}
+    if(chatRoom()===mroom)chatPaint();
+    try{RT.broadcast('chat',{comm:mroom});}catch(e){}
+  };
+}
+
+/* ---------- 2. one page per session: attendance, submissions and the rating together ---------- */
+var _vSessionDetail30=vSessionDetail;
+window.vSessionDetail=function(sid){
+  var base=_vSessionDetail30(sid);
+  var s=null;try{s=sess(sid);}catch(e){}
+  if(!s)return base;
+  var tks=(S.tasks||[]).filter(function(tk){return tk.sessionId===sid;});
+  var rate='';
+  try{if(canEdit())rate='<button class="btn2" style="width:100%;margin:2px 0 12px" onclick="App.go(\'ratesess\',\''+sid+'\')">'+ic('star','ic-s')+' '+L('Rate this session','قيّم السيشن دي')+'</button>';}catch(e){}
+  if(!tks.length)return base+rate;
+  var blocks=tks.map(function(tk){
+    var mm=[];try{mm=tmem(tk);}catch(e){mm=S.members||[];}
+    var done=mm.filter(function(m){var sb=null;try{sb=subOf(m.id,tk.id);}catch(e){}return sb&&sb.status==='done';}).length;
+    return '<div class="row" onclick="App.go(\'taskDetail\',\''+tk.id+'\')">'+
+      '<div class="ico blue">'+ic('check','ic-s')+'</div>'+
+      '<div class="grow"><div class="nm">'+esc(tk.title)+'</div><div class="sm">'+done+'/'+mm.length+' '+L('submitted','سلّم')+(tk.deadline?' · '+dlShow(tk.deadline):'')+'</div></div>'+
+      ic('chev','ic-s')+'</div>';
+  }).join('');
+  return base+rate+'<div class="section-title"><h3>'+ic('check','ic-s')+' '+L('Submissions','التسليم')+'</h3></div><div class="list">'+blocks+'</div>';
+};
+window.vSessionDay=function(sid){return window.vSessionDetail(sid);};
+
+/* ---------- 3. workspace stops being a page: its cards live in المزيد ---------- */
+var _vMore30=vMore,_vHub30=vHub;
+window.vMore=function(){
+  var h=_vMore30();
+  try{h=h.replace(/<button class="row" style="width:100%;text-align:start" onclick="App\.go\('hub'\)">[\s\S]*?<\/button>/,'');}catch(e){}
+  try{
+    var hub=_vHub30(),i=hub.indexOf('<div class="hubsec">');
+    if(i>=0)h+='<div class="section-title"><h3>'+ic('sliders','ic-s')+' '+L('Workspace','مساحة العمل')+'</h3></div>'+hub.slice(i);
+  }catch(e){}
+  return h;
+};
+window.vHub=function(){return window.vMore();};
+
+/* ---------- 4. the home page: what needs you now, and nothing else ---------- */
+window.vDash=function(){
+  var mem=(S.members||[]).length, sessN=(S.sessions||[]).length, today=today0();
+  var attSum=0,attCnt=0,subDone=0,subCnt=0;
+  (S.sessions||[]).forEach(function(x){ if(!attMarked(x.id))return;
+    (S.members||[]).forEach(function(m){ if(!sesFor(m,x))return; attCnt++; if(attOf(m.id,x.id)==='present')attSum++; });});
+  (S.tasks||[]).forEach(function(tk){
+    var mm=[];try{mm=tmem(tk);}catch(e){mm=S.members||[];}
+    mm.forEach(function(m){ subCnt++; var sb=null;try{sb=subOf(m.id,tk.id);}catch(e){} if(sb&&sb.status==='done')subDone++; });
+  });
+  var gi={pct:0,n:0,held:0,over:0};try{gi=goalInfo();}catch(e){}
+  var pct=gi.pct||0;
+  var future=(S.sessions||[]).filter(function(x){return x.date&&d0(x.date)&&d0(x.date)>=today;}).sort(function(a,b){return a.date<b.date?-1:1;})[0];
+  var days=future?dleft(future.date):null;
+  var me=Cloud.mid?member(Cloud.mid):null;
+  var hr=new Date().getHours();
+  var gt=hr<5?L('Good night','ليلة سعيدة'):hr<12?L('Good morning','صباح الخير'):hr<18?L('Good afternoon','نهارك سعيد'):L('Good evening','مساء الخير');
+  var who=(me&&me.name)?String(me.name):String((window.Cloud&&Cloud.user)||'');
+  var avgAtt=attCnt?Math.round(attSum/attCnt*100):0, subRate=subCnt?Math.round(subDone/subCnt*100):0;
+  var risk=(S.members||[]).filter(function(m){try{return riskOf(m.id);}catch(e){return false;}});
+  var up=[];
+  (S.sessions||[]).filter(function(x){return x.date&&d0(x.date)&&d0(x.date)>=today;}).forEach(function(x){
+    up.push({d:x.date,k:'s',t:x.title,sub:L('Session','سيشن'),go:"App.go('sessionDetail','"+x.id+"')"});});
+  (S.tasks||[]).filter(function(tk){var all=false;try{all=tkAllDone(tk);}catch(e){}
+    return tk.deadline&&d0(tk.deadline)>=today&&!all;}).forEach(function(x){
+    up.push({d:x.deadline,k:'t',t:x.title,sub:L('Task deadline','موعد تاسك'),go:"App.go('taskDetail','"+x.id+"')"});});
+  up.sort(function(a,b){return a.d<b.d?-1:1;});
+  function mo(d){try{return new Date(d+'T12:00:00').toLocaleString(isAr()?'ar-EG':'en-US',{month:'short'});}catch(e){return '';}}
+  function dy(d){return String(d).slice(8,10);}
+  var hero='<div class="hh"><div class="top"><div class="gr"><small>Enactus Alex &middot; M&amp;M</small>'+
+    '<h2>'+gt+(who?(isAr()?'، ':', ')+esc(who):'')+'</h2>'+
+    '<div class="sm" style="color:#cfe4f7;margin-top:3px">'+esc(new Date().toLocaleDateString(isAr()?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'}))+'</div></div></div>'+
+    '<div class="mid"><div class="ring">'+ringSvg(pct)+'<b>'+pct+'%<small>'+(gi.over>0?('+'+gi.over):(gi.held+'/'+gi.n))+'</small></b></div>'+
+    '<div class="info">'+
+      (future?'<div class="pill">'+ic('cal','ic-s')+esc(future.title)+' · '+(days===0?t('today'):days===1?t('dOne'):days+' '+t('daysTo'))+'</div>':'<div class="pill">'+ic('cal','ic-s')+t('noNext')+'</div>')+
+      (me?'<div class="pill">'+ic('star','ic-s')+ptsOf(me.id).total+' '+t('pts')+'</div>':'<div class="pill">'+ic('users','ic-s')+mem+' '+t('members')+'</div>')+
+    '</div></div></div>';
+
+  var needs='';try{needs=needsCard();}catch(e){}
+
+  var upCard=up.length?('<div class="card">'+cardHead('clock',L('Coming up','القادم'),'')+
+    up.slice(0,3).map(function(a){
+      return '<div class="it" onclick="'+a.go+'" style="cursor:pointer"><div class="dt '+a.k+'"><b>'+dy(a.d)+'</b><small>'+mo(a.d)+'</small></div>'+
+        '<div class="grow"><div class="nm" style="font-weight:800">'+esc(a.t)+'</div><div class="sm">'+esc(a.sub)+'</div></div>'+ic('chev','ic-s')+'</div>';
+    }).join('')+'</div>'):'';
+
+  var riskCard=risk.length?('<div class="card">'+
+    cardHead('warn',L('Needs a nudge','محتاجين متابعة'),
+      '<button class="btn2 fix" style="padding:7px 12px" onclick="App.go(\'members\')">'+ic('chev','ic-s')+'</button>')+
+    '<div class="list">'+risk.slice(0,3).map(function(m){
+      return '<div class="row" onclick="App.go(\'profile\',\''+m.id+'\')">'+av(m)+
+        '<div class="grow"><div class="nm">'+esc(m.name)+'</div><div class="sm">'+esc(trackLabel(m.track)||'')+'</div></div>'+
+        '<span class="chip c-red">'+ic('warn','ic-s')+'</span></div>';
+    }).join('')+'</div>'+
+    (risk.length>3?'<button class="btn2" style="width:100%;margin-top:8px" onclick="App.go(\'members\')">'+L('See all ','شوف الـ')+risk.length+L('',' كلهم')+'</button>':'')+
+    '</div>'):'';
+
+  var kp='<div class="kp2">'+
+    '<div class="k"><div class="l">'+ic('users','ic-s')+t('totalMembers')+'</div><b>'+mem+'</b></div>'+
+    '<div class="k"><div class="l">'+ic('cal','ic-s')+t('sessHeld')+'</div><b>'+sessN+'</b></div>'+
+    '<div class="k"><div class="l">'+ic('chart','ic-s')+t('avgAtt')+'</div><b>'+avgAtt+'<small>%</small></b></div>'+
+    '<div class="k g"><div class="l">'+ic('check','ic-s')+t('subRate')+'</div><b>'+subRate+'<small>%</small></b></div>'+
+    '</div>';
+
+  var ce=false;try{ce=canEdit();}catch(e){}
+  var more='<div class="card">'+cardHead('sliders',L('More from home','من الرئيسية')+'','')+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+      '<button class="btn2" onclick="App.go(\'points\')">'+ic('trophy','ic-s')+' '+t('points')+'</button>'+
+      (ce?'<button class="btn2" onclick="App.go(\'analytics\')">'+ic('chart','ic-s')+' '+L('Analytics','تحليلات')+'</button>'
+         :'<button class="btn2" onclick="App.go(\'members\')">'+ic('users','ic-s')+' '+t('members')+'</button>')+
+      '<button class="btn2" onclick="App.go(\'board\')">'+ic('megaphone','ic-s')+' '+L('Announcements','الإعلانات')+'</button>'+
+      (ce?'<button class="btn2" onclick="App.reportView()">'+ic('doc','ic-s')+' '+t('reportT')+'</button>'
+         :'<button class="btn2" onclick="App.go(\'week\')">'+ic('cal','ic-s')+' '+L('My week','أسبوعي')+'</button>')+
+    '</div></div>';
+
+  return hero+needs+upCard+riskCard+kp+more;
+};
+})();
+
+</script>
+<style>
+/* attendance rows: the state chip is one fixed column at the far end, names truncate */
+.attrow>.grow{min-width:0;flex:1 1 auto;overflow:hidden}
+.attrow>.grow .nm,.attrow>.grow .sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attrow>.chip{flex:0 0 92px;width:92px;min-width:92px;padding-inline:0;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+</style>
+<script>
+(function(){
+  function cur(){ try{ return themeName(); }catch(e){ return 'blue'; } }
+  function syncStudio(v){ try{ STU.st().theme=v; }catch(e){} try{ _stuCache={}; }catch(e){} }
+  /* the app already owns the palette: THEMES + applyTheme. The switch just calls it. */
+  var _setTheme=App.setTheme;
+  App.setTheme=function(n){
+    n=(n==='navy')?'navy':'blue';
+    var r=null; try{ r=_setTheme.apply(this,arguments); }catch(e){}
+    syncStudio(n);
+    try{ render(); }catch(e){}
+    return r;
+  };
+  App.uiTheme=function(){
+    var c=cur();
+    openModal('<h3>'+L('Colour','اللون')+'</h3>'
+      +'<div class="sm" style="color:var(--mut);margin-bottom:10px">'+L('This changes the whole app, not just the cards.','ده بيغيّر التطبيق كله، مش الكروت بس.')+'</div>'
+      +'<div class="commgrid">'
+      +'<button class="commbtn '+(c==='navy'?'on':'')+'" onclick="App.setTheme(\'navy\');closeModal()">'+L('Navy','كحلي')+'</button>'
+      +'<button class="commbtn '+(c==='blue'?'on':'')+'" onclick="App.setTheme(\'blue\');closeModal()">'+L('Blue','أزرق')+'</button>'
+      +'</div>');
+  };
+  /* the studio's own switch writes the same stored value, so they cannot disagree */
+  try{
+    var _ss=window.stuSet;
+    if(typeof _ss==='function'){
+      window.stuSet=function(k,v){
+        if(k==='theme'){ try{ applyTheme((v==='navy')?'navy':'blue'); }catch(e){} }
+        return _ss.apply(this,arguments);
+      };
+    }
+  }catch(e){}
+  try{ if(!S.studio||!S.studio.theme){ STU.st().theme=cur(); } }catch(e){}
+})();
+</script>
 </body>
 </html>
