@@ -660,6 +660,35 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 .csend{width:44px;height:44px;flex:none;border-radius:50%;border:none;background:var(--accent);color:var(--deep);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .csend .ic{transform:rotate(-90deg)}
 </style>
+<style id="hdr312">@media (max-width:760px){
+/* 31.2.0 compact top: less stacked before the page content */
+html body #appbar{padding:6px 14px!important}
+html body #appbar img{height:27px!important}
+html body #appbar .t1{font-size:14px!important;line-height:1.1!important}
+html body #appbar .t2{font-size:10.5px!important;line-height:1.2!important}
+html body #appbar .ibtn{height:32px!important;min-width:32px!important}
+html body #scopebar{padding:5px 10px!important;gap:5px!important}
+html body #scopebar button{padding:5px 10px!important;font-size:11.5px!important;line-height:1.5!important}
+html body #view{padding-top:8px!important}
+html body #updbar{margin:6px 12px 0!important;padding:7px 10px!important;border-radius:12px!important}
+html body #updbar .tiny{display:none!important}
+html body .hdr-row{margin-bottom:8px!important}
+html body .seg{margin-bottom:8px!important;padding-bottom:0!important}
+html body .seg .pill{padding:5px 12px!important;font-size:12px!important}
+html body .statrow{margin-bottom:8px!important}
+html body .statrow>div{padding:6px 6px!important;border-radius:12px!important}
+html body .statrow b{font-size:17px!important;line-height:1.15!important}
+html body .statrow span{font-size:10.5px!important}
+html body .hh{padding:14px 16px!important;margin-bottom:10px!important;border-radius:22px!important}
+html body .card{margin-bottom:10px!important}
+html body .cstate{margin:4px 0 6px!important;padding:6px 10px!important}
+html body .section-title{margin-top:4px!important}
+html body .teamwrap>.card{padding-inline-end:66px!important}
+html body .seg .pill{min-height:34px!important}
+html body .calfilters{padding:0!important;margin:0 0 6px!important}
+html body .calfilters .pill,html body .calfilters button{min-height:30px!important;padding:4px 10px!important;font-size:11.5px!important}
+html body .list.g2d{margin-top:0!important}
+}</style>
 </head>
 <body>
 <div id="splash"><img data-logo alt="" style="height:84px"><div class="sp"></div></div>
@@ -2155,6 +2184,7 @@ function t(k){return T[S.lang][k]||k;}
 const NKV={get(k){try{if(window.MNC&&MNC.getPref)return MNC.getPref(k);}catch(e){}return null;},
 set(k,v){try{if(window.MNC&&MNC.setPref)MNC.setPref(k,v);}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function nmOf(x){return (x&&typeof x.name==='string')?x.name:'';}
 /* v30.52.1: only open links we recognise. Anything with a scheme we do not
    allow (javascript:, data:, file:, vbscript:) is dropped instead of opened. */
 function safeUrl(u){
@@ -2333,7 +2363,7 @@ const App={
  },
  waMsg(mid,kind,id){
    const m=member(mid);if(!m||!m.phone)return;
-   const first=m.name.split(' ')[0];
+   const first=nmOf(m).split(' ')[0];
    let txt;
    if(kind==='s'){const s=sess(id);txt='يا '+first+' 👋 افتقدناك في '+s.title+'. السيشن الجاية أهم، متتفوتش ⚡';}
    else if(kind==='r'){txt='يا '+first+' 👋 لاحظنا إنك متأخر شوية في الحضور أو التاسكات. الفريق محتاجك ⚡';}
@@ -2384,7 +2414,7 @@ const App={
      '</div>');},
  annVal(){const el=document.getElementById('ann_txt');return el?el.value:'';},
  annCopy(){const v=this.annVal(),el=document.getElementById('ann_txt');
-   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v);}else if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}
+   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).catch(function(){});}else if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}
    catch(e){try{if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}catch(e2){toast(L('Copy it by hand','انسخه بإيدك'));}}},
  annWa(){try{window.open('https://wa.me/?text='+encodeURIComponent(this.annVal()),'_blank');}catch(e){this.annCopy();}},
  annShare2(){try{if(window.MNC&&MNC.shareText){MNC.shareText(this.annVal());return;}if(navigator.share){navigator.share({text:this.annVal()}).catch(function(){});return;}}catch(e){}this.annCopy();},
@@ -2656,7 +2686,7 @@ const App={
   const stk=streakOf(mid);
   if(stk>1)cardLine(x,540,y+48,gk(isAr()?stk+' سيشن ورا بعض':stk+' SESSION STREAK'),30,'#febb14',false);
   const url=cardOut(cv).toDataURL('image/png');
-  this._cardB64=url.split(',')[1];this._cardName='Member_'+m.name.split(' ')[0]+(App._csz==='pt'?'_1080x1350':'')+'.png';
+  this._cardB64=url.split(',')[1];this._cardName='Member_'+nmOf(m).split(' ')[0]+(App._csz==='pt'?'_1080x1350':'')+'.png';
   openModal(`<h3>${t('memCard')}</h3>${cardSzSeg("App.genMemberCard('"+mid+"')")}<img src="${url}" style="width:100%;border-radius:12px;margin-bottom:12px"><button class="btn" onclick="App.saveCard()">${t('save')}</button>`);
  },
  openSub(mid,tid,sub){
@@ -2968,7 +2998,7 @@ function toast(msg){
 }
 function cardNameLines(x,name){
   x.textAlign='center';x.fillStyle='#ffffff';
-  const words=name.split(' ');let lines=[],line='';
+  const words=(name||'').split(' ');let lines=[],line='';
   for(const w of words){if((line+' '+w).trim().length>24){lines.push(line.trim());line=w;}else line+=' '+w;}
   lines.push(line.trim());
   return lines.filter(Boolean).slice(0,3);
@@ -4453,6 +4483,8 @@ function vMore(){
       <div class="grow"><div class="nm">${t('langRow')}</div><div class="sm" id="langNow">${S.lang==='ar'?'العربية':'English'}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.uiTh()">
       <div class="grow"><div class="nm">${L('Theme','الثيم')}</div><div class="sm" id="thNow">${((typeof thLabel==='function')?thLabel():'')}</div></div>${ic('chev','ic-s')}</div>
+    <div class="row" onclick="App.toggleTeamBar()">
+      <div class="grow"><div class="nm">${L('Tab bar','شريط التابات')}</div><div class="sm" id="tbarNow">${mergedBar()?L('One Team tab','تاب واحد للفريق'):L('Old layout (3 tabs)','الشكل القديم (٣ تابات)')}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.uiTheme()">
       <div class="grow"><div class="nm">${L('Colour','اللون')}</div><div class="sm" id="uiNow">${((typeof colLabel==='function')?colLabel():'')}</div></div>${ic('chev','ic-s')}</div>
   </div>
@@ -4877,11 +4909,17 @@ Object.assign(App,{
 const NAVITEMS=[['dash','home','dash'],['members','users','members'],['sessions','cal','sessions'],['tasks','check','tasks'],['todo','doc','todoT'],['points','trophy','points'],['chat','chat','chatName'],['board','megaphone','board'],['lead','chart','leadT','lead'],['more','sliders','more'],['admin','key','admin',1]];
 /* v28: the bottom bar keeps six slots. Members and Points live inside one Team tab. */
 const TBAR=[['dash','home','dash'],['team','users','teamT'],['sessions','cal','sessions'],['tasks','check','tasks'],['chat','chat','chatTab'],['more','sliders','more']];
+/* 31.1.0: one Team tab. mnc_teambar='0' restores the old three-tab bar. */
+function mergedBar(){try{return localStorage.getItem('mnc_teambar')!=='0';}catch(e){return true;}}
+const TBAR_NEW=[['dash','home','dash'],['team','users','teamT'],['content','cal','tabContent'],['board','megaphone','tabBoard'],['chat','chat','chatTab'],['more','sliders','more']];
+Object.assign(T.en,{tabContent:'Content',tabBoard:'Board'});
+Object.assign(T.ar,{tabContent:'المحتوى',tabBoard:'البورد'});
 function navOnTab(k){
   if(App.tab===k)return 'on';
   if(k==='team'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='team'))return 'on';
   if(k==='sessions'&&(App.tab==='sessionDetail'||App.tab==='scompare'))return 'on';
   if(k==='tasks'&&App.tab==='taskDetail')return 'on';
+  if(mergedBar()&&k==='team'&&(App.tab==='sessions'||App.tab==='sessionDetail'||App.tab==='scompare'||App.tab==='tasks'||App.tab==='taskDetail'))return 'on';
   return '';
 }
 function navOn(k){return (App.tab===k||(App.tab==='cand'&&k==='members')||(App.tab==='track'&&k==='sessions')||(App.tab==='profile'&&k==='members')||(App.tab==='sessionDetail'&&k==='sessions')||(App.tab==='scompare'&&k==='sessions')||(App.tab==='taskDetail'&&k==='tasks'))?'on':'';}
@@ -4914,7 +4952,7 @@ function render(){
   if(sn){sn.innerHTML=items.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i)}<span>${t(l)}</span></button>`).join('');sn.style.display=_inAll?'none':'';}
   try{paintSideExtras();}catch(e){}
   const tb=document.getElementById('tabbar');
-  const tabs=TBAR;
+  const tabs=mergedBar()?TBAR_NEW:TBAR;
   if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display='';}
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
@@ -5066,7 +5104,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='31.0.0';
+const APP_VER='31.3.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -5740,7 +5778,7 @@ function vDashOld(){
       <div class="sm">${esc(dueTasks[0].title)}${dueTasks[0].deadline?' · '+esc(dlShow(dueTasks[0].deadline)):''}</div></div></div>`);
     if(risk.length)items.push(`<div class="nextitem"><div class="ico">${ic('warn','ic-s')}</div><div class="grow">
       <div class="k">${t('atRiskN')}</div><div class="v">${risk.length}</div>
-      <div class="sm">${risk.slice(0,3).map(m=>esc(m.name.split(' ')[0])).join(' · ')}</div></div></div>`);
+      <div class="sm">${risk.slice(0,3).map(m=>esc(nmOf(m).split(' ')[0])).join(' · ')}</div></div></div>`);
   }
   return `
   <div class="hero">
@@ -7581,7 +7619,7 @@ vDash=function(){
   const hmS=S.sessions.slice(-12);
   const hm=mem&&hmS.length?`<div class="card">${cardHead('grid',L('Attendance map · most absences','خريطة الحضور · الأكتر غياب'),'',true)}<div class="hm">
     <div class="r h"><span class="n">.</span>${hmS.map(s=>`<i>${s.n}</i>`).join('')}</div>
-    ${S.members.map(m=>({m,a:hmS.filter(s=>attOf(m.id,s.id)==='absent').length})).sort((x,y)=>y.a-x.a).slice(0,10).map(z=>z.m).map(m=>`<div class="r"><span class="n" onclick="App.go('profile','${m.id}')">${esc(m.name.split(' ').slice(0,2).join(' '))}</span>${hmS.map(s=>{const a=attOf(m.id,s.id);return `<i class="${a==='present'?'p':a==='absent'?'a':a?'o':''}"></i>`;}).join('')}</div>`).join('')}
+    ${S.members.map(m=>({m,a:hmS.filter(s=>attOf(m.id,s.id)==='absent').length})).sort((x,y)=>y.a-x.a).slice(0,10).map(z=>z.m).map(m=>`<div class="r"><span class="n" onclick="App.go('profile','${m.id}')">${esc(nmOf(m).split(' ').slice(0,2).join(' '))}</span>${hmS.map(s=>{const a=attOf(m.id,s.id);return `<i class="${a==='present'?'p':a==='absent'?'a':a?'o':''}"></i>`;}).join('')}</div>`).join('')}
     <div class="lg"><span><i style="background:var(--ok)"></i>${L('Present','حاضر')}</span><span><i style="background:var(--bad)"></i>${L('Absent','غائب')}</span><span><i style="background:var(--accent)"></i>${L('Other','أخرى')}</span><span><i style="background:rgba(157,180,224,.3)"></i>${L('Not taken','لم يُسجل')}</span></div></div></div>`:'';
   const ag=[];
   S.sessions.filter(x=>x.date&&d0(x.date)&&d0(x.date)>=today).forEach(x=>ag.push({d:x.date,k:'s',t:x.title,sub:x.place||'',go:`App.go('sessionDetail','${x.id}')`}));
@@ -7589,7 +7627,7 @@ vDash=function(){
   ag.sort((a,b)=>a.d<b.d?-1:1);
   const mo=d=>{try{return new Date(d+'T12:00:00').toLocaleString(isAr()?'ar-EG':'en-US',{month:'short'});}catch(e){return '';}};
   const dy=d=>String(d).slice(8,10);
-  const pod=top.length?(()=>{const ord=top.length>=3?[1,0,2]:top.length===2?[1,0]:[0];return `<div class="pod">${ord.map(i=>{const r=top[i];return `<div class="p p${i+1}" onclick="App.go('profile','${r.m.id}')"><div class="av2">${av(r.m)}</div><div class="nm">${esc(r.m.name.split(' ')[0])}</div><div class="pt">${r.p.total} ${t('pts')}</div><div class="bar">${i+1}</div></div>`;}).join('')}</div>`;})():emptyBox('users',t('noRisk'));
+  const pod=top.length?(()=>{const ord=top.length>=3?[1,0,2]:top.length===2?[1,0]:[0];return `<div class="pod">${ord.map(i=>{const r=top[i];return `<div class="p p${i+1}" onclick="App.go('profile','${r.m.id}')"><div class="av2">${av(r.m)}</div><div class="nm">${esc(nmOf(r.m).split(' ')[0])}</div><div class="pt">${r.p.total} ${t('pts')}</div><div class="bar">${i+1}</div></div>`;}).join('')}</div>`;})():emptyBox('users',t('noRisk'));
   return `
   <div class="hh">
     <div class="top"><div class="gr"><small>Enactus Alex · M&amp;M</small><h2>${gt}${who?(isAr()?'، ':', ')+esc(who):''}</h2><div class="sm" style="color:var(--mut);margin-top:3px">${esc(new Date().toLocaleDateString(isAr()?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div></div>
@@ -7724,7 +7762,7 @@ function tkPicker(){
   <div class="sm">${L('Picks one person. People already picked recently are skipped until everyone has had a turn.','بيختار واحد. اللي اتختار قريب بيتخطى لحد ما الكل ياخد دوره.')}</div>${tkSrcBar()}
   <div class="pickbox ${TK.spinning?'spin':''}" id="pk_box">${pk?`${av(pk)}<div class="big">${esc(cardName2(pk))}</div><div class="sm">${esc(trackLabel(pk.track))}</div>`:`<div class="sm">${L('Tap pick','دوس اختار')}</div>`}</div>
   <div class="btnrow" style="margin:8px 0 0"><button class="btn2" onclick="App.tkSpin()">${ic('spark','ic-s')} ${L('Pick someone','اختار حد')}</button><button class="btn2" onclick="localStorage.removeItem('mnc_pick');TK.pick=null;App.tkAll()">${ic('reset','ic-s')} ${L('Reset turns','صفّر الأدوار')}</button></div>
-  ${h.length?`<div class="sm" style="margin-top:8px">${L('Recent: ','آخر اختيارات: ')}${h.map(m=>esc(m.name.split(' ')[0])).join(' · ')}</div>`:''}</div>`;
+  ${h.length?`<div class="sm" style="margin-top:8px">${L('Recent: ','آخر اختيارات: ')}${h.map(m=>esc(nmOf(m).split(' ')[0])).join(' · ')}</div>`:''}</div>`;
 }
 App.tkSpin=function(){
   if(TK.spinning)return;const pool=tkPool();if(!pool.length){toast(L('No people in the pool','مفيش ناس'));return;}
@@ -7772,12 +7810,12 @@ function tkTimer(){
   <button class="btn2" style="margin-top:6px" onclick="App.tmAdd()">${ic('plus','ic-s')} ${L('Add item','ضيف بند')}</button></div>`;
 }
 function tmSave(){try{localStorage.setItem('mnc_agenda',JSON.stringify(TK.tm.items));}catch(e){}}
-App.tmEdit=function(i,k,v){const T=TK.tm;if(k==='m'){v=Math.max(1,Math.min(180,parseInt(v,10)||1));T.items[i].m=v;if(i===T.i&&!T.run)T.left=v*60;}else T.items[i].t=v;tmSave();App.tkAll();};
-App.tmAdd=function(){TK.tm.items.push({t:L('New item','بند جديد'),m:10});tmSave();App.tkAll();};
-App.tmDel=function(i){const T=TK.tm;if(T.items.length<2)return;T.items.splice(i,1);if(T.i>=T.items.length)T.i=T.items.length-1;T.left=T.items[T.i].m*60;T.run=false;tmSave();App.tkAll();};
-App.tmReset=function(){const T=TK.tm;T.i=0;T.run=false;T.left=T.items[0].m*60;App.tkAll();};
-App.tmNext=function(){const T=TK.tm;if(T.i<T.items.length-1){T.i++;T.left=T.items[T.i].m*60;if(T.run)T.end=Date.now()+T.left*1000;}else{T.run=false;T.left=0;}App.tkAll();};
-App.tmToggle=function(){const T=TK.tm;T.run=!T.run;if(T.run){T.end=Date.now()+T.left*1000;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}App.tmTick();}App.tkAll();};
+App.tmEdit=function(i,k,v){const T=TK.tm;if(!T||!T.items||!T.items[i])return;if(k==='m'){v=Math.max(1,Math.min(180,parseInt(v,10)||1));T.items[i].m=v;if(i===T.i&&!T.run)T.left=v*60;}else T.items[i].t=v;tmSave();App.tkAll();};
+App.tmAdd=function(){if(!TK.tm||!TK.tm.items)return;TK.tm.items.push({t:L('New item','بند جديد'),m:10});tmSave();App.tkAll();};
+App.tmDel=function(i){const T=TK.tm;if(!T||!T.items)return;if(T.items.length<2)return;T.items.splice(i,1);if(T.i>=T.items.length)T.i=T.items.length-1;T.left=T.items[T.i].m*60;T.run=false;tmSave();App.tkAll();};
+App.tmReset=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;T.i=0;T.run=false;T.left=T.items[0].m*60;App.tkAll();};
+App.tmNext=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;if(T.i<T.items.length-1){T.i++;T.left=T.items[T.i].m*60;if(T.run)T.end=Date.now()+T.left*1000;}else{T.run=false;T.left=0;}App.tkAll();};
+App.tmToggle=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;T.run=!T.run;if(T.run){T.end=Date.now()+T.left*1000;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}App.tmTick();}App.tkAll();};
 App.tmTick=function(){
   const T=TK.tm;clearTimeout(App._tmh);if(!T||!T.run||App.tab!=='toolkit')return;
   T.left=Math.max(0,Math.round((T.end-Date.now())/1000));
@@ -7807,7 +7845,7 @@ function inRace(){
   if(IN.step>=sn)IN.step=sn-1;
   const cu=inCum(),k=IN.step,top=cu.slice().sort((a,b)=>b.a[k]-a.a[k]).slice(0,8),mx=Math.max(1,...top.map(r=>r.a[k]));
   const all=cu.slice().sort((a,b)=>b.a[sn-1]-a.a[sn-1]).slice(0,10);
-  const rows=all.map(r=>{const i=top.indexOf(r);const pos=i<0?top.length:i;return `<div class="rr ${i===0?'l1':''}" style="transform:translateY(${pos*40}px);${i<0?'opacity:0':''}"><span class="nm">${esc(r.m.name.split(' ')[0])}</span><span class="tr"><div class="fl" style="width:${Math.round(r.a[k]/mx*100)}%"></div></span><span class="pt">${r.a[k]}</span></div>`;}).join('');
+  const rows=all.map(r=>{const i=top.indexOf(r);const pos=i<0?top.length:i;return `<div class="rr ${i===0?'l1':''}" style="transform:translateY(${pos*40}px);${i<0?'opacity:0':''}"><span class="nm">${esc(nmOf(r.m).split(' ')[0])}</span><span class="tr"><div class="fl" style="width:${Math.round(r.a[k]/mx*100)}%"></div></span><span class="pt">${r.a[k]}</span></div>`;}).join('');
   return `<div class="card">${cardHead('trophy',L('Points race','سباق النقط'))}
   <div class="sm">${L('Watch the leaderboard change session by session.','شوف الترتيب بيتغير سيشن ورا سيشن.')}</div>
   <div class="chips" style="margin:8px 0;display:flex;align-items:center;gap:8px"><b style="font-size:16px">${esc(S.sessions[k].title)}</b><span class="sm">${k+1}/${sn}</span></div>
@@ -7999,7 +8037,7 @@ function vVersus(){
     <div class="bar"><i style="width:${pa}%"></i></div><div class="bar g"><i style="width:${pb}%"></i></div></div>`;};
   const wins=[[a.p,b.p],[a.ar,b.ar],[a.tr,b.tr],[a.bs,b.bs]].filter(w=>w[0]!==w[1]);
   const aw=wins.filter(w=>w[0]>w[1]).length,bw=wins.length-aw;
-  const lead=aw===bw?L('Dead even','تعادل تام'):aw>bw?esc(A.name.split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+aw+'-'+bw+'</span>':esc(B.name.split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+bw+'-'+aw+'</span>';
+  const lead=aw===bw?L('Dead even','تعادل تام'):aw>bw?esc(nmOf(A).split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+aw+'-'+bw+'</span>':esc(nmOf(B).split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+bw+'-'+aw+'</span>';
   const last=S.sessions.slice(-8),mx=Math.max(1,...last.flatMap(x=>[ptsOf(A.id,x.id).total,ptsOf(B.id,x.id).total]));
   const cols=last.map(x=>{const va=ptsOf(A.id,x.id).total,vb=ptsOf(B.id,x.id).total;
     return `<div class="p" title="${esc(x.title||'')}"><i style="height:${Math.max(3,Math.round(va/mx*62))}px"></i><i class="b" style="height:${Math.max(3,Math.round(vb/mx*62))}px"></i></div>`;}).join('');
@@ -8011,7 +8049,7 @@ function vVersus(){
   ${row(L('Tasks done','التاسكات'),a.tr,b.tr,100,v=>v+'%')}
   ${row(L('Best streak','أطول سلسلة'),a.bs,b.bs,Math.max(a.bs,b.bs,1),v=>v)}
   <div class="verdict">${ic('trophy','ic-s')} ${lead}</div></div>
-  ${sn?`<div class="card">${cardHead('chart',L('Points per session, side by side','النقط في كل سيشن جنب بعض'))}<div class="sess">${cols}</div><div class="lg" style="display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--mut);font-weight:700"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--brand-l)"></i> ${esc(A.name.split(' ')[0])}</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent)"></i> ${esc(B.name.split(' ')[0])}</span></div></div>`:''}
+  ${sn?`<div class="card">${cardHead('chart',L('Points per session, side by side','النقط في كل سيشن جنب بعض'))}<div class="sess">${cols}</div><div class="lg" style="display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--mut);font-weight:700"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--brand-l)"></i> ${esc(nmOf(A).split(' ')[0])}</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent)"></i> ${esc(nmOf(B).split(' ')[0])}</span></div></div>`:''}
   </div>`;
 }
 function mvpTie(sid){
@@ -8056,7 +8094,7 @@ function anPerfect(){
     const miss=mine.filter(x=>attOf(m.id,x.id)!=='present').length;
     if(miss===0)full.push(m);else if(miss===1)one.push(m);});
   if(!full.length&&!one.length)return '';
-  const chip=m=>`<span class="chip c-gold" style="cursor:pointer" onclick="App.go('recap','${m.id}')">${esc(m.name.split(' ').slice(0,2).join(' '))}</span>`;
+  const chip=m=>`<span class="chip c-gold" style="cursor:pointer" onclick="App.go('recap','${m.id}')">${esc(nmOf(m).split(' ').slice(0,2).join(' '))}</span>`;
   return `<div class="card">${cardHead('trophy',L('Perfect attendance','حضور كامل'))}
   ${full.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${full.map(chip).join('')}</div><div class="sm">${full.length} ${L('attended every session','حضر كل السيشنات')} (${sn})</div>`:`<div class="sm">${L('No one has a full record yet','لسه محدش حضر كل السيشنات')}</div>`}
   ${one.length?`<div class="sm" style="margin-top:8px">${L('One miss away: ','على بعد غياب واحد: ')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px">${one.map(chip).join('')}</div>`:''}</div>`;
@@ -10656,7 +10694,7 @@ updBar=function(){
       '<span style="text-decoration:underline;cursor:pointer" onclick="window.openChangelog()">'+L('What changed','إيه اللي اتغير')+'</span></div></div>'+
       '<button onclick="appReload()">'+L('Update','تحديث')+'</button>'+
       '<button class="updx" aria-label="close" onclick="Upd.dismiss=true;updBar()">✕</button>';
-  }else{Upd.dismiss=false;el.className='';}
+  }else{Upd.dismiss=false;el.className='';el.innerHTML='';}
 };
 
 /* resume + a slow periodic check */
@@ -11079,15 +11117,28 @@ App.setAbsReason=function(mid,sid,txt){
 
   /* ---------- team tab ---------- */
   window.vTeam=function(){
-    var v=(App._team==='points')?'points':'members';
+    var v=App._team==='points'?'points':'members';
     var seg='<div class="seg" style="margin-bottom:10px">'+
       '<button class="pill '+(v==='members'?'on':'')+'" onclick="App.setTeam(\'members\')">'+L('Members','الأعضاء')+'</button>'+
+      '<button class="pill '+(v==='sessions'?'on':'')+'" onclick="App.setTeam(\'sessions\')">'+L('Sessions','السيشنز')+'</button>'+
+      '<button class="pill '+(v==='tasks'?'on':'')+'" onclick="App.setTeam(\'tasks\')">'+L('Tasks','التاسكات')+'</button>'+
       '<button class="pill '+(v==='points'?'on':'')+'" onclick="App.setTeam(\'points\')">'+L('Leaderboard','الترتيب')+'</button>'+
       '</div>';
     var inner=(v==='points')?vPoints():vMembers();
     return '<div class="teamwrap">'+seg+inner+'</div>';
   };
-  App.setTeam=function(v){App._team=(v==='points')?'points':'members';render();};
+  App.setTeam=function(v){
+    if(v==='sessions'||v==='tasks'){App._team=v;App.go(v);return;}
+    App._team=(v==='points')?'points':'members';render();
+  };
+  App.toggleTeamBar=function(){
+    var on=mergedBar();
+    try{localStorage.setItem('mnc_teambar',on?'0':'1');}catch(e){}
+    var el=document.getElementById('tbarNow');
+    if(el)el.textContent=(on?L('Old layout (3 tabs)','الشكل القديم (٣ تابات)'):L('One Team tab','تاب واحد للفريق'));
+    render();
+    toast(on?L('Old layout (3 tabs)','الشكل القديم (٣ تابات)'):L('One Team tab','تاب واحد للفريق'));
+  };
 
   /* ---------- chat: state ---------- */
   var REACTS=['❤️','😂','😢','👍','🔥','😮'];
@@ -12614,11 +12665,12 @@ window.vTrack=vTrack;
 var _vs=vSessions;
 vSessions=function(){
   var html=_vs(),done=doneSteps();
-  var card='<div class="card">'+cardHead('chart',L('Training track','مسار التدريب'),
-    '<button class="btn2 fix" style="padding:7px 12px" onclick="App.go(\'track\')">'+L('Open','افتح')+'</button>')+
-    '<div class="sm" style="margin:-2px 0 8px">'+L('Seven sessions, from the basics to motion graphics','سبع سيشنات، من الأساسيات للموشن جرافيك')+'</div>'+
-    '<div class="prog" style="height:8px"><i style="width:'+pc(done,7)+'%"></i></div>'+
-    '<div class="sm" style="margin-top:6px">'+done+'/7 '+L('delivered','اتقدم')+'</div></div>';
+  var card='<div class="card trkstrip" style="padding:9px 12px;display:flex;align-items:center;gap:10px">'+
+    '<div class="grow" style="min-width:0">'+
+      '<div style="display:flex;align-items:center;gap:8px"><span style="font-weight:800;font-size:13px">'+L('Training track','مسار التدريب')+'</span>'+
+      '<span class="sm" dir="ltr" style="font-weight:800">'+done+'/7</span></div>'+
+      '<div class="prog" style="height:6px;margin-top:6px"><i style="width:'+pc(done,7)+'%"></i></div></div>'+
+    '<button class="btn2 fix" style="padding:6px 11px" onclick="App.go(\'track\')">'+L('Open','افتح')+'</button></div>';
   return card+html;
 };
 
