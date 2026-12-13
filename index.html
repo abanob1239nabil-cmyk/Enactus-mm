@@ -684,48 +684,15 @@ html body .card{margin-bottom:10px!important}
 html body .cstate{margin:4px 0 6px!important;padding:6px 10px!important}
 html body .section-title{margin-top:4px!important}
 html body .teamwrap>.card{padding-inline-end:66px!important}
-/* 31.4.0 members list */
-html body .row .nm{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.28!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
-html body .list .row{background:rgba(var(--glass),.10)!important;border:1px solid var(--line2)!important;border-radius:16px!important;padding:9px 11px!important;margin:0 0 8px!important;gap:9px!important}
-html body .list .row[onclick]{min-height:0!important}
-html body .list .row .sm{font-size:11.5px!important;line-height:1.35!important}
-html body #scopebar{padding:3px 9px!important;gap:4px!important}
-html body #scopebar button{padding:3px 9px!important;font-size:10.5px!important;min-height:0!important;line-height:1.5!important}
-html body .seg .pill{min-height:30px!important;padding:3px 10px!important;font-size:11.5px!important}
-html body .fab{width:48px!important;height:48px!important;bottom:74px!important;inset-inline-end:14px!important}
-html body .fab .ic{width:22px!important;height:22px!important}
-html body #view .list{padding-bottom:78px!important}
-html body .hdr-row{flex-wrap:wrap!important;gap:6px!important;margin-bottom:6px!important}
-html body .hdr-row button,html body .hdr-row .btn2{min-height:28px!important;padding:2px 9px!important;font-size:11px!important;border-radius:9px!important;line-height:1.4!important}
-html body .hdr-row .ttl{font-size:15px!important}
-/* 31.4.0 pass 2 */
-html body[data-tab="team"] #scopebar{display:none!important}
-html body[data-tab="team"] .hdr-row .chip,html body[data-tab="team"] .hdr-row button{display:none!important}
-html body[data-tab="team"] .hdr-row{min-height:0!important;margin-bottom:4px!important}
-html body[data-tab="team"] .hdr-row .ttl{font-size:17px!important;font-weight:800!important}
-html body .list .row{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:0 3px 10px rgba(0,0,0,.22)!important;border-radius:14px!important;margin:0 0 10px!important;padding:10px 12px!important}
-html body .list .row [onclick*="openChatRoom"],html body .list .row [onclick*="pts"],html body .list .row .chip{display:none!important}
-html body .list .row .sm{font-size:11.5px!important;color:rgba(255,255,255,.72)!important}
-html body .teamwrap>.sm{display:none!important}
-html body[data-tab="team"] .hdr-row{display:flex!important;align-items:center!important;gap:8px!important}
-html body[data-tab="team"] .hdr-row button{display:inline-flex!important;min-height:30px!important;width:30px!important;min-width:30px!important;padding:0!important;font-size:0!important;justify-content:center!important;border-radius:9px!important;margin-inline-start:auto!important}
-html body[data-tab="team"] .hdr-row button .ic{width:16px!important;height:16px!important}
-html body[data-tab="team"] .hdr-row+.sm{display:none!important}
-/* 31.4.0 pass 3 */
-html body .sheet:has(#mf_track){max-height:calc(100vh - 20px)!important;overflow-y:auto!important;padding-top:16px!important;padding-bottom:20px!important;-webkit-overflow-scrolling:touch}
-html body .list .row{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.20)!important;height:auto!important;min-height:0!important;overflow:visible!important;align-items:center!important}
-html body .list .row .nm{color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important}
-html body .list .row .sm{color:rgba(255,255,255,.80)!important}
-html body #view .list{padding-bottom:10px!important}
-html body .list .row{padding:11px 12px!important}
-html body .list .row .nm{line-height:1.5!important;padding-top:0!important;-webkit-line-clamp:2!important}
-html body .list .row .sm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;direction:ltr!important;text-align:right!important}
-html body[data-tab="team"] .hdr-row+.sm{display:none!important}
 html body .seg .pill{min-height:34px!important}
 html body .calfilters{padding:0!important;margin:0 0 6px!important}
 html body .calfilters .pill,html body .calfilters button{min-height:30px!important;padding:4px 10px!important;font-size:11.5px!important}
 html body .list.g2d{margin-top:0!important}
-}</style>
+}
+/* 31.7.0 members: flat rows kept as 31.3.0, only long names are allowed to wrap instead of being cut */
+html body .list .row .nm{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.3!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+html body .list .row .sm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important}
+</style>
 </head>
 <body>
 <div id="splash"><img data-logo alt="" style="height:84px"><div class="sp"></div></div>
@@ -2221,6 +2188,15 @@ function t(k){return T[S.lang][k]||k;}
 const NKV={get(k){try{if(window.MNC&&MNC.getPref)return MNC.getPref(k);}catch(e){}return null;},
 set(k,v){try{if(window.MNC&&MNC.setPref)MNC.setPref(k,v);}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function waNum(raw){
+  /* v31.7.0: one place that turns a stored number into wa.me form */
+  var d=String(raw||'').replace(/\D/g,'');
+  if(!d)return '';
+  if(d.indexOf('00')===0)d=d.slice(2);
+  if(d.indexOf('20')===0&&d.length>10)d=d.slice(2);
+  if(d.charAt(0)==='0')d=d.slice(1);
+  return d.length===10?'20'+d:(d.length>=11?d:'');
+}
 function nmOf(x){return (x&&typeof x.name==='string')?x.name:'';}
 /* v30.52.1: only open links we recognise. Anything with a scheme we do not
    allow (javascript:, data:, file:, vbscript:) is dropped instead of opened. */
@@ -2401,18 +2377,19 @@ const App={
  },
  wa(mid){
    const m=member(mid);if(!m||!m.phone)return;
-   const p=m.phone.replace(/\D/g,'').replace(/^0/,'20');
+   const p=waNum(m.phone);if(!p){toast(L('That number is not a mobile number','الرقم ده مش رقم موبايل'));return;}
    const u='https://wa.me/'+p;
    if(window.MNC&&MNC.openUrl)MNC.openUrl(u);else window.open(u);
  },
  waMsg(mid,kind,id){
    const m=member(mid);if(!m||!m.phone)return;
+   const _wp=waNum(m.phone);if(!_wp){toast(L('That number is not a mobile number','الرقم ده مش رقم موبايل'));return;}
    const first=nmOf(m).split(' ')[0];
    let txt;
    if(kind==='s'){const s=sess(id);txt='يا '+first+' 👋 افتقدناك في '+s.title+'. السيشن الجاية أهم، متتفوتش ⚡';}
    else if(kind==='r'){txt='يا '+first+' 👋 لاحظنا إنك متأخر شوية في الحضور أو التاسكات. الفريق محتاجك ⚡';}
    else{const tk=task(id);txt='يا '+first+' 👋 فاكر '+tk.title+'؟ لو سمحت سلّمه في أقرب وقت ⚡';}
-   const p=m.phone.replace(/\D/g,'').replace(/^0/,'20');
+   const p=_wp;
    const u='https://wa.me/'+p+'?text='+encodeURIComponent(txt);
    if(window.MNC&&MNC.openUrl)MNC.openUrl(u);else window.open(u);
  },
@@ -2532,54 +2509,169 @@ const App={
  },
  importXlsx(ev){
    const f=ev.target.files[0];if(!f)return;
+   try{ev.target.value='';}catch(e){}
    const rd=new FileReader();
    rd.onload=()=>{try{
      const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});
      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});
      if(!rows.length)throw new Error('empty sheet');
-     const head=rows[0].map(h=>String(h||''));
-     const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-     const cName=head.findIndex(h=>norm(h)==='name');
-     if(cName<0)throw new Error('no Name column');
-     const cPhone=head.findIndex(h=>norm(h)==='phone');
-     const cTrack=head.findIndex(h=>norm(h)==='track');
-     const sessCols=[];
-     head.forEach((h,i)=>{const m=h.match(/^(?:S|Session)\s*(\d+)\s+Attendance$/i);if(m)sessCols.push({n:+m[1],col:i});});
-     let added=0;
-     for(const sc of sessCols){
-       let s=S.sessions.find(x=>x.n===sc.n);
-       if(!s){s={id:'s'+sc.n+'_'+Date.now(),n:sc.n,title:'Session '+sc.n,date:''};S.sessions.push(s);}
-       const hasTask=head.some((h,i)=>i>sc.col&&norm(h)==='s'+sc.n+' task'||norm(h)==='session '+sc.n+' task');
-       if(hasTask&&!S.tasks.find(x=>x.sessionId===s.id)){
-         S.tasks.push({id:'t'+sc.n+'_'+Date.now(),sessionId:s.id,title:'Task '+sc.n,deadline:''});}
-     }
-     S.sessions.sort((a,b)=>a.n-b.n);
-     for(let r=1;r<rows.length;r++){
-       const row=rows[r];if(!row||row[cName]==null)continue;
-       const nm=String(row[cName]).trim();if(!nm||norm(nm)==='total')continue;
-       let m=S.members.find(x=>norm(x.name)===norm(nm));
-       if(!m){m={id:'mx'+r+'_'+Date.now(),name:nm,phone:String(row[cPhone]||''),gender:'F',track:cTrack>=0?String(row[cTrack]||''):'',note:''};S.members.push(m);added++;}
-       for(const sc of sessCols){
-         const s=S.sessions.find(x=>x.n===sc.n);if(!s)continue;
-         const av=norm(row[sc.col]||'');
-         if(!S.att[m.id])S.att[m.id]={};
-         if(av.startsWith('present'))S.att[m.id][s.id]='present';
-         else if(av.startsWith('excused'))S.att[m.id][s.id]='excused';
-         else if(av.startsWith('absent'))S.att[m.id][s.id]='absent';
-         const tk=S.tasks.find(x=>x.sessionId===s.id);
-         const tv=norm(row[sc.col+1]||'');
-         if(tk&&(tv.startsWith('done')||tv.startsWith('not'))){
-           const time=norm(row[sc.col+2]||'').startsWith('before')?'before':norm(row[sc.col+2]||'').startsWith('after')?'after':null;
-           const q=String(row[sc.col+3]||'').trim().toUpperCase();
-           if(!S.subs[m.id])S.subs[m.id]={};
-           S.subs[m.id][tk.id]={status:tv.startsWith('done')?'done':'not',time,
-             quality:['A','B','C'].includes(q)?q:null,
-             comment:String(row[sc.col+4]||''),bonus:parseInt(row[sc.col+5])||0,why:String(row[sc.col+6]||'')};}
-       }
-     }
-     save();render();toast('✓ '+S.members.length+' '+t('members'));
+     App._imp=App.impPlan(rows,f.name||'sheet.xlsx');
+     App.impPreview();
    }catch(e){alert('Import failed: '+e.message);}};
    rd.readAsArrayBuffer(f);
+ },
+ impPlan(rows,fname){
+   const head=(rows[0]||[]).map(h=>String(h||''));
+   const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+   const cName=head.findIndex(h=>norm(h)==='name');
+   if(cName<0)throw new Error('no Name column');
+   const cPhone=head.findIndex(h=>norm(h)==='phone');
+   const cTrack=head.findIndex(h=>norm(h)==='track');
+   const sessCols=[];
+   head.forEach((h,i)=>{const m=String(h||'').match(/^(?:S|Session)\s*(\d+)\s+Attendance$/i);if(m)sessCols.push({n:+m[1],col:i});});
+   const phLoc=function(v){
+     var d=String(v==null?'':v).replace(/\D/g,'');
+     if(!d)return '';
+     if(d.indexOf('00')===0)d=d.slice(2);
+     if(d.indexOf('20')===0&&d.length>10)d=d.slice(2);
+     if(d.length===10&&d.charAt(0)==='1')return '0'+d;
+     if(d.length===11&&d.charAt(0)==='0')return d;
+     return String(v==null?'':v).trim();
+   };
+   const grd=function(q){var u=String(q||'').trim().toUpperCase();if(u==='A+'||u==='A')return 'A';if(u==='B')return 'B';if(u==='C')return 'C';return null;};
+   const rowsIn=[];
+   for(let r=1;r<rows.length;r++){
+     const row=rows[r];if(!row||row[cName]==null)continue;
+     const nm=String(row[cName]).replace(/\s+/g,' ').trim();
+     if(!nm||norm(nm)==='total')continue;
+     rowsIn.push({r:r,row:row,nm:nm,k:norm(nm)});
+   }
+   const ex=(S.members||[]).map(m=>({m:m,k:norm(m.name)}));
+   const taken={};
+   rowsIn.forEach(sr=>{
+     const hit=ex.filter(e=>e.k===sr.k&&!taken[e.m.id])[0];
+     if(hit){sr.match=hit.m;taken[hit.m.id]=1;sr.how='exact';}
+   });
+   rowsIn.forEach(sr=>{
+     if(sr.match)return;
+     const c=ex.filter(e=>!taken[e.m.id]&&(sr.k.indexOf(e.k+' ')===0||e.k.indexOf(sr.k+' ')===0));
+     if(c.length===1){sr.match=c[0].m;taken[c[0].m.id]=1;sr.how='prefix';}
+     else if(c.length>1){sr.how='amb';sr.cands=c.map(x=>x.m.name);}
+   });
+   const plan={file:fname,sessNums:sessCols.map(x=>x.n),adds:[],phones:[],att:[],subs:[],amb:[],noPhone:[],dupes:[],rows:rowsIn.length,matched:0};
+   const seenPh={};
+   rowsIn.forEach(sr=>{
+     const ph=phLoc(sr.row[cPhone]);
+     sr.ph=ph;
+     if(!ph)sr.nophone=1;
+     else if(seenPh[ph]&&seenPh[ph]!==sr.nm)sr.dupe=seenPh[ph];
+     else seenPh[ph]=sr.nm;
+     if(sr.match){
+       plan.matched++;
+       const cur=String(sr.match.phone||'').trim();
+       if(ph&&ph!==cur)plan.phones.push({id:sr.match.id,name:sr.match.name,from:cur,to:ph});
+       sr.mid=sr.match.id;
+     }else{
+       plan.adds.push({name:sr.nm,phone:ph,track:cTrack>=0?String(sr.row[cTrack]||'').trim():''});
+     }
+     if(sr.how==='amb')plan.amb.push({name:sr.nm,cands:sr.cands});
+     if(sr.nophone)plan.noPhone.push(sr.nm);
+     if(sr.dupe)plan.dupes.push({name:sr.nm,other:sr.dupe,phone:ph});
+     sessCols.forEach(sc=>{
+       const av=norm(sr.row[sc.col]||'');
+       let val=null;
+       if(av.indexOf('present')===0)val='present';
+       else if(av.indexOf('excused')===0)val='excused';
+       else if(av.indexOf('absent')===0)val='absent';
+       if(val)plan.att.push({name:sr.nm,mid:sr.mid,sn:sc.n,val:val});
+       const tv=norm(sr.row[sc.col+1]||'');
+       if(tv.indexOf('done')===0||tv.indexOf('not')===0){
+         const t=norm(sr.row[sc.col+2]||'');
+         plan.subs.push({name:sr.nm,mid:sr.mid,sn:sc.n,
+           o:{status:tv.indexOf('done')===0?'done':'not',
+              time:t.indexOf('before')===0?'before':(t.indexOf('after')===0?'after':null),
+              quality:grd(sr.row[sc.col+3]),
+              comment:String(sr.row[sc.col+4]==null?'':sr.row[sc.col+4]).trim(),
+              bonus:/^(yes|y|true|1)$/i.test(String(sr.row[sc.col+5]==null?'':sr.row[sc.col+5]).trim())?1:0,
+              why:String(sr.row[sc.col+6]==null?'':sr.row[sc.col+6]).trim()}});
+       }
+     });
+   });
+   return plan;
+ },
+ impPreview(){
+   const p=App._imp;if(!p)return;
+   const line=function(lbl,val,cls){return '<div style="border:1px solid var(--line);border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;gap:1px"><b style="font-size:17px;line-height:1.2">'+val+'</b><span class="sm" style="margin:0;font-size:11px">'+lbl+'</span></div>';};
+   const bonusN=p.subs.filter(x=>x.o.bonus).length;
+   const pres=p.att.filter(x=>x.val==='present').length;
+   let h='<h3>'+L('Import from the sheet','استيراد من الشيت')+'</h3>'
+    +'<div class="sm" style="margin:-4px 0 10px">'+esc(p.file)+' · '+p.rows+' '+L('rows','سطر')+'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 0">'
+    +line(L('New members','أعضاء جدد'),p.adds.length)
+    +line(L('Already in the app','موجودين عندك'),p.matched)
+    +line(L('Numbers that will be filled','أرقام هتتسجل'),p.phones.length)
+    +line(L('Attendance','حضور'),pres+' '+L('of','من')+' '+p.att.length)
+    +line(L('Task results','نتايج تاسكات'),p.subs.length)
+    +line(L('Bonus points','نقاط بونص'),bonusN)
+    +'</div>'
+    +'<div class="sm" style="margin:8px 0 2px">'+L('Sessions found','السيشنات اللي اتلقت')+': '+esc(p.sessNums.length?p.sessNums.join('، '):'—')+'</div>';
+   if(p.amb.length){
+     h+='<div class="sm" style="margin:12px 0 4px;font-weight:800">'+L('Check these two before importing','بص على دول قبل ما تستورد')+'</div>';
+     h+=p.amb.map(a=>'<div class="sm" style="margin:0 0 4px">• '+esc(a.name)+' → '+esc(a.cands.join(' / '))+'</div>').join('');
+   }
+   if(p.dupes.length){
+     h+='<div class="sm" style="margin:12px 0 4px;font-weight:800">'+L('The same number appears twice','نفس الرقم متكرر')+'</div>';
+     h+=p.dupes.map(a=>'<div class="sm" style="margin:0 0 4px">• '+esc(a.phone)+' · '+esc(a.name)+' / '+esc(a.other)+'</div>').join('');
+   }
+   if(p.noPhone.length){
+     h+='<div class="sm" style="margin:12px 0 4px">'+L('No number','من غير رقم')+': '+esc(p.noPhone.join('، '))+'</div>';
+   }
+   const _cc=(typeof curComm==='function')?curComm():'';
+   const _c0=COMMS.filter(c=>c.k===_cc)[0];
+   const _def=_c0?_c0.sh:'';
+   h+='<label style="margin-top:14px">'+L('Sector for everyone in this import','القطاع للكل في الاستيراد')+'</label>'
+    +'<input id="imp_track" list="imp_tr_list" value="'+esc(_def)+'" placeholder="'+L('Leave it empty if you do not want one','سيبه فاضي لو مش عايزه')+'">'
+    +'<datalist id="imp_tr_list">'+COMMS.map(c=>'<option value="'+esc(c.sh)+'">').join('')+TRACKS.map(tr=>'<option value="'+esc(tr)+'">').join('')+'</datalist>'
+    +'<div class="sm" style="margin:6px 2px 0">'+L('This applies to the new members only.','ده بيتطبق على الأعضاء الجدد بس.')+'</div>'
+    +'<button class="btn" style="margin-top:12px" onclick="App.impApply()">'+L('Import','استورد')+'</button>'
+    +'<button class="btn2" style="width:100%;margin-top:8px" onclick="closeModal()">'+L('Cancel','إلغاء')+'</button>';
+   openModal(h);
+ },
+ impApply(){
+   const p=App._imp;if(!p)return;
+   let added=0,phones=0;
+   (p.sessNums||[]).forEach(n=>{
+     let s=S.sessions.find(x=>x.n===n);
+     if(!s){s={id:'s'+n+'_'+Date.now(),n:n,title:'Session '+n,date:''};S.sessions.push(s);}
+     if(!S.tasks.find(x=>x.sessionId===s.id)){S.tasks.push({id:'t'+n+'_'+Date.now(),sessionId:s.id,title:'Task '+n,deadline:''});}
+   });
+   S.sessions.sort((a,b)=>a.n-b.n);
+   const map={};
+   const trEl=document.getElementById('imp_track');
+   const trRaw=trEl?String(trEl.value||'').trim():'';
+   const trPick=(function(x){
+     if(!x)return '';
+     for(var i=0;i<COMMS.length;i++){var c=COMMS[i];
+       if(x===c.k||x.toLowerCase()===String(c.sh).toLowerCase()||x===c.ar||x.toLowerCase()===String(c.en).toLowerCase())return c.k;}
+     return x;
+   })(trRaw);
+   p.adds.forEach(a=>{
+     const m={id:midNew(),name:a.name,phone:a.phone||'',gender:'F',skills:[],track:trPick||a.track||'',note:''};
+     S.members.push(m);map[a.name]=m.id;added++;
+   });
+   p.phones.forEach(x=>{const m=member(x.id);if(m){m.phone=x.to;phones++;}});
+   p.att.forEach(a=>{
+     const mid=a.mid||map[a.name];const s=S.sessions.find(x=>x.n===a.sn);
+     if(!mid||!s)return;if(!S.att[mid])S.att[mid]={};S.att[mid][s.id]=a.val;
+   });
+   p.subs.forEach(x=>{
+     const mid=x.mid||map[x.name];const s=S.sessions.find(y=>y.n===x.sn);
+     if(!mid||!s)return;const tk=S.tasks.find(y=>y.sessionId===s.id);if(!tk)return;
+     if(!S.subs[mid])S.subs[mid]={};S.subs[mid][tk.id]=Object.assign({},x.o);
+   });
+   save();closeModal();render();
+   toast(added+' '+L('members added','عضو اتضاف')+' · '+phones+' '+L('numbers filled','رقم اتسجل'));
+   App._imp=null;
  },
  exportPdf(){
    const {jsPDF}=window.jspdf;
@@ -4279,7 +4371,7 @@ function attTxt(mid){
   var m=member(mid);
   var mine=(S.sessions||[]).filter(function(x){return sesFor(m,x);});
   if(!mine.length)return L('no sessions yet','لسه مفيش سيشنات');
-  return attPct(mid)+'%';
+  return '\u200e'+attPct(mid)+'%';
 }
 Object.assign(App,{
   pickPhoto(mid){
@@ -4366,13 +4458,24 @@ function vMembers(){
   const withPhoto=S.members.filter(m=>(Cloud.photos||{})[m.id]).length;
   return `
   <div class="hdr-row"><div class="ttl">${t('members')}</div>
-    <button class="btn2 fix" style="padding:7px 9px" aria-label="${L('Filter and sort','تصفية وترتيب')}" onclick="App.memFilters()">${ic('sliders','ic-s')}</button></div>
-  <div class="list g2d" style="padding-bottom:96px">
+    ${canEdit()?`<button class="btn2 fix" style="padding:7px 10px" onclick="App.bulkMembers()">${ic('plus','ic-s')} ${L('List','قايمة')}</button><button class="btn2" style="padding:7px 10px" onclick="App.gapsSheet()">${ic('warn','ic-s')} ${L('Missing','نواقص')}</button>`:''}
+    <span class="chip c-gray">${list.length}/${S.members.length}</span></div>
+  ${(()=>{const nf=(App._track?1:0)+(App._skill?1:0)+(App._risk?1:0)+(App._sort?1:0);
+    return `<div class="btnrow" style="flex-wrap:wrap">
+    <button class="btn2 fix" onclick="App.memFilters()">${ic('sliders','ic-s')} ${L('Filter and sort','تصفية وترتيب')}${nf?' · '+nf:''}</button>
+    ${App._risk?`<button class="btn2" onclick="App._risk=0;render()">${ic('warn','ic-s')} ${t('atRisk')} ✕</button>`:''}
+    ${App._track?`<button class="btn2" onclick="App._track='';render()">${esc(trackLabel(App._track))} ✕</button>`:''}
+    ${App._skill?`<button class="btn2" onclick="App._skill='';render()">${esc(skLbl(App._skill))} ✕</button>`:''}
+    ${App._sort?`<button class="btn2" onclick="App._sort='';render()">${L('Sorted','مرتّب')} ✕</button>`:''}
+  </div>`;})()}
+  ${withPhoto<S.members.length&&isAdmin()?`<div class="tiny" style="margin:0 2px 10px">${t('photoHint')}</div>`:''}
+  <div class="list g2d" style="padding-bottom:8px">
   ${list.length?list.map(m=>{const p=ptsOf(m.id);const risk=riskOf(m.id);const st=streakOf(m.id);const ar=attPct(m.id);
     return `<div class="row" onclick="App.go('profile','${m.id}')">
     ${av(m)}
     <div class="grow"><div class="nm">${esc(m.name)}${risk?` <span class="chip c-red">${ic('warn','ic-s')}</span>`:''}</div>
-    <div class="sm">${esc(trackLabel(m.track))}${S.sessions.length?(m.track?' · ':'')+L('attendance','حضور')+' '+attTxt(m.id):''}</div></div>
+    <div class="sm">${esc(trackLabel(m.track))}${S.sessions.length?(m.track?' · ':'')+L('attendance','حضور')+' '+attTxt(m.id):''}${st>1?' · '+st+' '+t('streak'):''}</div></div>
+    ${canEdit()&&m.phone?`<button class="btn2 fix wabtn" aria-label="message" onclick="event.stopPropagation();App.wa('${m.id}')" style="padding:7px 9px;margin-inline-end:6px;color:#25d366">${ic('chat','ic-s')}</button>`:''}
     <span class="chip c-gold">${p.total}</span></div>`;}).join(''):emptyBox('users',t('noMatch'))}
   </div>
   ${canEdit()?`<button class="fab" onclick="App.addMember()">${ic('plus')}</button>`:''}`;
@@ -4444,7 +4547,7 @@ function vProfile(mid){
     ${photo?`<div class="tiny" style="margin-top:6px">${t('zoom')}</div>`:''}
     ${canEdit()?`<button class="btn2" style="margin-top:8px" onclick="App.memberSum('${mid}')">${ic('doc','ic-s')} ${L('Summary','ملخصه')}</button><button class="btn2" style="margin-top:8px" onclick="App.memberAtt('${mid}')">${ic('cal','ic-s')} ${L('Absence','غيابه')}</button>`:''}
     ${canEdit()?`<button class="btn2" style="margin-top:8px" onclick="App.memberTasks('${mid}')">${ic('check','ic-s')} ${L('His tasks','تاسكاته')}</button>`:''}
-    ${canEdit()&&m.phone?`<button class="btn2 wabtn" style="margin-top:8px;color:#25d366" onclick="App.wa('${mid}')">${ic('chat','ic-s')} ${t('chat')}</button>`:''}
+    ${canEdit()&&m.phone?`<button class="btn2 wabtn" style="margin-top:8px;color:#25d366" onclick="App.wa('${mid}')">${ic('chat','ic-s')} ${L('WhatsApp','واتساب')}</button>`:''}
    </div>
   </div>
   <div class="kpis k3">
@@ -4948,11 +5051,14 @@ const TBAR=[['dash','home','dash'],['team','users','teamT'],['sessions','cal','s
 /* 31.1.0: one Team tab. mnc_teambar='0' restores the old three-tab bar. */
 function mergedBar(){try{return localStorage.getItem('mnc_teambar')!=='0';}catch(e){return true;}}
 const TBAR_NEW=[['dash','home','dash'],['team','users','teamT'],['content','cal','tabContent'],['board','megaphone','tabBoard'],['chat','chat','chatTab'],['more','sliders','more']];
+/* 31.7.0: Members, Sessions and Tasks each get their own tab */
+const TBAR_SPLIT=[['dash','home','dash'],['members','users','members'],['sessions','cal','sessions'],['tasks','check','tasks'],['chat','chat','chatTab'],['more','sliders','more']];
 Object.assign(T.en,{tabContent:'Content',tabBoard:'Board'});
 Object.assign(T.ar,{tabContent:'المحتوى',tabBoard:'البورد'});
 function navOnTab(k){
   if(App.tab===k)return 'on';
   if(k==='team'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='team'))return 'on';
+  if(k==='members'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='cand'||App.tab==='team'))return 'on';
   if(k==='sessions'&&(App.tab==='sessionDetail'||App.tab==='scompare'))return 'on';
   if(k==='tasks'&&App.tab==='taskDetail')return 'on';
   if(mergedBar()&&k==='team'&&(App.tab==='sessions'||App.tab==='sessionDetail'||App.tab==='scompare'||App.tab==='tasks'||App.tab==='taskDetail'))return 'on';
@@ -4989,7 +5095,7 @@ function _renderCore(){
   if(sn){sn.innerHTML=items.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i)}<span>${t(l)}</span></button>`).join('');sn.style.display=_inAll?'none':'';}
   try{paintSideExtras();}catch(e){}
   const tb=document.getElementById('tabbar');
-  const tabs=mergedBar()?TBAR_NEW:TBAR;
+  const tabs=mergedBar()?TBAR_SPLIT:TBAR;
   if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display='';}
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
@@ -5141,7 +5247,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='31.6.1';
+const APP_VER='31.7.0';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
