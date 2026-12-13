@@ -660,6 +660,72 @@ body.viewer [onclick*="modAdd"],body.viewer [onclick*="modSave"],body.viewer [on
 .csend{width:44px;height:44px;flex:none;border-radius:50%;border:none;background:var(--accent);color:var(--deep);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .csend .ic{transform:rotate(-90deg)}
 </style>
+<style id="hdr312">@media (max-width:760px){
+/* 31.2.0 compact top: less stacked before the page content */
+html body #appbar{padding:6px 14px!important}
+html body #appbar img{height:27px!important}
+html body #appbar .t1{font-size:14px!important;line-height:1.1!important}
+html body #appbar .t2{font-size:10.5px!important;line-height:1.2!important}
+html body #appbar .ibtn{height:32px!important;min-width:32px!important}
+html body #scopebar{padding:5px 10px!important;gap:5px!important}
+html body #scopebar button{padding:5px 10px!important;font-size:11.5px!important;line-height:1.5!important}
+html body #view{padding-top:8px!important}
+html body #updbar{margin:6px 12px 0!important;padding:7px 10px!important;border-radius:12px!important}
+html body #updbar .tiny{display:none!important}
+html body .hdr-row{margin-bottom:8px!important}
+html body .seg{margin-bottom:8px!important;padding-bottom:0!important}
+html body .seg .pill{padding:5px 12px!important;font-size:12px!important}
+html body .statrow{margin-bottom:8px!important}
+html body .statrow>div{padding:6px 6px!important;border-radius:12px!important}
+html body .statrow b{font-size:17px!important;line-height:1.15!important}
+html body .statrow span{font-size:10.5px!important}
+html body .hh{padding:14px 16px!important;margin-bottom:10px!important;border-radius:22px!important}
+html body .card{margin-bottom:10px!important}
+html body .cstate{margin:4px 0 6px!important;padding:6px 10px!important}
+html body .section-title{margin-top:4px!important}
+html body .teamwrap>.card{padding-inline-end:66px!important}
+/* 31.4.0 members list */
+html body .row .nm{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.28!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+html body .list .row{background:rgba(var(--glass),.10)!important;border:1px solid var(--line2)!important;border-radius:16px!important;padding:9px 11px!important;margin:0 0 8px!important;gap:9px!important}
+html body .list .row[onclick]{min-height:0!important}
+html body .list .row .sm{font-size:11.5px!important;line-height:1.35!important}
+html body #scopebar{padding:3px 9px!important;gap:4px!important}
+html body #scopebar button{padding:3px 9px!important;font-size:10.5px!important;min-height:0!important;line-height:1.5!important}
+html body .seg .pill{min-height:30px!important;padding:3px 10px!important;font-size:11.5px!important}
+html body .fab{width:48px!important;height:48px!important;bottom:74px!important;inset-inline-end:14px!important}
+html body .fab .ic{width:22px!important;height:22px!important}
+html body #view .list{padding-bottom:78px!important}
+html body .hdr-row{flex-wrap:wrap!important;gap:6px!important;margin-bottom:6px!important}
+html body .hdr-row button,html body .hdr-row .btn2{min-height:28px!important;padding:2px 9px!important;font-size:11px!important;border-radius:9px!important;line-height:1.4!important}
+html body .hdr-row .ttl{font-size:15px!important}
+/* 31.4.0 pass 2 */
+html body[data-tab="team"] #scopebar{display:none!important}
+html body[data-tab="team"] .hdr-row .chip,html body[data-tab="team"] .hdr-row button{display:none!important}
+html body[data-tab="team"] .hdr-row{min-height:0!important;margin-bottom:4px!important}
+html body[data-tab="team"] .hdr-row .ttl{font-size:17px!important;font-weight:800!important}
+html body .list .row{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:0 3px 10px rgba(0,0,0,.22)!important;border-radius:14px!important;margin:0 0 10px!important;padding:10px 12px!important}
+html body .list .row [onclick*="openChatRoom"],html body .list .row [onclick*="pts"],html body .list .row .chip{display:none!important}
+html body .list .row .sm{font-size:11.5px!important;color:rgba(255,255,255,.72)!important}
+html body .teamwrap>.sm{display:none!important}
+html body[data-tab="team"] .hdr-row{display:flex!important;align-items:center!important;gap:8px!important}
+html body[data-tab="team"] .hdr-row button{display:inline-flex!important;min-height:30px!important;width:30px!important;min-width:30px!important;padding:0!important;font-size:0!important;justify-content:center!important;border-radius:9px!important;margin-inline-start:auto!important}
+html body[data-tab="team"] .hdr-row button .ic{width:16px!important;height:16px!important}
+html body[data-tab="team"] .hdr-row+.sm{display:none!important}
+/* 31.4.0 pass 3 */
+html body .sheet:has(#mf_track){max-height:calc(100vh - 20px)!important;overflow-y:auto!important;padding-top:16px!important;padding-bottom:20px!important;-webkit-overflow-scrolling:touch}
+html body .list .row{background:rgba(0,0,0,.26)!important;border:1px solid rgba(255,255,255,.20)!important;height:auto!important;min-height:0!important;overflow:visible!important;align-items:center!important}
+html body .list .row .nm{color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important}
+html body .list .row .sm{color:rgba(255,255,255,.80)!important}
+html body #view .list{padding-bottom:10px!important}
+html body .list .row{padding:11px 12px!important}
+html body .list .row .nm{line-height:1.5!important;padding-top:0!important;-webkit-line-clamp:2!important}
+html body .list .row .sm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;direction:ltr!important;text-align:right!important}
+html body[data-tab="team"] .hdr-row+.sm{display:none!important}
+html body .seg .pill{min-height:34px!important}
+html body .calfilters{padding:0!important;margin:0 0 6px!important}
+html body .calfilters .pill,html body .calfilters button{min-height:30px!important;padding:4px 10px!important;font-size:11.5px!important}
+html body .list.g2d{margin-top:0!important}
+}</style>
 </head>
 <body>
 <div id="splash"><img data-logo alt="" style="height:84px"><div class="sp"></div></div>
@@ -2155,6 +2221,7 @@ function t(k){return T[S.lang][k]||k;}
 const NKV={get(k){try{if(window.MNC&&MNC.getPref)return MNC.getPref(k);}catch(e){}return null;},
 set(k,v){try{if(window.MNC&&MNC.setPref)MNC.setPref(k,v);}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function nmOf(x){return (x&&typeof x.name==='string')?x.name:'';}
 /* v30.52.1: only open links we recognise. Anything with a scheme we do not
    allow (javascript:, data:, file:, vbscript:) is dropped instead of opened. */
 function safeUrl(u){
@@ -2256,6 +2323,7 @@ const App={
  tab:'dash', sel:null, q:'',
  _stack:[],
  go(tab,sel){
+   try{if(tab==='taskDetail'&&sel)App._lastTask=sel;else if(tab==='sessionDetail'&&sel)App._lastSession=sel;else if(tab==='profile'&&sel)App._lastMember=sel;}catch(e){}
    try{if(tab==='members')App._team='members';else if(tab==='points')App._team='points';}catch(e){}
    try{if(curComm()==='all'&&tab!=='team'){jset(LS_VIEW,homeComm());}}catch(e){}
    const s2=sel||null,changed=(this.tab!==tab||this.sel!==s2);
@@ -2269,7 +2337,13 @@ const App={
  back(fallback){
    const mr=document.getElementById('modalroot');
    if(mr&&mr.innerHTML.trim()){closeModal();return true;}
-   if(this._stack.length){const p=this._stack.pop();return this._jump(p[0],p[1]);}
+   if(this._stack.length){const p=this._stack.pop();
+     /* v31.6.0: coming back to Team lands on the segment the detail belongs to, not the first one */
+     if(p[0]==='team'){
+       const seg=this.tab==='profile'?'members':this.tab==='sessionDetail'?'sessions':this.tab==='taskDetail'?'tasks':null;
+       if(seg){this._team=seg;this._pendingSeg=seg;}
+     }
+     return this._jump(p[0],p[1]);}
    if(fallback&&fallback!==this.tab)return this._jump(fallback);
    if(this.tab!=='dash')return this._jump('dash');
    return false;
@@ -2333,7 +2407,7 @@ const App={
  },
  waMsg(mid,kind,id){
    const m=member(mid);if(!m||!m.phone)return;
-   const first=m.name.split(' ')[0];
+   const first=nmOf(m).split(' ')[0];
    let txt;
    if(kind==='s'){const s=sess(id);txt='يا '+first+' 👋 افتقدناك في '+s.title+'. السيشن الجاية أهم، متتفوتش ⚡';}
    else if(kind==='r'){txt='يا '+first+' 👋 لاحظنا إنك متأخر شوية في الحضور أو التاسكات. الفريق محتاجك ⚡';}
@@ -2384,7 +2458,7 @@ const App={
      '</div>');},
  annVal(){const el=document.getElementById('ann_txt');return el?el.value:'';},
  annCopy(){const v=this.annVal(),el=document.getElementById('ann_txt');
-   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v);}else if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}
+   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).catch(function(){});}else if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}
    catch(e){try{if(el){el.select();document.execCommand('copy');}toast(L('Copied','اتنسخ'));}catch(e2){toast(L('Copy it by hand','انسخه بإيدك'));}}},
  annWa(){try{window.open('https://wa.me/?text='+encodeURIComponent(this.annVal()),'_blank');}catch(e){this.annCopy();}},
  annShare2(){try{if(window.MNC&&MNC.shareText){MNC.shareText(this.annVal());return;}if(navigator.share){navigator.share({text:this.annVal()}).catch(function(){});return;}}catch(e){}this.annCopy();},
@@ -2656,7 +2730,7 @@ const App={
   const stk=streakOf(mid);
   if(stk>1)cardLine(x,540,y+48,gk(isAr()?stk+' سيشن ورا بعض':stk+' SESSION STREAK'),30,'#febb14',false);
   const url=cardOut(cv).toDataURL('image/png');
-  this._cardB64=url.split(',')[1];this._cardName='Member_'+m.name.split(' ')[0]+(App._csz==='pt'?'_1080x1350':'')+'.png';
+  this._cardB64=url.split(',')[1];this._cardName='Member_'+nmOf(m).split(' ')[0]+(App._csz==='pt'?'_1080x1350':'')+'.png';
   openModal(`<h3>${t('memCard')}</h3>${cardSzSeg("App.genMemberCard('"+mid+"')")}<img src="${url}" style="width:100%;border-radius:12px;margin-bottom:12px"><button class="btn" onclick="App.saveCard()">${t('save')}</button>`);
  },
  openSub(mid,tid,sub){
@@ -2968,7 +3042,7 @@ function toast(msg){
 }
 function cardNameLines(x,name){
   x.textAlign='center';x.fillStyle='#ffffff';
-  const words=name.split(' ');let lines=[],line='';
+  const words=(name||'').split(' ');let lines=[],line='';
   for(const w of words){if((line+' '+w).trim().length>24){lines.push(line.trim());line=w;}else line+=' '+w;}
   lines.push(line.trim());
   return lines.filter(Boolean).slice(0,3);
@@ -4292,24 +4366,13 @@ function vMembers(){
   const withPhoto=S.members.filter(m=>(Cloud.photos||{})[m.id]).length;
   return `
   <div class="hdr-row"><div class="ttl">${t('members')}</div>
-    ${canEdit()?`<button class="btn2 fix" style="padding:7px 10px" onclick="App.bulkMembers()">${ic('plus','ic-s')} ${L('List','قايمة')}</button><button class="btn2" style="padding:7px 10px" onclick="App.gapsSheet()">${ic('warn','ic-s')} ${L('Missing','نواقص')}</button>`:''}
-    <span class="chip c-gray">${list.length}/${S.members.length}</span></div>
-  ${(()=>{const nf=(App._track?1:0)+(App._skill?1:0)+(App._risk?1:0)+(App._sort?1:0);
-    return `<div class="btnrow" style="flex-wrap:wrap">
-    <button class="btn2 fix" onclick="App.memFilters()">${ic('sliders','ic-s')} ${L('Filter and sort','تصفية وترتيب')}${nf?' · '+nf:''}</button>
-    ${App._risk?`<button class="btn2" onclick="App._risk=0;render()">${ic('warn','ic-s')} ${t('atRisk')} ✕</button>`:''}
-    ${App._track?`<button class="btn2" onclick="App._track='';render()">${esc(trackLabel(App._track))} ✕</button>`:''}
-    ${App._skill?`<button class="btn2" onclick="App._skill='';render()">${esc(skLbl(App._skill))} ✕</button>`:''}
-    ${App._sort?`<button class="btn2" onclick="App._sort='';render()">${L('Sorted','مرتّب')} ✕</button>`:''}
-  </div>`;})()}
-  ${withPhoto<S.members.length&&isAdmin()?`<div class="tiny" style="margin:0 2px 10px">${t('photoHint')}</div>`:''}
+    <button class="btn2 fix" style="padding:7px 9px" aria-label="${L('Filter and sort','تصفية وترتيب')}" onclick="App.memFilters()">${ic('sliders','ic-s')}</button></div>
   <div class="list g2d" style="padding-bottom:96px">
   ${list.length?list.map(m=>{const p=ptsOf(m.id);const risk=riskOf(m.id);const st=streakOf(m.id);const ar=attPct(m.id);
     return `<div class="row" onclick="App.go('profile','${m.id}')">
     ${av(m)}
     <div class="grow"><div class="nm">${esc(m.name)}${risk?` <span class="chip c-red">${ic('warn','ic-s')}</span>`:''}</div>
-    <div class="sm">${esc(trackLabel(m.track))}${S.sessions.length?(m.track?' · ':'')+L('attendance','حضور')+' '+attTxt(m.id):''}${st>1?' · '+st+' '+t('streak'):''}</div></div>
-    ${canEdit()&&m.phone?`<button class="btn2 fix wabtn" aria-label="message" onclick="event.stopPropagation();App.wa('${m.id}')" style="padding:7px 9px;margin-inline-end:6px;color:#25d366">${ic('chat','ic-s')}</button>`:''}
+    <div class="sm">${esc(trackLabel(m.track))}${S.sessions.length?(m.track?' · ':'')+L('attendance','حضور')+' '+attTxt(m.id):''}</div></div>
     <span class="chip c-gold">${p.total}</span></div>`;}).join(''):emptyBox('users',t('noMatch'))}
   </div>
   ${canEdit()?`<button class="fab" onclick="App.addMember()">${ic('plus')}</button>`:''}`;
@@ -4331,7 +4394,10 @@ App.memFilters=function(){
    +`<option value="att" ${App._sort==='att'?'selected':''}>${esc(L('By attendance','بالحضور'))}</option>`+'</select>'
    +'<button class="btn2" style="width:100%;margin-top:10px" onclick="App._risk=App._risk?0:1;App.memFilters()">'+ic('warn','ic-s')+' '+esc(t('atRisk'))+(App._risk?' ✓':'')+'</button>'
    +'<button class="btn" style="width:100%;margin-top:10px" onclick="App.memApply()">'+esc(L('Show','اعرض'))+'</button>'
-   +'<button class="btn2" style="width:100%;margin-top:8px" onclick="App.memClear()">'+esc(L('Clear all','امسح الكل'))+'</button>');
+   +'<button class="btn2" style="width:100%;margin-top:8px" onclick="App.memClear()">'+esc(L('Clear all','امسح الكل'))+'</button>'
+   +(canEdit()?('<div class="sm" style="margin:16px 0 6px;opacity:.75">'+esc(L('Team tools','أدوات الفريق'))+'</div>'+'<button class="btn2" style="width:100%;margin-top:6px" onclick="closeModal();App.bulkMembers()">'+ic('plus','ic-s')+' '+esc(L('Member list','قايمة الأعضاء'))+'</button>'+'<button class="btn2" style="width:100%;margin-top:8px" onclick="closeModal();App.gapsSheet()">'+ic('warn','ic-s')+' '+esc(L('Missing data','نواقص البيانات'))+'</button>'):''));
+  var _sh=document.querySelector('#modalroot .sheet');
+  if(_sh){_sh.style.maxHeight='calc(100dvh - 16px)';_sh.style.overflowY='auto';_sh.style.paddingTop='14px';_sh.style.paddingBottom='22px';_sh.style.webkitOverflowScrolling='touch';}
 };
 App.memApply=function(){
   const g=id=>{const e=document.getElementById(id);return e?e.value:'';};
@@ -4453,6 +4519,8 @@ function vMore(){
       <div class="grow"><div class="nm">${t('langRow')}</div><div class="sm" id="langNow">${S.lang==='ar'?'العربية':'English'}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.uiTh()">
       <div class="grow"><div class="nm">${L('Theme','الثيم')}</div><div class="sm" id="thNow">${((typeof thLabel==='function')?thLabel():'')}</div></div>${ic('chev','ic-s')}</div>
+    <div class="row" onclick="App.toggleTeamBar()">
+      <div class="grow"><div class="nm">${L('Tab bar','شريط التابات')}</div><div class="sm" id="tbarNow">${mergedBar()?L('One Team tab','تاب واحد للفريق'):L('Old layout (3 tabs)','الشكل القديم (٣ تابات)')}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.uiTheme()">
       <div class="grow"><div class="nm">${L('Colour','اللون')}</div><div class="sm" id="uiNow">${((typeof colLabel==='function')?colLabel():'')}</div></div>${ic('chev','ic-s')}</div>
   </div>
@@ -4877,11 +4945,17 @@ Object.assign(App,{
 const NAVITEMS=[['dash','home','dash'],['members','users','members'],['sessions','cal','sessions'],['tasks','check','tasks'],['todo','doc','todoT'],['points','trophy','points'],['chat','chat','chatName'],['board','megaphone','board'],['lead','chart','leadT','lead'],['more','sliders','more'],['admin','key','admin',1]];
 /* v28: the bottom bar keeps six slots. Members and Points live inside one Team tab. */
 const TBAR=[['dash','home','dash'],['team','users','teamT'],['sessions','cal','sessions'],['tasks','check','tasks'],['chat','chat','chatTab'],['more','sliders','more']];
+/* 31.1.0: one Team tab. mnc_teambar='0' restores the old three-tab bar. */
+function mergedBar(){try{return localStorage.getItem('mnc_teambar')!=='0';}catch(e){return true;}}
+const TBAR_NEW=[['dash','home','dash'],['team','users','teamT'],['content','cal','tabContent'],['board','megaphone','tabBoard'],['chat','chat','chatTab'],['more','sliders','more']];
+Object.assign(T.en,{tabContent:'Content',tabBoard:'Board'});
+Object.assign(T.ar,{tabContent:'المحتوى',tabBoard:'البورد'});
 function navOnTab(k){
   if(App.tab===k)return 'on';
   if(k==='team'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='team'))return 'on';
   if(k==='sessions'&&(App.tab==='sessionDetail'||App.tab==='scompare'))return 'on';
   if(k==='tasks'&&App.tab==='taskDetail')return 'on';
+  if(mergedBar()&&k==='team'&&(App.tab==='sessions'||App.tab==='sessionDetail'||App.tab==='scompare'||App.tab==='tasks'||App.tab==='taskDetail'))return 'on';
   return '';
 }
 function navOn(k){return (App.tab===k||(App.tab==='cand'&&k==='members')||(App.tab==='track'&&k==='sessions')||(App.tab==='profile'&&k==='members')||(App.tab==='sessionDetail'&&k==='sessions')||(App.tab==='scompare'&&k==='sessions')||(App.tab==='taskDetail'&&k==='tasks'))?'on':'';}
@@ -4901,7 +4975,8 @@ function updSideCloud(){
   }
 }
 App.qType=function(el){App.q=el.value;clearTimeout(App._qT);App._qT=setTimeout(()=>{try{render();}catch(e){}},80);};
-function render(){
+function render(){var _rr=_renderCore.apply(null,arguments);try{document.body.dataset.tab=App.tab;}catch(e){}return _rr;}
+function _renderCore(){
   const _ae=document.activeElement,_aid=_ae&&_ae.id,_apos=(_aid&&_ae.selectionStart!=null)?_ae.selectionStart:null;
   document.body.classList.toggle('viewer',!canEdit());
   document.body.classList.toggle('morepg',App.tab==='more');
@@ -4914,7 +4989,7 @@ function render(){
   if(sn){sn.innerHTML=items.map(([k,i,l])=>`<button class="${navOn(k)}" onclick="App.go('${k}')">${ic(i)}<span>${t(l)}</span></button>`).join('');sn.style.display=_inAll?'none':'';}
   try{paintSideExtras();}catch(e){}
   const tb=document.getElementById('tabbar');
-  const tabs=TBAR;
+  const tabs=mergedBar()?TBAR_NEW:TBAR;
   if(tb){tb.innerHTML=tabs.map(([k,i,l])=>`<button class="${navOnTab(k)}" onclick="App.go('${k}')">${ic(i,'ic-s')}<span>${k==='dash'?t('tabHome'):t(l)}</span></button>`).join('');tb.style.display='';}
   let html='';
   const _all=(typeof curComm==='function')&&curComm()==='all';
@@ -5066,7 +5141,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='31.0.0';
+const APP_VER='31.6.1';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar');}
 function L(en,ar){return isAr()?ar:en;}
@@ -5740,7 +5815,7 @@ function vDashOld(){
       <div class="sm">${esc(dueTasks[0].title)}${dueTasks[0].deadline?' · '+esc(dlShow(dueTasks[0].deadline)):''}</div></div></div>`);
     if(risk.length)items.push(`<div class="nextitem"><div class="ico">${ic('warn','ic-s')}</div><div class="grow">
       <div class="k">${t('atRiskN')}</div><div class="v">${risk.length}</div>
-      <div class="sm">${risk.slice(0,3).map(m=>esc(m.name.split(' ')[0])).join(' · ')}</div></div></div>`);
+      <div class="sm">${risk.slice(0,3).map(m=>esc(nmOf(m).split(' ')[0])).join(' · ')}</div></div></div>`);
   }
   return `
   <div class="hero">
@@ -7581,7 +7656,7 @@ vDash=function(){
   const hmS=S.sessions.slice(-12);
   const hm=mem&&hmS.length?`<div class="card">${cardHead('grid',L('Attendance map · most absences','خريطة الحضور · الأكتر غياب'),'',true)}<div class="hm">
     <div class="r h"><span class="n">.</span>${hmS.map(s=>`<i>${s.n}</i>`).join('')}</div>
-    ${S.members.map(m=>({m,a:hmS.filter(s=>attOf(m.id,s.id)==='absent').length})).sort((x,y)=>y.a-x.a).slice(0,10).map(z=>z.m).map(m=>`<div class="r"><span class="n" onclick="App.go('profile','${m.id}')">${esc(m.name.split(' ').slice(0,2).join(' '))}</span>${hmS.map(s=>{const a=attOf(m.id,s.id);return `<i class="${a==='present'?'p':a==='absent'?'a':a?'o':''}"></i>`;}).join('')}</div>`).join('')}
+    ${S.members.map(m=>({m,a:hmS.filter(s=>attOf(m.id,s.id)==='absent').length})).sort((x,y)=>y.a-x.a).slice(0,10).map(z=>z.m).map(m=>`<div class="r"><span class="n" onclick="App.go('profile','${m.id}')">${esc(nmOf(m).split(' ').slice(0,2).join(' '))}</span>${hmS.map(s=>{const a=attOf(m.id,s.id);return `<i class="${a==='present'?'p':a==='absent'?'a':a?'o':''}"></i>`;}).join('')}</div>`).join('')}
     <div class="lg"><span><i style="background:var(--ok)"></i>${L('Present','حاضر')}</span><span><i style="background:var(--bad)"></i>${L('Absent','غائب')}</span><span><i style="background:var(--accent)"></i>${L('Other','أخرى')}</span><span><i style="background:rgba(157,180,224,.3)"></i>${L('Not taken','لم يُسجل')}</span></div></div></div>`:'';
   const ag=[];
   S.sessions.filter(x=>x.date&&d0(x.date)&&d0(x.date)>=today).forEach(x=>ag.push({d:x.date,k:'s',t:x.title,sub:x.place||'',go:`App.go('sessionDetail','${x.id}')`}));
@@ -7589,7 +7664,7 @@ vDash=function(){
   ag.sort((a,b)=>a.d<b.d?-1:1);
   const mo=d=>{try{return new Date(d+'T12:00:00').toLocaleString(isAr()?'ar-EG':'en-US',{month:'short'});}catch(e){return '';}};
   const dy=d=>String(d).slice(8,10);
-  const pod=top.length?(()=>{const ord=top.length>=3?[1,0,2]:top.length===2?[1,0]:[0];return `<div class="pod">${ord.map(i=>{const r=top[i];return `<div class="p p${i+1}" onclick="App.go('profile','${r.m.id}')"><div class="av2">${av(r.m)}</div><div class="nm">${esc(r.m.name.split(' ')[0])}</div><div class="pt">${r.p.total} ${t('pts')}</div><div class="bar">${i+1}</div></div>`;}).join('')}</div>`;})():emptyBox('users',t('noRisk'));
+  const pod=top.length?(()=>{const ord=top.length>=3?[1,0,2]:top.length===2?[1,0]:[0];return `<div class="pod">${ord.map(i=>{const r=top[i];return `<div class="p p${i+1}" onclick="App.go('profile','${r.m.id}')"><div class="av2">${av(r.m)}</div><div class="nm">${esc(nmOf(r.m).split(' ')[0])}</div><div class="pt">${r.p.total} ${t('pts')}</div><div class="bar">${i+1}</div></div>`;}).join('')}</div>`;})():emptyBox('users',t('noRisk'));
   return `
   <div class="hh">
     <div class="top"><div class="gr"><small>Enactus Alex · M&amp;M</small><h2>${gt}${who?(isAr()?'، ':', ')+esc(who):''}</h2><div class="sm" style="color:var(--mut);margin-top:3px">${esc(new Date().toLocaleDateString(isAr()?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'}))}</div></div>
@@ -7724,7 +7799,7 @@ function tkPicker(){
   <div class="sm">${L('Picks one person. People already picked recently are skipped until everyone has had a turn.','بيختار واحد. اللي اتختار قريب بيتخطى لحد ما الكل ياخد دوره.')}</div>${tkSrcBar()}
   <div class="pickbox ${TK.spinning?'spin':''}" id="pk_box">${pk?`${av(pk)}<div class="big">${esc(cardName2(pk))}</div><div class="sm">${esc(trackLabel(pk.track))}</div>`:`<div class="sm">${L('Tap pick','دوس اختار')}</div>`}</div>
   <div class="btnrow" style="margin:8px 0 0"><button class="btn2" onclick="App.tkSpin()">${ic('spark','ic-s')} ${L('Pick someone','اختار حد')}</button><button class="btn2" onclick="localStorage.removeItem('mnc_pick');TK.pick=null;App.tkAll()">${ic('reset','ic-s')} ${L('Reset turns','صفّر الأدوار')}</button></div>
-  ${h.length?`<div class="sm" style="margin-top:8px">${L('Recent: ','آخر اختيارات: ')}${h.map(m=>esc(m.name.split(' ')[0])).join(' · ')}</div>`:''}</div>`;
+  ${h.length?`<div class="sm" style="margin-top:8px">${L('Recent: ','آخر اختيارات: ')}${h.map(m=>esc(nmOf(m).split(' ')[0])).join(' · ')}</div>`:''}</div>`;
 }
 App.tkSpin=function(){
   if(TK.spinning)return;const pool=tkPool();if(!pool.length){toast(L('No people in the pool','مفيش ناس'));return;}
@@ -7772,12 +7847,12 @@ function tkTimer(){
   <button class="btn2" style="margin-top:6px" onclick="App.tmAdd()">${ic('plus','ic-s')} ${L('Add item','ضيف بند')}</button></div>`;
 }
 function tmSave(){try{localStorage.setItem('mnc_agenda',JSON.stringify(TK.tm.items));}catch(e){}}
-App.tmEdit=function(i,k,v){const T=TK.tm;if(k==='m'){v=Math.max(1,Math.min(180,parseInt(v,10)||1));T.items[i].m=v;if(i===T.i&&!T.run)T.left=v*60;}else T.items[i].t=v;tmSave();App.tkAll();};
-App.tmAdd=function(){TK.tm.items.push({t:L('New item','بند جديد'),m:10});tmSave();App.tkAll();};
-App.tmDel=function(i){const T=TK.tm;if(T.items.length<2)return;T.items.splice(i,1);if(T.i>=T.items.length)T.i=T.items.length-1;T.left=T.items[T.i].m*60;T.run=false;tmSave();App.tkAll();};
-App.tmReset=function(){const T=TK.tm;T.i=0;T.run=false;T.left=T.items[0].m*60;App.tkAll();};
-App.tmNext=function(){const T=TK.tm;if(T.i<T.items.length-1){T.i++;T.left=T.items[T.i].m*60;if(T.run)T.end=Date.now()+T.left*1000;}else{T.run=false;T.left=0;}App.tkAll();};
-App.tmToggle=function(){const T=TK.tm;T.run=!T.run;if(T.run){T.end=Date.now()+T.left*1000;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}App.tmTick();}App.tkAll();};
+App.tmEdit=function(i,k,v){const T=TK.tm;if(!T||!T.items||!T.items[i])return;if(k==='m'){v=Math.max(1,Math.min(180,parseInt(v,10)||1));T.items[i].m=v;if(i===T.i&&!T.run)T.left=v*60;}else T.items[i].t=v;tmSave();App.tkAll();};
+App.tmAdd=function(){if(!TK.tm||!TK.tm.items)return;TK.tm.items.push({t:L('New item','بند جديد'),m:10});tmSave();App.tkAll();};
+App.tmDel=function(i){const T=TK.tm;if(!T||!T.items)return;if(T.items.length<2)return;T.items.splice(i,1);if(T.i>=T.items.length)T.i=T.items.length-1;T.left=T.items[T.i].m*60;T.run=false;tmSave();App.tkAll();};
+App.tmReset=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;T.i=0;T.run=false;T.left=T.items[0].m*60;App.tkAll();};
+App.tmNext=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;if(T.i<T.items.length-1){T.i++;T.left=T.items[T.i].m*60;if(T.run)T.end=Date.now()+T.left*1000;}else{T.run=false;T.left=0;}App.tkAll();};
+App.tmToggle=function(){const T=TK.tm;if(!T||!T.items||!T.items.length)return;T.run=!T.run;if(T.run){T.end=Date.now()+T.left*1000;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}App.tmTick();}App.tkAll();};
 App.tmTick=function(){
   const T=TK.tm;clearTimeout(App._tmh);if(!T||!T.run||App.tab!=='toolkit')return;
   T.left=Math.max(0,Math.round((T.end-Date.now())/1000));
@@ -7807,7 +7882,7 @@ function inRace(){
   if(IN.step>=sn)IN.step=sn-1;
   const cu=inCum(),k=IN.step,top=cu.slice().sort((a,b)=>b.a[k]-a.a[k]).slice(0,8),mx=Math.max(1,...top.map(r=>r.a[k]));
   const all=cu.slice().sort((a,b)=>b.a[sn-1]-a.a[sn-1]).slice(0,10);
-  const rows=all.map(r=>{const i=top.indexOf(r);const pos=i<0?top.length:i;return `<div class="rr ${i===0?'l1':''}" style="transform:translateY(${pos*40}px);${i<0?'opacity:0':''}"><span class="nm">${esc(r.m.name.split(' ')[0])}</span><span class="tr"><div class="fl" style="width:${Math.round(r.a[k]/mx*100)}%"></div></span><span class="pt">${r.a[k]}</span></div>`;}).join('');
+  const rows=all.map(r=>{const i=top.indexOf(r);const pos=i<0?top.length:i;return `<div class="rr ${i===0?'l1':''}" style="transform:translateY(${pos*40}px);${i<0?'opacity:0':''}"><span class="nm">${esc(nmOf(r.m).split(' ')[0])}</span><span class="tr"><div class="fl" style="width:${Math.round(r.a[k]/mx*100)}%"></div></span><span class="pt">${r.a[k]}</span></div>`;}).join('');
   return `<div class="card">${cardHead('trophy',L('Points race','سباق النقط'))}
   <div class="sm">${L('Watch the leaderboard change session by session.','شوف الترتيب بيتغير سيشن ورا سيشن.')}</div>
   <div class="chips" style="margin:8px 0;display:flex;align-items:center;gap:8px"><b style="font-size:16px">${esc(S.sessions[k].title)}</b><span class="sm">${k+1}/${sn}</span></div>
@@ -7999,7 +8074,7 @@ function vVersus(){
     <div class="bar"><i style="width:${pa}%"></i></div><div class="bar g"><i style="width:${pb}%"></i></div></div>`;};
   const wins=[[a.p,b.p],[a.ar,b.ar],[a.tr,b.tr],[a.bs,b.bs]].filter(w=>w[0]!==w[1]);
   const aw=wins.filter(w=>w[0]>w[1]).length,bw=wins.length-aw;
-  const lead=aw===bw?L('Dead even','تعادل تام'):aw>bw?esc(A.name.split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+aw+'-'+bw+'</span>':esc(B.name.split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+bw+'-'+aw+'</span>';
+  const lead=aw===bw?L('Dead even','تعادل تام'):aw>bw?esc(nmOf(A).split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+aw+'-'+bw+'</span>':esc(nmOf(B).split(' ')[0])+' '+L('leads','متقدم')+' <span dir="ltr">'+bw+'-'+aw+'</span>';
   const last=S.sessions.slice(-8),mx=Math.max(1,...last.flatMap(x=>[ptsOf(A.id,x.id).total,ptsOf(B.id,x.id).total]));
   const cols=last.map(x=>{const va=ptsOf(A.id,x.id).total,vb=ptsOf(B.id,x.id).total;
     return `<div class="p" title="${esc(x.title||'')}"><i style="height:${Math.max(3,Math.round(va/mx*62))}px"></i><i class="b" style="height:${Math.max(3,Math.round(vb/mx*62))}px"></i></div>`;}).join('');
@@ -8011,7 +8086,7 @@ function vVersus(){
   ${row(L('Tasks done','التاسكات'),a.tr,b.tr,100,v=>v+'%')}
   ${row(L('Best streak','أطول سلسلة'),a.bs,b.bs,Math.max(a.bs,b.bs,1),v=>v)}
   <div class="verdict">${ic('trophy','ic-s')} ${lead}</div></div>
-  ${sn?`<div class="card">${cardHead('chart',L('Points per session, side by side','النقط في كل سيشن جنب بعض'))}<div class="sess">${cols}</div><div class="lg" style="display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--mut);font-weight:700"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--brand-l)"></i> ${esc(A.name.split(' ')[0])}</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent)"></i> ${esc(B.name.split(' ')[0])}</span></div></div>`:''}
+  ${sn?`<div class="card">${cardHead('chart',L('Points per session, side by side','النقط في كل سيشن جنب بعض'))}<div class="sess">${cols}</div><div class="lg" style="display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--mut);font-weight:700"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--brand-l)"></i> ${esc(nmOf(A).split(' ')[0])}</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent)"></i> ${esc(nmOf(B).split(' ')[0])}</span></div></div>`:''}
   </div>`;
 }
 function mvpTie(sid){
@@ -8056,7 +8131,7 @@ function anPerfect(){
     const miss=mine.filter(x=>attOf(m.id,x.id)!=='present').length;
     if(miss===0)full.push(m);else if(miss===1)one.push(m);});
   if(!full.length&&!one.length)return '';
-  const chip=m=>`<span class="chip c-gold" style="cursor:pointer" onclick="App.go('recap','${m.id}')">${esc(m.name.split(' ').slice(0,2).join(' '))}</span>`;
+  const chip=m=>`<span class="chip c-gold" style="cursor:pointer" onclick="App.go('recap','${m.id}')">${esc(nmOf(m).split(' ').slice(0,2).join(' '))}</span>`;
   return `<div class="card">${cardHead('trophy',L('Perfect attendance','حضور كامل'))}
   ${full.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${full.map(chip).join('')}</div><div class="sm">${full.length} ${L('attended every session','حضر كل السيشنات')} (${sn})</div>`:`<div class="sm">${L('No one has a full record yet','لسه محدش حضر كل السيشنات')}</div>`}
   ${one.length?`<div class="sm" style="margin-top:8px">${L('One miss away: ','على بعد غياب واحد: ')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px">${one.map(chip).join('')}</div>`:''}</div>`;
@@ -9692,6 +9767,18 @@ RT.on.state=function(){
   RT._pull=setTimeout(function(){try{Cloud.pull(true);}catch(e){}},350);
 };
 RT.on.chat=function(p){
+  /* v31.5.0: a reaction travels with the signal, so the other side sees it even when the
+     room reload comes back without the reactions column */
+  function mergeRx(){
+    try{
+      if(!(p&&p.react&&p.react.id!=null))return;
+      var room=p.comm||chatRoom();var arr=chatMsgs(room)||[];var hit=0;
+      for(var i=0;i<arr.length;i++){if(String(arr[i].id)===String(p.react.id)){arr[i].reactions=p.react.reactions||{};hit=1;break;}}
+      if(hit){try{chatSaveCache(room,arr);}catch(e){}}
+      if(App.tab==='chat'&&chatRoom()===room){try{chatPaint();}catch(e){}}
+    }catch(e){}
+  }
+  mergeRx();setTimeout(mergeRx,1600);
   try{if(window.Chat&&Chat.signal)Chat.signal(p);}catch(e){}
 };
 function rtStart(){try{if(Cloud.token())RT.connect();}catch(e){}}
@@ -10656,7 +10743,7 @@ updBar=function(){
       '<span style="text-decoration:underline;cursor:pointer" onclick="window.openChangelog()">'+L('What changed','إيه اللي اتغير')+'</span></div></div>'+
       '<button onclick="appReload()">'+L('Update','تحديث')+'</button>'+
       '<button class="updx" aria-label="close" onclick="Upd.dismiss=true;updBar()">✕</button>';
-  }else{Upd.dismiss=false;el.className='';}
+  }else{Upd.dismiss=false;el.className='';el.innerHTML='';}
 };
 
 /* resume + a slow periodic check */
@@ -11079,15 +11166,30 @@ App.setAbsReason=function(mid,sid,txt){
 
   /* ---------- team tab ---------- */
   window.vTeam=function(){
-    var v=(App._team==='points')?'points':'members';
+    var v=App._team==='points'?'points':'members';
     var seg='<div class="seg" style="margin-bottom:10px">'+
       '<button class="pill '+(v==='members'?'on':'')+'" onclick="App.setTeam(\'members\')">'+L('Members','الأعضاء')+'</button>'+
+      '<button class="pill '+(v==='sessions'?'on':'')+'" onclick="App.setTeam(\'sessions\')">'+L('Sessions','السيشنز')+'</button>'+
+      '<button class="pill '+(v==='tasks'?'on':'')+'" onclick="App.setTeam(\'tasks\')">'+L('Tasks','التاسكات')+'</button>'+
       '<button class="pill '+(v==='points'?'on':'')+'" onclick="App.setTeam(\'points\')">'+L('Leaderboard','الترتيب')+'</button>'+
       '</div>';
     var inner=(v==='points')?vPoints():vMembers();
     return '<div class="teamwrap">'+seg+inner+'</div>';
   };
-  App.setTeam=function(v){App._team=(v==='points')?'points':'members';render();};
+  App.setTeam=function(v){
+    if(v==='sessions'){App._team='sessions';App._stack.length=0;App.go(App._lastSession?'sessionDetail':'sessions',App._lastSession||undefined);return;}
+    if(v==='tasks'){App._team='tasks';App._stack.length=0;App.go(App._lastTask?'taskDetail':'tasks',App._lastTask||undefined);return;}
+    if(v==='members'){App._team='members';App._stack.length=0;App.go(App._lastMember?'profile':'team',App._lastMember||undefined);return;}
+    App._team=(v==='points')?'points':'members';render();
+  };
+  App.toggleTeamBar=function(){
+    var on=mergedBar();
+    try{localStorage.setItem('mnc_teambar',on?'0':'1');}catch(e){}
+    var el=document.getElementById('tbarNow');
+    if(el)el.textContent=(on?L('Old layout (3 tabs)','الشكل القديم (٣ تابات)'):L('One Team tab','تاب واحد للفريق'));
+    render();
+    toast(on?L('Old layout (3 tabs)','الشكل القديم (٣ تابات)'):L('One Team tab','تاب واحد للفريق'));
+  };
 
   /* ---------- chat: state ---------- */
   var REACTS=['❤️','😂','😢','👍','🔥','😮'];
@@ -11880,6 +11982,12 @@ App.setAbsReason=function(mid,sid,txt){
   function roomOn(r){var c=cfg();return c.on&&c.rooms[r]!==false;}
   App.ntfMaster=function(on){var c=cfg();c.on=!!on;saveCfg(c);try{App.ntfCard();}catch(e){}};
   App.ntfRoom=function(r,on){var c=cfg();c.rooms[r]=!!on;saveCfg(c);try{App.ntfCard();}catch(e){}};
+  App.ntfAsk=function(){
+    try{
+      if(!window.Notification){toast(L('This browser has no notifications','المتصفح ده مفيش فيه إشعارات'));return;}
+      Notification.requestPermission().then(function(){try{App.ntfCard();}catch(e){}}).catch(function(){try{App.ntfCard();}catch(e){}});
+    }catch(e){}
+  };
 
   /* ---------- which rooms ---------- */
   function rooms(){
@@ -11905,6 +12013,15 @@ App.setAbsReason=function(mid,sid,txt){
     }catch(e){}
     try{
       if(window.MNC&&MNC.scheduleNotif){MNC.scheduleNotif(500000+(Math.abs(Number(key)||Date.now())%400000),Date.now()+1500,title,body);return 'sched';}
+    }catch(e){}
+    /* v31.5.0: browser notifications. The tab stays open, the system shows the message. */
+    try{
+      if(window.Notification&&Notification.permission==='granted'){
+        var _lg=document.querySelector('[data-logo]');
+        var n=new Notification(title,{body:body,tag:'chat-'+room+'-'+key,icon:(_lg&&_lg.src)||undefined});
+        n.onclick=function(){try{window.focus();}catch(e){}try{App.openChatRoom(room);}catch(e){}try{n.close();}catch(e){}};
+        return 'web';
+      }
     }catch(e){}
     return 'none';
   }
@@ -11957,15 +12074,14 @@ App.setAbsReason=function(mid,sid,txt){
       try{
         if(!cfg().on)return;
         if(!Cloud.token())return;
-        /* v30.53.5: nothing to notify about while the app is not on screen */
-        try{if(document.visibilityState&&document.visibilityState!=='visible')return;}catch(e){}
+        /* v31.5.0: a notification is for the moment the app is NOT on screen, so the sweep runs hidden too */
         try{if(RT.status==='live')return;}catch(e){}
         rooms().forEach(function(r){
           if(!roomOn(r))return;
           _load.call(null,r,cursor(r)).then(function(){try{scan(r);}catch(e){}}).catch(function(){});
         });
       }catch(e){}
-    },300000);
+    },120000);
   }
   startPoll();
 
@@ -11998,6 +12114,14 @@ App.setAbsReason=function(mid,sid,txt){
       '<div class="tiny" style="opacity:.8">'+L('A system notification, even while the app is open.','إشعار من النظام، حتى والتطبيق مفتوح.')+'</div></div>'+
       '<input type="checkbox" style="width:22px;height:22px;flex:none" '+(c.on?'checked':'')+' onchange="App.ntfMaster(this.checked)">'+
       '</div>');
+    try{
+      if(window.Notification){
+        var pm=Notification.permission;
+        out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(var(--glass),.06)">'
+          +'<span class="tiny" style="font-weight:700;line-height:1.4">'+esc(pm==='granted'?L('System notifications: allowed','إشعارات النظام: مسموحة'):pm==='denied'?L('System notifications: blocked in the browser','إشعارات النظام: مقفولة من المتصفح'):L('System notifications: not allowed yet','إشعارات النظام: مش مسموحة لسه'))+'</span>'
+          +(pm==='default'?'<button class="btn2" style="padding:6px 10px;flex:none" onclick="App.ntfAsk()">'+esc(L('Allow','اسمح'))+'</button>':'')+'</div>');
+      }
+    }catch(e){}
     if(c.on){
       rooms().forEach(function(r){
         out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(var(--glass),.06)">'+
@@ -12008,7 +12132,7 @@ App.setAbsReason=function(mid,sid,txt){
     }
     var shell=(window.MNC&&MNC.notifyNow)?L('Shell: immediate notifications, tapping opens the room.','الشل: إشعار فوري، والضغط بيفتح الغرفة.')
       :((window.MNC&&MNC.scheduleNotif)?L('Shell: notifications arrive through the alarm, tapping opens the app but not the room until the next APK.','الشل: الإشعار بييجي عن طريق المنبّه، والضغط بيفتح التطبيق بس مش الغرفة لحد الـAPK الجاي.')
-      :L('Browser only: no system notifications here.','متصفح بس: مفيش إشعارات نظام هنا.'));
+      :L('Browser: system notifications work while the app is open in a tab. Allow them below.','متصفح: الإشعارات بتشتغل والتطبيق مفتوح في تاب. اسمح بيها تحت.'));
     out.push('<div class="tiny" style="margin-top:10px;opacity:.85;line-height:1.7">'+esc(shell)+'</div>');
     out.push('<div class="tiny" style="margin-top:6px;opacity:.6;line-height:1.7">'+L('Messages are picked up while the app is open or still alive in the background. If Android kills the app, nothing arrives until you open it again - that needs a push service.','الرسايل بتوصل والتطبيق مفتوح أو لسه عايش في الخلفية. لو أندرويد قفل التطبيق، مفيش حاجة توصل غير لما تفتحه تاني - ده محتاج خدمة push.')+'</div>');
     el.innerHTML=out.join('');
@@ -12614,11 +12738,12 @@ window.vTrack=vTrack;
 var _vs=vSessions;
 vSessions=function(){
   var html=_vs(),done=doneSteps();
-  var card='<div class="card">'+cardHead('chart',L('Training track','مسار التدريب'),
-    '<button class="btn2 fix" style="padding:7px 12px" onclick="App.go(\'track\')">'+L('Open','افتح')+'</button>')+
-    '<div class="sm" style="margin:-2px 0 8px">'+L('Seven sessions, from the basics to motion graphics','سبع سيشنات، من الأساسيات للموشن جرافيك')+'</div>'+
-    '<div class="prog" style="height:8px"><i style="width:'+pc(done,7)+'%"></i></div>'+
-    '<div class="sm" style="margin-top:6px">'+done+'/7 '+L('delivered','اتقدم')+'</div></div>';
+  var card='<div class="card trkstrip" style="padding:9px 12px;display:flex;align-items:center;gap:10px">'+
+    '<div class="grow" style="min-width:0">'+
+      '<div style="display:flex;align-items:center;gap:8px"><span style="font-weight:800;font-size:13px">'+L('Training track','مسار التدريب')+'</span>'+
+      '<span class="sm" dir="ltr" style="font-weight:800">'+done+'/7</span></div>'+
+      '<div class="prog" style="height:6px;margin-top:6px"><i style="width:'+pc(done,7)+'%"></i></div></div>'+
+    '<button class="btn2 fix" style="padding:6px 11px" onclick="App.go(\'track\')">'+L('Open','افتح')+'</button></div>';
   return card+html;
 };
 
@@ -15391,7 +15516,7 @@ if(window.Chat){
       m.reactions=r.data.reactions||m.reactions;
       try{chatSaveCache(room,chatMsgs(room));}catch(e){}
       if(chatRoom()===room)chatPaint();
-      try{RT.broadcast('chat',{comm:room});}catch(e){}
+      try{RT.broadcast('chat',{comm:room,react:{id:m.id,reactions:m.reactions}});}catch(e){}
       rxDrop(m.id);
       return;
     }
@@ -16051,6 +16176,154 @@ html[data-th="soft"] #appbar .t1{font-size:16px;letter-spacing:.2px}
 html[data-th="soft"] .ibtn{border-radius:14px;background:var(--surface2);border-color:transparent}
 
 </style>
+<script id="dchat">
+(function(){
+  var css='#deskChat{display:none!important}'
+   +'@media(min-width:1000px){#deskChat{display:flex!important;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(254,187,20,.38);background:linear-gradient(180deg,rgba(254,187,20,.20),rgba(254,187,20,.10));color:var(--txt);font-weight:800;font-size:14px;cursor:pointer;position:relative}'
+   +'#deskChat:hover{background:linear-gradient(180deg,rgba(254,187,20,.30),rgba(254,187,20,.16))}'
+   +'@media(min-width:1000px){#snav button[onclick*="chat"]{display:none!important}}'
+   +'#deskChat .dtx{flex:1;text-align:start}'
+   +'#deskChat .dchatn{flex:none;min-width:22px;height:22px;border-radius:11px;background:#FEBB14;color:#0D2740;font-size:12px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 6px;font-style:normal}}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  function paint(){
+    var side=document.getElementById('side');
+    var host=side?side.querySelector('.brand'):null;
+    if(!side||!host)return;
+    var b=document.getElementById('deskChat');
+    if(!b){
+      b=document.createElement('button');b.id='deskChat';b.type='button';
+      b.innerHTML=ic('chat','ic-s')+'<span class="dtx">'+L('Chat','الشات')+'</span><i class="dchatn"></i>';
+      b.onclick=function(){try{App.go('chat');}catch(e){}};
+      host.parentNode.insertBefore(b,host.nextSibling);
+    }
+    var n=0;
+    try{for(var i=0;i<COMMS.length;i++){n+=chatUnread(COMMS[i].k);}n+=chatUnread('team');}catch(e){}
+    var dot=b.querySelector('.dchatn');
+    if(dot){dot.textContent=n>9?'9+':String(n);dot.style.display=n>0?'inline-flex':'none';}
+  }
+  var _r=render;render=function(){var o=_r.apply(this,arguments);try{paint();}catch(e){}return o;};
+  document.addEventListener('DOMContentLoaded',function(){try{paint();}catch(e){}});
+  setTimeout(paint,1200);
+})();
+</script>
+<script id="snaps">
+/* v31.6.0 - a second and third way to keep the data: rotating local snapshots on top of the cloud copy */
+(function(){
+  var IDX='mnc_snaps', PRE='mnc_snap_', MAX=5, MINAGE=6*3600*1000, CAP=1500000;
+  function idx(){try{var a=JSON.parse(localStorage.getItem(IDX)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function setIdx(a){try{localStorage.setItem(IDX,JSON.stringify(a));}catch(e){}}
+  function stamp(ts){try{var d=new Date(ts);var p=function(n){return ('0'+n).slice(-2);};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}catch(e){return '';}}
+  window.SNAP={
+    list:function(){return idx().map(function(ts){var raw=null,size=0;try{raw=localStorage.getItem(PRE+ts)||'';size=raw.length;}catch(e){}return {ts:ts,label:stamp(ts),size:size};}).filter(function(x){return x.size>0;}).sort(function(a,b){return b.ts-a.ts;});},
+    take:function(auto){
+      var a=idx(),now=Date.now();
+      if(auto&&a.length){var newest=Math.max.apply(null,a);if(now-newest<MINAGE)return null;}
+      var raw='';try{raw=JSON.stringify(S);}catch(e){return null;}
+      if(raw.length>CAP)return null;
+      var key=PRE+now;
+      try{localStorage.setItem(key,raw);}catch(e){return null;}
+      a.push(now);
+      while(a.length>MAX){var old=a.shift();try{localStorage.removeItem(PRE+old);}catch(e){}}
+      setIdx(a);return now;
+    },
+    restore:function(ts){
+      var raw=null;try{raw=localStorage.getItem(PRE+ts);}catch(e){}
+      if(!raw){toast(L('That copy is gone','النسخة دي مش موجودة'));return;}
+      var o=null;try{o=JSON.parse(raw);}catch(e){}
+      if(!o||typeof o!=='object'){toast(L('That copy is broken','النسخة دي تالفة'));return;}
+      SNAP.take(false);
+      try{Object.keys(S).forEach(function(k){try{delete S[k];}catch(e){}});Object.keys(o).forEach(function(k){S[k]=o[k];});}catch(e){}
+      try{save();}catch(e){}
+      try{render();}catch(e){}
+      toast(L('Restored from '+stamp(ts),'اترجعت نسخة '+stamp(ts)));
+    },
+    health:function(){
+      var out={cloud:0,snap:0,snaps:0};
+      try{out.cloud=+(S.savedAt||S.syncAt||0);}catch(e){}
+      var l=SNAP.list();out.snaps=l.length;if(l.length)out.snap=l[0].ts;
+      return out;
+    }
+  };
+  App.snapTake=function(){var ts=SNAP.take(false);toast(ts?L('Copy saved on this device','اتحفظت نسخة على الجهاز'):L('Could not save a copy','مقدرتش أحفظ نسخة'));try{render();}catch(e){}};
+  App.snapRestore=function(ts){
+    openModal('<h3>'+esc(L('Restore this copy?','أرجّع النسخة دي؟'))+'</h3><div class="sm" style="line-height:1.9">'+esc(stamp(ts))+'</div>'
+      +'<div class="sm" style="line-height:1.9;opacity:.8">'+esc(L('The current data is saved as a copy first, so this can be undone.','الداتا الحالية بتتحفظ كنسخة الأول، فتقدر ترجع فيها.'))+'</div>'
+      +'<div class="btnrow" style="margin-top:14px"><button class="btn" onclick="closeModal();SNAP.restore('+Number(ts)+')">'+esc(L('Restore','أرجّع'))+'</button>'
+      +'<button class="btn2" onclick="closeModal()">'+esc(L('Cancel','إلغاء'))+'</button></div>');
+  };
+  function card(){
+    var h=SNAP.health(),l=SNAP.list(),out='';
+    out+='<div class="card"><div style="display:flex;align-items:center;gap:10px"><div class="grow"><div class="nm">'+esc(L('Copies on this device','نسخ على الجهاز'))+'</div>'
+      +'<div class="sm" dir="auto">'+esc(l.length?(l.length+' '+L('copies','نسخة')+' · '+L('newest','أحدثها')+' '+l[0].label):L('No local copy yet','مفيش نسخة محلية لسه'))+'</div></div>'
+      +'<span style="opacity:.6">'+ic('doc','ic-s')+'</span></div>'
+      +'<div class="sm" dir="auto" style="margin-top:8px;line-height:1.8;opacity:.85">'+esc(L('The cloud copy is the main one. These sit on this device, and a file export is the third.','نسخة الكلاود هي الأساسية، ودي على الجهاز، والملف اللي بتنزّله التالتة.'))+'</div>'
+      +'<div class="btnrow" style="margin-top:10px;flex-wrap:wrap"><button class="btn2" onclick="App.snapTake()">'+ic('plus','ic-s')+' '+esc(L('Save a copy now','خد نسخة دلوقتي'))+'</button>'
+      +l.slice(0,3).map(function(x){return '<button class="btn2" onclick="App.snapRestore('+x.ts+')">'+esc(L('Restore','أرجّع')+' '+x.label)+'</button>';}).join('')+'</div></div>';
+    return out;
+  }
+  var _r=render;
+  render=function(){
+    var o=_r.apply(this,arguments);
+    try{
+      if(App.tab==='more'){
+        var v=document.getElementById('view');
+        if(v&&!/mncsnap/.test(v.innerHTML)){v.insertAdjacentHTML('beforeend','<div class="mncsnap">'+card()+'</div>');}
+      }
+    }catch(e){}
+    return o;
+  };
+  setTimeout(function(){try{SNAP.take(true);}catch(e){}},2500);
+})();
+</script>
+<script id="ready">
+/* v31.6.1 - handover readiness: what is still missing before the team starts using it */
+(function(){
+  function counts(){
+    var M=S.members||[],SS=S.sessions||[],T=S.tasks||[];
+    function noAtt(s){for(var i=0;i<M.length;i++){var v=attOf(M[i].id,s.id);if(v==='present'||v==='absent'||v==='excused'||v==='late')return false;}return true;}
+    return {
+      track:M.filter(function(m){return !m.track;}).length,
+      phone:M.filter(function(m){return !m.phone;}).length,
+      att:SS.filter(noAtt).length,
+      dl:T.filter(function(t){return !t.deadline;}).length,
+      members:M.length
+    };
+  }
+  function row(icon,txt,n,go,ok){
+    var badge=ok?'<span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:12px;background:rgba(61,220,132,.18);color:#69eda3;font-size:13px;font-weight:900">✓</span>'
+      :'<span style="flex:none;min-width:26px;height:24px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(254,187,20,.20);color:#ffd977;font-size:12.5px;font-weight:900">'+n+'</span>';
+    return '<div onclick="'+(ok?'':'try{'+go+'}catch(e){}')+'" style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(var(--glass),.07);'+(ok?'opacity:.6':'cursor:pointer')+'">'
+      +'<span style="flex:none;opacity:.75">'+ic(icon,'ic-s')+'</span>'
+      +'<span class="sm" style="flex:1;min-width:0;line-height:1.5;font-weight:700" dir="auto">'+esc(txt)+'</span>'+badge+'</div>';
+  }
+  function card(){
+    var c=counts(),bad=c.track+c.phone+c.att+c.dl;
+    var out='<div class="card"><div style="display:flex;align-items:center;gap:10px"><div class="grow"><div class="nm" dir="auto">'+esc(L('Ready for the team','جاهزية التيم'))+'</div>'
+      +'<div class="sm" dir="auto">'+esc(bad?L(bad+' things still missing','فاضل '+bad+' حاجة'):L('Everything filled in','كله متظبط'))+'</div></div>'
+      +'<span style="flex:none;opacity:.7">'+ic('check','ic-s')+'</span></div>';
+    out+=row('users',L('Members with no sector','أعضاء من غير سيكتور'),c.track,"App.go('team');App.setTeam('members')",!c.track);
+    out+=row('chat',L('Members with no phone, so they cannot sign in','أعضاء من غير رقم، مش هيقدروا يدخلوا'),c.phone,"App.go('team');App.setTeam('members')",!c.phone);
+    out+=row('cal',L('Sessions with no attendance recorded','سيشنات من غير حضور'),c.att,"App.go('team');App.setTeam('sessions')",!c.att);
+    out+=row('check',L('Tasks with no deadline','تاسكات من غير ديدلاين'),c.dl,"App.go('team');App.setTeam('tasks')",!c.dl);
+    return out+'</div>';
+  }
+  var _r=render;
+  render=function(){
+    var o=_r.apply(this,arguments);
+    try{
+      if(App.tab==='more'&&canEdit()){
+        var v=document.getElementById('view');
+        if(v&&!/mncready/.test(v.innerHTML)){
+          var hd=v.querySelector('.hdr-row');
+          if(hd)hd.insertAdjacentHTML('afterend','<div class="mncready" style="margin:10px 0 2px">'+card()+'</div>');
+          else v.insertAdjacentHTML('afterbegin','<div class="mncready">'+card()+'</div>');
+        }
+      }
+    }catch(e){}
+    return o;
+  };
+})();
+</script>
 <style id="sft-css">
 /* ============================================================
    سوفت — style 09: one big soft hero, two tiles, soft list cards,
