@@ -1,11 +1,12 @@
 {
- "version": "31.8.0",
- "build": "31.8.0",
+ "version": "33.2.2",
+ "build": "33.2.2",
  "file": "index.html",
  "notes": [
-  "الشريط بقى ست تابات: الرئيسية، الأعضاء، السيشنات، التاسكات، الشات، المزيد.",
-  "زر واتساب في صفحة العضو، وبيوصل لأي رقم متخزن بأي شكل.",
-  "زر واتساب صغير جنب كل عضو في القايمة لو رقمه متسجل.",
-  "استيراد من الشيت: بيقرا الأسماء والأرقام والحضور ونتايج التاسكات من ملف الإكسل، وبيوريك ملخص قبل ما يحفظ أي حاجة."
+  "The sign-up sector field no longer repeats its own words: the label says Choose your sector and the empty field says Select one, with the arrow on the right where an English screen expects it.",
+  "Pages no longer run under the bottom bar, so the last card and the version line stay readable.",
+  "Sector labels replace raw codes in lists and in the points chart (M&M, HR instead of mm, hr).",
+  "The season table no longer drags the whole page sideways.",
+  "Wording fix in Settings: the browser line reads properly in Arabic."
  ]
 }
