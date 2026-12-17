@@ -789,7 +789,7 @@ html body .list.g2d{margin-top:0!important}
    <div class="tiny">كل الكوميتيز</div>
   </div>
   <div id="g_body"></div>
-  <div id="g_ver" style="text-align:center;font-size:11px;color:rgba(var(--glass),.42);margin-top:14px">v33.2.2</div>
+  <div id="g_ver" style="text-align:center;font-size:11px;color:rgba(var(--glass),.42);margin-top:14px">v33.2.6</div>
  </div>
 </div>
 <aside id="side">
@@ -800,7 +800,7 @@ html body .list.g2d{margin-top:0!important}
  <div id="sidePin"></div>
  <div class="foot">
   <div id="sideCloud"></div>
-  <div class="tiny" style="text-align:center;opacity:.7">v<span class="verlabel">33.2.2</span></div>
+  <div class="tiny" style="text-align:center;opacity:.7">v<span class="verlabel">33.2.6</span></div>
  </div>
 </aside>
 <header id="appbar">
@@ -4706,8 +4706,6 @@ function vMore(){
     </div>
     <div class="row" onclick="App.myCommSheet()">
       <div class="grow"><div class="nm">${L('My committee','الكوميتي بتاعي')}</div><div class="sm">${esc(commName(myComm()))}</div></div>${ic('chev','ic-s')}</div>
-    <div class="row" onclick="App.toggleLang()">
-      <div class="grow"><div class="nm">${t('langRow')}</div><div class="sm" id="langNow">${S.lang==='ar'?'العربية':'English'}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.uiTh()">
       <div class="grow"><div class="nm">${L('Theme','الثيم')}</div><div class="sm" id="thNow">${((typeof thLabel==='function')?thLabel():'')}</div></div>${ic('chev','ic-s')}</div>
     <div class="row" onclick="App.toggleTeamBar()">
@@ -5222,7 +5220,7 @@ function render(){
   else if(App.tab==='points')html=vPoints();
   else if(App.tab==='board')html=vBoard();
   else if(App.tab==='admin')html=vAdmin();
-  else if(App.tab==='lead')html=vLead();
+  else if(App.tab==='leadsec')html=vLeadSec();else if(App.tab==='lead')html=vLead();
   else if(App.tab==='more')html=vMore();
   else if(App.tab==='mhub')html=vMHub(App.sel);
   else if(App.tab==='track')html=vTrack();
@@ -5348,7 +5346,7 @@ document.addEventListener('keydown',function(ev){
    v11.9 — update check, sync state, points history,
    attendance by track, "what is next" on home
    ============================================================ */
-const APP_VER='33.2.2';
+const APP_VER='33.2.6';
 function vnum(v){const p=String(v||'').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);while(p.length<3)p.push(0);return p[0]*1e6+p[1]*1e3+p[2];}
 function isAr(){return !!(S&&S.lang==='ar')||window.__arForce===true;}
 function L(en,ar){return isAr()?ar:en;}
@@ -10851,7 +10849,7 @@ try{Object.assign(App,window.__appHack||{});}catch(e){}
    with the newest change when it is newer than this build.
    The full history is inside the app, newest first.
    ============================================================ */
-const CHANGELOG=[{"v": "33.2.2", "d": "2026-12-17", "lines": ["The sign-up sector field no longer repeats its own words, and its arrow sits on the right where an English screen expects it.", "Pages no longer run under the bottom bar, so the last card and the version line stay readable.", "Wording fix in Settings: the browser line now says browser only in plain Arabic."], "ar": ["خانة اختيار السيكتور في التسجيل مبقتش بتكرر نفس الكلام، والسهم بقى على اليمين زي ما الشاشة الإنجليزي بتتوقع.", "الصفحات مبقتش تدخل تحت الشريط اللي تحت، فآخر كارت وسطر الإصدار بقوا مقروئين.", "تعديل كلام في الإعدادات: سطر المتصفح بقى مكتوب صح."]},{"v": "33.2.1", "d": "2026-12-17", "lines": ["Settings keeps its Arabic labels and options. Every other screen stays in English.", "Fixed the Open button that broke in the middle of the word on the home page, and the stuck line where a title you typed in Arabic ran into the English text."], "ar": ["الإعدادات فضلت عربي زي ما هي. وباقي التطبيق كله إنجليزي.", "اتصلح زرار Open اللي كان بيتقطع في النص في الصفحة الرئيسية، والسطر اللي كان بيختلط لما يكون فيه عنوان مكتوب عربي جنب كلام إنجليزي."]},{"v": "33.2.0", "d": "2026-12-17", "lines": ["The app now speaks English only: every screen, button, label, placeholder, message and date is in English.", "The sign-up field is labelled Choose your sector and opens a list of the sectors, Vice President and President."], "ar": ["التطبيق كله بقى إنجليزي.", "خانة التسجيل اسمها Choose your sector وبتفتح قايمة بالقطاعات والفايس والبريزيدنت."]},{"v": "30.52.24", "d": "2026-12-08", "lines": ["BEST MEMBER is bigger on the clean card designs, with the space around it tightened so it never crowds the sector line or the bottom edge of the card. The name stays the headline.", "The ENACTUS ALEXANDRIA 2026 line is gone from every card, and the name, BEST MEMBER and sector now sit as one block in the space it leaves."], "ar": ["سطر BEST MEMBER بقى أكبر في التصميمات النضيفة، والمسافات حواليه اتظبطت عشان ميزاحمش سطر القطاع ولا حد الكارت من تحت. الاسم فضل هو العنوان.", "سطر ENACTUS ALEXANDRIA 2026 اتشال من كل الكروت، والاسم وBEST MEMBER والقطاع بقوا بلوك واحد في المساحة اللي سابها."]},
+const CHANGELOG=[{"v": "33.2.6", "d": "2026-12-17", "lines": ["The sector card stays the summary. Tapping it opens the whole sector: the heads first, one box each with photo, name, role and a WhatsApp button beside the photo, then everything that happened in the sector (numbers, sessions with attendance, tasks with who did them, decisions, needs, and the trail). A back control returns to Leadership.", "Adding a task from a sector card is now for the High Board only: admin, president and vice president.", "The long gate line is gone. It reads High Board everywhere.", "Home is calmer: one progress line, a Quick access list that opens its destination on tap, and the tasks due soon. The KPI boxes, the top five and the charts are off the home page.", "The Members page header is one row: title, count and the actions. The lone count card and the photo hint line are gone."], "ar": ["كارت السيكتور فضل ملخص. تدوس عليه يفتح السيكتور كله: الهيدات الأول، بوكس لكل واحد بصورته واسمه ودوره وزرار واتساب جنب الصورة، وتحتها كل اللي حصل في السيكتور. وزرار رجوع لليدرشيب.", "إضافة تاسك من كارت السيكتور بقت للهاي بورد بس: الأدمن والبريزيدنت والفايس.", "الجملة الطويلة اتشالت، ومكتوب High Board في كل مكان.", "الرئيسية بقت أهدى: سطر تقدم واحد، وقايمة Quick access بتفتح اللي تدوس عليه على طول، والتاسكات اللي ميعادها قريب. الكروت الأربعة والتوب فايف والشارتس خرجت من الرئيسية.", "هيدر صفحة الأعضاء بقى سطر واحد: العنوان والعدد والأزرار. كارت العدد الوحيد وسطر الصورة اتشالوا."]},{"v": "33.2.5", "d": "2026-12-17", "lines": ["Leadership keeps the old card design and now shows what each head actually did, by name, inside his sector card.", "A plus control in each sector card adds a task to the whole sector or to one named head, with a due date, and it lands in that sector's task list so the head sees it.", "A head who opens Leadership sees his own sector."], "ar": ["الليدرشيب فضل بنفس تصميم الكروت القديم، وبقى بيوري كل هيد عمل إيه باسمه جوه كارت سيكتوره.", "زرار + في كل كارت بيضيف تاسك للسيكتور كله أو لهيد بالاسم، بمعاد، وبيتسجل في تاسكات السيكتور فالهيد بيشوفه.", "الهيد لما يفتح الليدرشيب بيشوف سيكتوره هو بس."]},{"v": "33.2.4", "d": "2026-12-17", "lines": ["The Leadership page is back to the look it had before 33.0.0: one card per sector with its colour, the head line, the four numbers, what the head actually did, what is happening in the sector, the needs list and the Open sector button.", "Settings keeps the 33.2.3 English compact design. Nothing else changed."], "ar": ["صفحة الليدرشيب رجعت لشكلها اللي كان قبل 33.0.0: كارت لكل سيكتور بلونه، وسطر الهيد، والأربع أرقام، وعمل إيه، والسيكتور فيه إيه، والاحتياجات، وزرار افتح السيكتور.", "الإعدادات فضلت زي 33.2.3 الإنجليزي المضغوط. ومفيش حاجة تانية اتغيرت."]},{"v": "33.2.3", "d": "2026-12-17", "lines": ["Settings is in English like the rest of the app, and it is tighter: grouped rows, smaller icons and less padding, so much more of it fits on one screen.", "The dead Language row is gone."], "ar": ["الإعدادات بقت إنجليزي زي باقي التطبيق، وبقت أرتب وأصغر: صفوف مجمعة وأيقونات أصغر ومسافات أقل.", "سطر اللغة اللي مكانش بيعمل حاجة اتشال."]},{"v": "33.2.2", "d": "2026-12-17", "lines": ["The sign-up sector field no longer repeats its own words, and its arrow sits on the right where an English screen expects it.", "Pages no longer run under the bottom bar, so the last card and the version line stay readable.", "Wording fix in Settings: the browser line now says browser only in plain Arabic."], "ar": ["خانة اختيار السيكتور في التسجيل مبقتش بتكرر نفس الكلام، والسهم بقى على اليمين زي ما الشاشة الإنجليزي بتتوقع.", "الصفحات مبقتش تدخل تحت الشريط اللي تحت، فآخر كارت وسطر الإصدار بقوا مقروئين.", "تعديل كلام في الإعدادات: سطر المتصفح بقى مكتوب صح."]},{"v": "33.2.1", "d": "2026-12-17", "lines": ["Settings keeps its Arabic labels and options. Every other screen stays in English.", "Fixed the Open button that broke in the middle of the word on the home page, and the stuck line where a title you typed in Arabic ran into the English text."], "ar": ["الإعدادات فضلت عربي زي ما هي. وباقي التطبيق كله إنجليزي.", "اتصلح زرار Open اللي كان بيتقطع في النص في الصفحة الرئيسية، والسطر اللي كان بيختلط لما يكون فيه عنوان مكتوب عربي جنب كلام إنجليزي."]},{"v": "33.2.0", "d": "2026-12-17", "lines": ["The app now speaks English only: every screen, button, label, placeholder, message and date is in English.", "The sign-up field is labelled Choose your sector and opens a list of the sectors, Vice President and President."], "ar": ["التطبيق كله بقى إنجليزي.", "خانة التسجيل اسمها Choose your sector وبتفتح قايمة بالقطاعات والفايس والبريزيدنت."]},{"v": "30.52.24", "d": "2026-12-08", "lines": ["BEST MEMBER is bigger on the clean card designs, with the space around it tightened so it never crowds the sector line or the bottom edge of the card. The name stays the headline.", "The ENACTUS ALEXANDRIA 2026 line is gone from every card, and the name, BEST MEMBER and sector now sit as one block in the space it leaves."], "ar": ["سطر BEST MEMBER بقى أكبر في التصميمات النضيفة، والمسافات حواليه اتظبطت عشان ميزاحمش سطر القطاع ولا حد الكارت من تحت. الاسم فضل هو العنوان.", "سطر ENACTUS ALEXANDRIA 2026 اتشال من كل الكروت، والاسم وBEST MEMBER والقطاع بقوا بلوك واحد في المساحة اللي سابها."]},
 {"v": "30.52.18", "d": "2026-12-08", "lines": ["Fixed: the Quick Access box now really sits second on the main page, right under the header. It had been written into the older copy of the page that the app no longer draws."], "ar": ["مربع الوصول السريع بقى فعلا تاني حاجة في الصفحة الرئيسية، تحت الهيدر على طول. كان مكتوب في النسخة القديمة من الصفحة اللي التطبيق مبقاش بيرسمها."]},{"v": "30.52.17", "d": "2026-12-08", "lines": ["New: ten more card designs, 51 to 60, in the same clean language as 41-50. One flat background, one large portrait, the same three lines under it, and nothing behind the text. These are additions; the fifty that were there stay exactly as they are.", "New: Quick Access has its own way into the card designs page, so a card can be built without going through Members first.", "The Quick Access box on the main page now sits second, right under the header."], "ar": ["١٠ تصميمات جديدة للكروت من 51 لـ60 بنفس اللغة النضيفة بتاعة 41-50: خلفية واحدة مسطحة، صورة كبيرة، نفس التلات سطور تحتها، ومفيش أي حاجة ورا الكتابة. دي إضافة، والخمسين اللي كانوا موجودين فاضلين زي ما هما.", "الوصول السريع بقى ليه طريقته الخاصة لصفحة تصميم الكارت، فتقدر تعمل الكارت من غير ما تعدي على الأعضاء الأول.", "مربع الوصول السريع في الصفحة الرئيسية بقى تاني حاجة، تحت الهيدر على طول."]},{"v": "30.52.16", "d": "2026-12-08", "lines": ["New: the app has an icon of its own. The official Enactus Alexandria mark, unchanged, small and centred on the app's blue, with the padding it needs to stay readable at small sizes.", "The same mark is now the browser tab icon, the iPhone/iPad home-screen icon and the installable web-app icon (including the masked version), and the full Android set - every screen density, the round icons, and the adaptive foreground plus background - is packed for the next APK build.", "Nothing else in the app changed."], "ar": ["الأيقونة بقت موجودة. اللوجو الرسمي بتاع إنكتوس إسكندرية زي ما هو، صغير في النص على أزرق التطبيق، وبمساحة حواليه تخليه يتقري وهو صغير.", "نفس اللوجو اتحط كأيقونة التاب في المتصفح، وأيقونة الشاشة الرئيسية على الآيفون، وأيقونة الويب اللي بتتثبت (بنسخة ماسك)، ومجموعة أندرويد كاملة - كل الكثافات والمدورة وطبقات الـadaptive - جاهزة لبناء الـAPK الجاي.", "مفيش أي حاجة تانية في التطبيق اتغيرت."]},{"v": "30.52.15", "d": "2026-12-08", "lines": ["Fixed: design 45 no longer ends a panel inside the card. The portrait now hangs from the top edge as one sheet with rounded bottom corners, and the three lines sit centred under it.", "The name's line spacing is tighter, so a two-line name reads as one name instead of two separate lines. This applies to all ten cards.", "All ten were checked at full size against a real portrait photo, not a stand-in graphic, for any hard edge crossing the face or the shoulders."], "ar": ["التصميم 45 اتصلح: مبقاش فيه بانل بيخلص في نص الكارت. الصورة بقت معلقة من حد الكارت فوق، شيت واحد بزوايا مدورة تحت، والتلات سطور تحتها في النص.", "مسافة السطور في الاسم بقت أضيق، فالاسم اللي على سطرين بقى يتقرا كاسم واحد مش سطرين منفصلين. ده على العشرة كلهم.", "العشرة اتشافوا بحجمهم الكامل على صورة بورتريه حقيقية مش رسمة، عشان أي حد حاد يقطع الوش أو الكتف يبان."]},{"v": "30.52.14", "d": "2026-12-08", "lines": ["New: designs 41-50 are replaced. The textured backgrounds are gone; the ten new cards are plain - one flat background colour, one large portrait, and the same three lines under it in clear type, with nothing behind the text.", "Each of the ten was rendered on its own at full size and looked at, also with a three-word Arabic name so a two-line name stays clear of the portrait.", "The name is now placed from its last line upward, so a longer name shrinks to hold its space instead of running into the portrait or the sector line."], "ar": ["التصاميم من 41 لـ50 اتغيرت بالكامل: شيلنا التكستشر. العشرة الجداد بسيطين - لون خلفية واحد، صورة كبيرة، وتحتها نفس التلات سطور بخط واضح ومفيش أي حاجة ورا الكتابة.", "كل واحد فيهم اترندر لوحده بحجمه الكامل واتشاف، وكمان باسم عربي من تلات كلمات عشان الاسم اللي على سطرين يفضل بعيد عن الصورة.", "الاسم بقى بيتظبط من آخر سطر لفوق، فالاسم الطويل بيصغر ويفضل في مكانه بدل ما يدخل على الصورة أو على سطر القطاع."]},{"v": "30.52.13", "d": "2026-12-08", "lines": ["Fix: every remaining card design was rendered on its own at full size with a two-line Arabic name, and the three lines under the portrait were checked one by one; thirteen designs moved the sector line clear of the name, the portrait and the footer.", "Fix: five cards lost the leftover English track line that sat on top of the new BEST MEMBER line.", "Fix: cards 33, 38 and 39 now carry a dark panel behind the name so the white text stays readable on the pale body."], "ar": ["كل التصاميم الباقية اتجرّبت لوحدها بحجمها الكامل وباسم عربي على سطرين، والتلات سطور تحت الصورة اتشافوا واحد واحد؛ 13 تصميم اتحرك فيهم سطر القطاع بعيد عن الاسم والصورة والفوتر.", "خمس كروت اتشال منهم سطر التراك الإنجليزي القديم اللي كان بيتلاصق مع سطر BEST MEMBER.", "الكروت 33 و38 و39 بقى ورا الاسم فيهم مساحة غامقة عشان الكتابة البيضا تبان على الخلفية الفاتحة."]},{"v": "30.52.12", "d": "2026-12-08", "lines": ["Fix: the four cards that still collided at full size (5 REPEAT, 8 EDGE MARQUEE, 30 OFFSET DUO, 36 DIAGONAL SPLIT) were each re-rendered at 1080 with a two-line Arabic name until the name, the label and the track read clean.","Every card now carries the same three lines under the portrait: the name, a fixed BEST MEMBER line, then the sector you pick.","Ten new designs 41-50 with real textured backgrounds: grain, halftone dots, paper fibre, woven cross-hatch and gradient mesh. Each one still takes the photo, name, BEST MEMBER, sector and background colour."], "ar": ["الأربع كروت اللي كان لسه فيها تلاصق (5 و8 و30 و36) اتعملوا من جديد بحجم 1080 وباسم عربي على سطرين لحد ما الاسم والسطر والتراك بقوا واضحين.","كل كارت بقى فيه تلات سطور تحت الصورة: الاسم، وبعدين سطر ثابت BEST MEMBER، وبعدين القطاع اللي انت تختاره.","10 تصاميم جديدة من 41 لـ50 بخلفيات فيها تكستشر حقيقي: حبيبات، هافتون، ورق، نسيج متشابك، وتدرّج مِش. وكلهم بياخدوا الصورة والاسم وBEST MEMBER والقطاع ولون الخلفية."]}, {"v": "30.52.11", "d": "2026-12-08", "lines": ["Fix: each of the 40 card designs was rendered at full size with a two-line Arabic name and the pixels checked one by one, so the name lines, the track line and the card edges are clear of each other everywhere.","The vertical-rail design keeps the whole name and the track inside the card now.","The watermark design no longer runs its footer over the big watermark letters."], "ar": ["كل تصميم من الـ40 اتجرّب بحجمه الكامل باسم عربي على سطرين، واتشاف بالبكسل سطر سطر: سطور الاسم والتراك وحدود الكارت مبقتش تلمس بعض في أي تصميم."]}, {"v": "30.52.10", "d": "2026-12-08", "lines": ["Fix: on the cards that repeat the name or stack it on two lines, the lines no longer run into each other, and the track line follows the name instead of sitting on top of it.","Fix: a long name is scaled down to stay inside the frame instead of running past the edge."]}, {"v": "30.52.9", "d": "2026-12-08", "lines": ["New: the ten card designs you approved are now inside the designs page as real templates, with the big blended portrait and the name inside the frame.","New: thirty more designs in the same style, each with its own structure, all taking the photo, the name, the track and the background colour.","The card download is now 1080 by 1350, the same shape as the approved designs."]}, {"v": "30.52.6", "d": "2026-12-08", "lines": ["New: pick the app colour in More, under App colour - navy or the brand blue from the logo. The default is the blue, and the choice stays after you close the app.","Every surface, card and border in the app is drawn from that one colour, so the whole app changes with it."]},{"v": "30.52.5", "d": "2026-12-08", "lines": ["The 'waiting to send' bar under the header is gone. The dot in the header carries the state by itself: orange while something is waiting or the phone is offline, green when everything is in, red when the last sync failed. Tap the dot for the sync details."], "ar": ["شريط \"مستني يتبعت\" اللي كان تحت الهيدر اتشال. النقطة اللي في الهيدر لوحدها بتقول الحالة: برتقالي لما في حاجة مستنية أو النت واقف، أخضر لما كل حاجة اتبعتت، وأحمر لما آخر مزامنة تفشل. دوس على النقطة تشوف تفاصيل المزامنة."]},
 {"v": "30.52.4", "d": "2026-12-08", "lines": ["Home starts with the greeting card again. The strip that used to sit above it is gone.", "New on Home: a ranked list of what needs you today. Tasks past their deadline, missing submissions, sessions with no attendance, the next session with no tasks, submissions waiting for a rating, ratings with no comment, tasks with no deadline, decisions with no owner. Each row carries a count, and one tap opens the screen that fixes it.", "Every line on Home now follows the language you picked. The Arabic-only text inside the old falling-through list, the attendance trend note and the who-carries-the-work rows is translated."], "ar": ["الرئيسية بقت تبدأ بكارت الترحيب تاني، والشريط اللي كان فوقه اتشال.", "جديد في الرئيسية: قائمة مرتبة باللي محتاجك النهاردة. تاسكات عدّت ميعادها، تسليمات ناقصة، سيشنات من غير حضور، السيشن الجاية من غير تاسكات، تسليمات مستنية تقييم، تقييمات من غير كومنت، تاسكات من غير ميعاد، وقرارات من غير صاحب. كل سطر جنبه العدد، ودوسة واحدة بتوّديك للشاشة اللي تصلّحه.", "كل نص في الرئيسية بقى يتبع اللغة اللي انت مختارها. النصوص العربي اللي كانت جوه قائمة بيفوت عليك، وملاحظة الحضور، وسطور مين شايل الشغل، اتترجمت."]},
 {"v": "30.52.3", "d": "2026-12-08", "lines": ["The app no longer uses emoji in its own screens. The chat button, the lock button and the empty states use the same line icons as the rest of the app.","The PIN lock now stores a fingerprint of the PIN instead of the PIN itself, so it cannot be read out of the phone's saved data. The lock screen works exactly as before, and a PIN set before this update keeps working."]},
@@ -10957,7 +10955,7 @@ setInterval(function(){try{Upd.check(false);}catch(e){}},600000);
 })();
 
 /* ================= v30.52.31 · القيادة / Leadership page ================= */
-Object.assign(T.ar,{leadT:'القيادة',leadSub:'اللي محتاج قرار منك، مش أرقام',leadLock:'للأدمن والرئيس ونائبه بس',
+Object.assign(T.ar,{leadT:'القيادة',leadSub:'اللي محتاج قرار منك، مش أرقام',leadLock:'High Board',
  leadDec:'قرارات محتاجة منك',
  leadClear:'مفيش حاجة محتاجة قرار دلوقتي',leadClearD:'الفريق ماشي كويس. راجع تاني بعد السيشن الجاية.',
  leadFu:'علّم إنك كلّمت',leadFud:'اتكلمت معاه',leadProf:'بروفايله',leadOpen:'افتح السيكتور',leadCand:'راجع المرشحين',
@@ -10966,7 +10964,7 @@ Object.assign(T.ar,{leadT:'القيادة',leadSub:'اللي محتاج قرار
  leadReason:'سبب الغياب',leadNoReason:'بدون سبب',leadSkipped:'مفيش',leadBefore:'قبل السيشن الجاية',
  leadWait:'مستني',leadDays:'يوم',leadAbsent:'غايب',leadRun:'ورا بعض',leadOf:'من',leadTasks:'تاسك',
  leadSubGap:'سلّم',leadNoTasks:'مفيش تاسكات',leadEmpty:'مفيش',leadAttend:'حضور'});
-Object.assign(T.en,{leadT:'Leadership',leadSub:'What needs a decision, not numbers',leadLock:'Admin, president and vice president only',
+Object.assign(T.en,{leadT:'Leadership',leadSub:'What needs a decision, not numbers',leadLock:'High Board',
  leadDec:'Decisions waiting on you',
  leadClear:'Nothing needs a decision right now',leadClearD:'The team is on track. Check again after the next session.',
  leadFu:'Mark as spoken to',leadFud:'Spoken to',leadProf:'Profile',leadOpen:'Open sector',leadCand:'Review candidates',
@@ -12288,24 +12286,26 @@ App.setAbsReason=function(mid,sid,txt){
     var el=document.getElementById('ntfcard');
     if(!el)return;
     var c=cfg(),out=[];
-    out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px">'+
-      '<div style="line-height:1.4"><b>'+L('Notify me about new messages','بلّغني بالرسايل الجديدة')+'</b>'+
-      '<div class="tiny" style="opacity:.8">'+L('A system notification, even while the app is open.','إشعار من النظام، حتى والتطبيق مفتوح.')+'</div></div>'+
+    out.push('<div class="ntfrow">'+
+      '<div style="min-width:0"><b>'+L('Notify me about new messages','بلّغني بالرسايل الجديدة')+'</b>'+
+      '<div class="tiny" style="opacity:.75">'+L('A system notification, even while the app is open.','إشعار من النظام، حتى والتطبيق مفتوح.')+'</div></div>'+
       '<input type="checkbox" style="width:22px;height:22px;flex:none" '+(c.on?'checked':'')+' onchange="App.ntfMaster(this.checked)">'+
       '</div>');
     if(c.on){
+      out.push('<div class="ntfpills">');
       rooms().forEach(function(r){
-        out.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(var(--glass),.06)">'+
-          '<span class="tiny" style="font-weight:700">'+esc(roomName(r))+'</span>'+
-          '<input type="checkbox" style="width:20px;height:20px" '+(c.rooms[r]!==false?'checked':'')+' onchange="App.ntfRoom(\''+esc(r)+'\',this.checked)">'+
-          '</div>');
+        var on=(c.rooms[r]!==false);
+        out.push('<button class="ntfpill'+(on?' on':'')+'" onclick="App.ntfRoom(\''+esc(r)+'\','+(!on)+')">'+esc(roomName(r))+'</button>');
       });
+      out.push('</div>');
     }
     var shell=(window.MNC&&MNC.notifyNow)?L('Shell: immediate notifications, tapping opens the room.','الشل: إشعار فوري، والضغط بيفتح الغرفة.')
-      :((window.MNC&&MNC.scheduleNotif)?L('Shell: notifications arrive through the alarm, tapping opens the app but not the room until the next APK.','الشل: الإشعار بييجي عن طريق المنبّه، والضغط بيفتح التطبيق بس مش الغرفة لحد الـAPK الجاي.')
+      :((window.MNC&&MNC.scheduleNotif)?L('Shell: notifications arrive through the alarm, tapping opens the app but not the room until the next APK.','الشل: الإشعار بييجي عن طريق المنبّه.')
       :L('Browser only: no system notifications here.','متصفح بس: مفيش إشعارات نظام هنا.'));
-    out.push('<div class="tiny" style="margin-top:10px;opacity:.85;line-height:1.7">'+esc(shell)+'</div>');
-    out.push('<div class="tiny" style="margin-top:6px;opacity:.6;line-height:1.7">'+L('Messages are picked up while the app is open or still alive in the background. If Android kills the app, nothing arrives until you open it again - that needs a push service.','الرسايل بتوصل والتطبيق مفتوح أو لسه عايش في الخلفية. لو أندرويد قفل التطبيق، مفيش حاجة توصل غير لما تفتحه تاني - ده محتاج خدمة push.')+'</div>');
+    out.push('<details class="ntfmore"><summary>'+L('How notifications work','إزاي الإشعارات بتشتغل')+'</summary>'+
+      '<div class="tiny" style="line-height:1.6;opacity:.85">'+esc(shell)+'</div>'+
+      '<div class="tiny" style="margin-top:6px;line-height:1.6;opacity:.7">'+L('Messages are picked up while the app is open or still alive in the background. If Android kills the app, nothing arrives until you open it again - that needs a push service.','الرسايل بتوصل والتطبيق مفتوح أو عايش في الخلفية. لو أندرويد قفل التطبيق مفيش حاجة بتوصل لحد ما تفتحه تاني - ده محتاج خدمة push.')+'</div>'+
+      '</details>');
     el.innerHTML=out.join('');
   };
   var _render=render;
@@ -17835,7 +17835,6 @@ window.vMore=function(){
   /* ---- appearance ---- */
   h+=sec(L('Appearance','الشكل'));
   h+='<div class="card">'
-   +rowVal('doc',t('langRow'),(S.lang==='ar'?'العربية':'English'),'App.toggleLang()')
    +'<div class="row static" style="display:block;padding:12px 2px"><div class="nm" style="margin-bottom:8px">'+L('App colour','لون التطبيق')+'</div>'
    +'<div class="btnrow" style="gap:8px;margin:0">'
    +'<button class="btn2" style="flex:1;'+(th==='navy'?'border-color:var(--accent)':'')+'" onclick="App.setTheme(\'navy\')"><i style="width:16px;height:16px;border-radius:50%;background:#0d2740;display:inline-block;margin-inline-end:7px"></i>'+L('Navy','كحلي')+'</button>'
@@ -17982,93 +17981,6 @@ function ago(ts){
 function uid(){return 'ag'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
 /* ---------- leadership ---------- */
-window.vLead=function(){
-  var rows='',totM=0,totS=0,totTD=0,totTA=0;
-  COMM_KEYS.forEach(function(k){
-    var ms=mlist(k),held=sessHeld(k),ts=taskStat(k);
-    if(!ms.length&&!slist(k).length&&!tlist(k).length)return;
-    totM+=ms.length;totS+=held;totTD+=ts.done;totTA+=ts.all;
-    var attAll=0,attP=0;
-    ms.forEach(function(m){var n=attN(k,m.id);attAll+=held||0;attP+=n;});
-    var pct=attAll?Math.round(attP/attAll*100):0;
-    var tpct=ts.all?Math.round(ts.done/ts.all*100):0;
-    rows+='<div class="card" style="margin-bottom:10px">'
-     +'<div style="display:flex;align-items:center;gap:10px">'
-     +'<div class="avatar" style="flex:none;font-size:12px">'+esc(typeof commShort==='function'?commShort(k):String(roleNameOf(k)||'?').slice(0,2))+'</div>'
-     +'<div class="grow"><div class="nm">'+esc(roleNameOf(k))+'</div>'
-     +'<div class="sm">'+(headOf(k)?esc(headOf(k)):L('no head set','مفيش هيد متسجل'))+' · '+ms.length+' '+L('members','عضو')+'</div></div>'
-     +'<button class="btn2 fix" style="padding:7px 10px" onclick="App.setComm(\''+k+'\')">'+ic('chev','ic-s')+'</button></div>'
-     +'<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:12px 0 0">'
-     +kpiBox('cal',L('Sessions','سيشنات'),held)
-     +kpiBox('chart',L('Attendance','حضور'),pct+'<small>%</small>')
-     +kpiBox('check',L('Tasks done','تاسكات'),ts.done+'/'+ts.all,'gold')
-     +'</div>'
-     +'<div class="prog" style="margin-top:10px"><i style="width:'+tpct+'%"></i></div>'
-     +'</div>';
-  });
-  if(!rows)rows=emptyBox('chart',L('No sector data yet','لسه مفيش بيانات من القطاعات'));
-
-  /* per-person sessions vs target */
-  var people='';
-  COMM_KEYS.forEach(function(k){
-    mlist(k).forEach(function(m){
-      var n=attN(k,m.id),tg=targetOf(m,k),pc=tg?Math.min(100,Math.round(n/tg*100)):0;
-      var tdn=0,tan=0;
-      tlist(k).forEach(function(tk){
-        if(tk&&Array.isArray(tk.who)&&tk.who.length&&tk.who.indexOf(m.id)<0)return;
-        if(tk&&tk.track&&m.track!==tk.track)return;
-        tan++;var s=((bget(k).subs||{})[m.id]||{})[tk.id];if(s&&s.status==='done')tdn++;
-      });
-      people+='<div class="row" style="align-items:center">'
-       +av(m)
-       +'<div class="grow" style="min-width:0"><div class="nm" style="white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3">'+esc(m.name)+'</div>'
-       +'<div class="sm" style="white-space:nowrap;line-height:1.35">'+n+'/'+tg+' '+L('sessions','سيشن')+' · '+tdn+'/'+tan+' '+L('tasks','تاسك')+'</div>'
-       +'<div class="prog" style="margin-top:6px;height:6px"><i style="width:'+pc+'%"></i></div>'
-       +'<div class="sm" style="display:flex;align-items:center;gap:8px;margin-top:7px;white-space:nowrap">'+L('Session target','هدف السيشنات')
-       +'<input type="number" min="0" max="60" value="'+tg+'" style="width:56px;flex:none;text-align:center;border-radius:10px;padding:6px 4px" onchange="App.leadTarget(\''+m.id+'\',\''+k+'\',this.value)"></div></div>'
-       +'</div>';
-    });
-  });
-  if(!people)people='<div class="empty" style="padding:14px">'+L('No members yet','لسه مفيش أعضاء')+'</div>';
-
-  /* assignments */
-  var opts=COMM_KEYS.map(function(k){
-    return '<option value="'+k+'">'+esc(roleNameOf(k))+'</option>';
-  }).join('');
-  var ag=agenda().filter(function(a){return !a.done;});
-  var agRows=ag.length?ag.map(function(a){
-    return '<div class="row" style="align-items:center">'
-     +'<div class="avatar" style="flex:none">'+ic('check','ic-s')+'</div>'
-     +'<div class="grow" style="min-width:0"><div class="nm" style="white-space:normal;line-height:1.3">'+esc(a.title)+'</div>'
-     +'<div class="sm" style="white-space:normal;line-height:1.35">'+esc(roleNameOf(a.comm))+(a.due?' · '+esc(a.due):'')+(function(){var dl=dleft(a.due);if(dl==null)return '';return ' · '+(dl===0?L('today','النهاردة'):dl>0?dl+' '+L('days left','يوم فاضل'):L('late','متأخر'));})()+'</div></div>'
-     +'<button class="btn2 fix" style="padding:7px 12px;white-space:nowrap" onclick="App.agendaDone(\''+a.id+'\')">'+L('Done','تم')+'</button>'
-     +'</div>';
-  }).join(''):'<div class="empty" style="padding:14px">'+L('Nothing assigned yet','لسه مفيش تكليفات')+'</div>';
-
-  return '<div class="hdr-row"><div class="ttl">'+L('Leadership','الليدرشيب')+'</div>'
-   +'<span class="chip c-gold">'+L('President / VP','بريزيدنت / فايس')+'</span></div>'
-   +'<div class="kpis" style="grid-template-columns:repeat(3,1fr)">'
-   +kpiBox('users',L('Team','التيم'),totM)
-   +kpiBox('cal',L('Sessions held','سيشنات اتعملت'),totS)
-   +kpiBox('check',L('Tasks done','تاسكات اتسلمت'),totTD+'/'+totTA,'gold')
-   +'</div>'
-   +'<div class="section-title"><b>'+L('Every sector, live','كل قطاع واخباره')+'</b></div>'
-   +rows
-   +'<div class="section-title"><b>'+L('Sessions per person','سيشنات كل شخص')+'</b></div>'
-   +'<div class="card"><div class="list" style="padding:0">'+people+'</div>'
-   +'<div class="tiny" style="margin-top:8px;opacity:.75">'+L('Each person has his own session target under his name. Change it and it saves.','كل شخص ليه هدف سيشنات تحت اسمه. غيّره وبيتحفظ.')+'</div></div>'
-   +'<div class="section-title"><b>'+L('Assign work to a head','كلّف هيد بشغل')+'</b></div>'
-   +'<div class="card">'
-   +'<label>'+L('Sector','القطاع')+'</label><select id="ld_comm">'+opts+'</select>'
-   +'<label style="margin-top:10px">'+L('What','المطلوب')+'</label><input id="ld_title" placeholder="'+L('e.g. Close the venue for session 4','مثلاً اقفل مكان السيشن ٤')+'">'
-   +'<label style="margin-top:10px">'+L('By when','لحد امتى')+'</label><input id="ld_due" type="date">'
-   +'<label style="margin-top:10px">'+L('Note','ملاحظة')+'</label><input id="ld_note" placeholder="'+L('optional','اختياري')+'">'
-   +'<button class="btn" style="margin-top:12px" onclick="App.leadAssign()">'+ic('plus','ic-s')+' '+L('Assign','كلّف')+'</button>'
-   +'</div>'
-   +'<div class="section-title"><b>'+L('Open assignments','تكليفات مفتوحة')+'</b></div>'
-   +'<div class="card"><div class="list" style="padding:0">'+agRows+'</div></div>';
-};
-
 /* ---------- the heads' own page ---------- */
 window.vAgenda=function(){
   var c=myCommNow();
@@ -18359,46 +18271,6 @@ window.vDash=function(){
 })();
 
 
-/* 33.2.1 - the Settings screen keeps its Arabic labels while the rest of the app is English */
-(function(){
-  try{
-    var _r=window.render;
-    if(typeof _r==='function'){
-      window.render=function(){
-        try{ window.__arForce = !!(typeof App!=='undefined'&&App&&App.tab==='more'); }catch(e){}
-        var out=_r.apply(this,arguments);
-        try{ arDom(); setTimeout(arDom,120); setTimeout(arDom,600); }catch(e){}
-        return out;
-      };
-    }
-    if(typeof vMore==='function'){
-      var _v=vMore;
-      vMore=function(){
-        window.__arForce=true;
-        var h=_v.apply(this,arguments);
-        try{ return '<div dir="rtl" style="direction:rtl">'+h+'</div>'; }catch(e){ return h; }
-      };
-    }
-    function arDom(){
-      try{
-        if(typeof App==='undefined'||!App||App.tab!=='more')return;
-        var v=document.getElementById('view'); if(!v)return;
-        var map={};
-        try{ Object.keys(T.en).forEach(function(k){
-          var e=String(T.en[k]==null?'':T.en[k]).trim(), a=String((T.ar&&T.ar[k])==null?'':T.ar[k]).trim();
-          if(e&&a&&e!==a&&!map[e])map[e]=a;
-        }); }catch(e){}
-        var extra={'Head':'هيد','Member':'عضو','President':'بريزيدنت','Vice President':'فايس بريزيدنت','Sign out':'تسجيل الخروج','Language':'اللغة','More':'المزيد','Admin':'أدمن'};
-        Object.keys(extra).forEach(function(k){ if(!map[k])map[k]=extra[k]; });
-        var w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,null), n;
-        while((n=w.nextNode())){ var tx=(n.nodeValue||'').trim(); if(tx&&map[tx]){ n.nodeValue=n.nodeValue.replace(tx,map[tx]); } }
-        Array.prototype.forEach.call(v.querySelectorAll('[placeholder]'),function(el){var p=(el.getAttribute('placeholder')||'').trim();if(map[p])el.setAttribute('placeholder',map[p]);});
-      }catch(e){}
-    }
-    window.__arDom=arDom;
-  }catch(e){}
-})();
-
 /* 33.2.2 - keep page content clear of the bottom bar */
 (function(){
   try{
@@ -18407,6 +18279,585 @@ window.vDash=function(){
     document.head.appendChild(st);
   }catch(e){}
 })();
+
+/* 33.2.3 - Settings: English, compact, one row per action */
+(function(){
+  try{
+    var st=document.createElement('style');
+    st.textContent='.settingsx{padding-top:2px}'+
+      '.settingsx .hdr-row{margin-bottom:6px}'+
+      '.settingsx .hdr-row .ttl{font-size:16px}'+
+      '.settingsx .section-title{margin:12px 2px 5px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.62}'+
+      '.settingsx .section-title b{font-size:10.5px;font-weight:800}'+
+      '.settingsx .card{padding:4px 10px;border-radius:14px;margin-bottom:2px}'+
+      '.settingsx .row{min-height:46px;padding:5px 2px;gap:10px}'+
+      '.settingsx .row+.row{border-top:1px solid var(--line)}'+
+      '.settingsx .row .avatar{width:30px;height:30px;border-radius:9px;flex:none}'+
+      '.settingsx .row .avatar svg{width:15px;height:15px}'+
+      '.settingsx .nm{font-size:13.5px;line-height:1.25}'+
+      '.settingsx .sm{font-size:11px;line-height:1.3}'+
+      '.settingsx .btn2{min-height:40px;font-size:13px;padding:8px 12px}'+
+      '.settingsx .btn2 svg{width:14px;height:14px}'+
+      '.settingsx .row.static{padding:8px 2px}'+
+      '.settingsx .row.static .nm{margin-bottom:6px!important;font-size:12px;font-weight:700;opacity:.85}'+
+      '.settingsx select{min-height:40px;font-size:13px;padding:8px 10px}'+
+      '.settingsx .btnrow{gap:6px!important;margin:0!important}'+
+      '.settingsx .card .tiny{font-size:10.5px;line-height:1.5}'+
+      '.settingsx .card .list .row{border-top:0}'+
+      '.settingsx .ntfrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 6px}'+
+      '.settingsx .ntfpills{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}'+
+      '.settingsx .ntfpill{min-height:34px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}'+
+      '.settingsx .ntfpill.on{background:rgba(254,187,20,.14);border-color:rgba(254,187,20,.5);color:var(--txt)}'+
+      '.settingsx .ntfmore{margin-top:8px}'+
+      '.settingsx .ntfmore>summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:700;opacity:.75;padding:4px 0}'+
+      '.settingsx .ntfmore>summary::-webkit-details-marker{display:none}';
+    document.head.appendChild(st);
+    if(typeof vMore!=='function')return;
+    var _v=vMore;
+    vMore=function(){
+      var h=_v.apply(this,arguments);
+      try{ return '<div class="settingsx">'+h+'</div>'; }catch(e){ return h; }
+    };
+  }catch(e){}
+})();
+
+/* 33.2.5 - Leadership: per-head activity and adding a task from the card */
+var _s325=document.createElement("style");_s325.textContent=".sqmini-in{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;width:auto}.sqmini-in .ic{display:inline-block;flex:none}";document.head.appendChild(_s325);
+function _leadSq(k){
+  var b=commBox(k),col=_leadSqColors()[k]||'#febb14';
+  var head=_leadHeadOf(k);
+  var acts=_leadActs(b,head);
+  var od=_leadOverdue(b), openTasks=od.length;
+  (b.tasks||[]).forEach(function(t){
+    var done=(b.members||[]).every(function(m){var s=((b.subs||{})[m.id]||{})[t.id];return s&&s.status==='done';});
+    if(!done){
+      var already=od.some(function(o){return o.t.id===t.id;});
+      if(!already)openTasks++;
+    }
+  });
+  var odec=[];
+  (b.dec||[]).forEach(function(d){if(d&&!d.done)odec.push(d);});
+  var cw=[];(b.cand||[]).forEach(function(x){if(x&&(x.stage==='task'||x.stage==='iv'))cw.push(x);});
+  var needs=_leadNeed(k);
+  var H=[];
+  H.push('<div class="sq" style="--sq:'+col+'">');
+  H.push('<div class="sqhd"><div class="sqnm">'+esc(commName(k))+'</div><div class="sqsh">'+esc(commShort(k))+'</div></div>');
+  H.push('<div class="sqhead">'+ic('user','ic-s')+' '+(head?esc(head):'<span class="lsoft">'+esc(t('leadNoHead'))+'</span>')+'</div>');
+  H.push('<div class="sqstats">'
+    +'<div class="ss"><b>'+(head?acts.sessions:'—')+'</b><span>'+esc(L('sessions','سيشن'))+'</span></div>'
+    +'<div class="ss"><b>'+(head?acts.tasks:'—')+'</b><span>'+esc(L('tasks','تاسك'))+'</span></div>'
+    +'<div class="ss"><b>'+(head?(acts.decClosed||0):'—')+'</b><span>'+esc(L('decisions closed','قرار قفله'))+'</span></div>'
+    +'<div class="ss"><b>'+(acts.last?_leadDaysAgo(acts.last.t):'—')+'</b><span>'+esc(L('days since action','يوم آخر نشاط'))+'</span></div>'
+    +'</div>');
+  H.push('<div class="sqbody">');
+  /* what the heads actually did, one entry per head */
+  var _hs=_leadHeads(k);
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(L('What he actually did','عمل إيه'))+'</div>'
+    +(_hs.length?_hs.map(function(hn){
+        var a2=_leadActs(b,hn);
+        var line=a2.last
+          ? esc(L('Last thing in the app: ','آخر حاجة في التطبيق: '))+'<b>'+esc(_leadActAr(a2.last.act))+'</b>'
+            +(a2.last.what?' «'+esc(String(a2.last.what).slice(0,26))+'»':'')
+            +' · '+(_leadDaysAgo(a2.last.t)===1?'1 '+esc(L('day ago','يوم')):_leadDaysAgo(a2.last.t)+' '+esc(L('days ago','أيام')))
+          : '<span class="lsoft">'+esc(L('Nothing recorded yet','مسجلش حاجة لسه'))+'</span>';
+        return '<div class="sqper"><div class="pn">'+esc(hn)+'<em>'+esc(L('Head','هيد'))+'</em></div></div>'
+          +'<div class="sqli" style="padding-top:0">'+line+'</div>';
+      }).join('')
+      : '<div class="sqli ok">'+esc(L('No head registered','مفيش هيد متسجل'))+'</div>')
+    +'</div>');
+  /* sector state */
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(L('What is happening in the sector','السيكتور فيه إيه'))+'</div>'
+    +'<div class="sqli">'+esc(L('Open tasks: ','مهام مفتوحة: '))+'<b>'+openTasks+'</b>'
+      +(od.length?' · '+esc(L('past deadline: ','عدّى ميعادها: '))+'<b>'+od.length+'</b>':'')+'</div>'
+    +(odec.length?'<div class="sqli">'+esc(L('Open decisions: ','قرارات مفتوحة: '))+'<b>'+odec.length+'</b> · '+esc(String(odec[0].text||'').slice(0,32))+'</div>':'')
+    +(cw.length?'<div class="sqli">'+esc(L('Candidates waiting: ','مرشحين مستنيين: '))+'<b>'+cw.length+'</b></div>':'')
+    +'<div class="sqli" style="padding-top:8px"><button class="sqmini sqmini-in" onclick="App.leadAddTask(\''+k+'\')">'+ic('plus','ic-s')+' '+esc(L('Add a task','ضيف تاسك'))+'</button></div>'
+    +'</div>');
+  /* needs */
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(t('leadNeed'))+'</div>'
+    +(needs.length?needs.map(function(n,i){return '<div class="nrow'+(n.d?' done':'')+'" onclick="App.leadNeedDone(\''+k+'\','+i+')"><span class="nbox">'+(n.d?'✓':'')+'</span>'+esc(n.t)+'</div>';}).join(''):'<div class="sqli ok">'+esc(t('leadEmpty'))+'</div>')
+    +'<div class="nadd"><input id="need_'+k+'" placeholder="'+esc(t('leadNeedPh'))+'"><button onclick="App.leadNeedAdd(\''+k+'\')">'+esc(t('leadNeedAdd'))+'</button></div></div>');
+  H.push('</div>');
+  H.push('<button class="sqbtn" onclick="App.leadSector(\''+k+'\')">'+esc(t('leadOpen'))+'</button>');
+  H.push('</div>');
+  return H.join('');
+}
+
+window.vLead=function(){
+  _leadInit();
+  var _headMode=false;try{_headMode=(typeof roleRank==='function'&&roleRank()==='head');}catch(e){}
+  if(!isLead()&&!_headMode)return '<div class="lcard"><div class="lsay">'+esc(L('Leadership is for the admin, president and vice president.','الصفحة دي للأدمن والرئيس ونائبه.'))+'</div></div>';
+  var H=[];
+  H.push('<div class="leadpg">');
+  if(canAnnounce()){
+    var _last=hnAll()[0];
+    H.push('<div class="leadann">'
+      +'<button class="btn" style="width:100%" onclick="App.hnCompose()">'+ic('megaphone','ic-s')+' '+esc(L('Announcement to every head','إعلان لكل الهيدات'))+'</button>'
+      +(_last?'<div class="tiny" style="margin-top:8px">'+esc(L('Last one: ','آخر واحد: '))+esc(_last.title||'')+' · '+esc(_hnWhen(_last.at))+' · '+esc(L('read by ','شافه '))+hnSeenN(_last)+'</div>':'')
+      +'</div>');
+  }
+  H.push('<div class="lhd"><div class="lt">'+esc(t('leadT'))+'</div><div class="lsub">'+esc(L('Each sector through its head','كل سيكتور من ورا الهيد بتاعه'))+'</div>'
+        +'<div class="llock">'+ic('lock','ic-s')+' '+esc(t('leadLock'))+'</div></div>');
+  H.push('<div class="sqgrid">');
+  _leadSectors().forEach(function(k){H.push(_leadSq(k));});
+  H.push('</div></div>');
+  return H.join('');
+}
+
+
+function _leadSectors(){
+  try{if(typeof roleRank==='function'&&roleRank()==='head')return [homeComm()];}catch(e){}
+  return COMMS.map(function(c){return c.k;});
+}
+function _leadHeads(k){
+  var out=[],seen={};
+  function add(n){n=String(n||'').trim();if(n&&!seen[n]){seen[n]=1;out.push(n);}}
+  try{add((S.heads||{})[k]);}catch(e){}
+  try{(S.roster||[]).forEach(function(e){if(e&&e.comm===k&&e.pos&&e.pos!=='member')add(e.name);});}catch(e){}
+  if(!out.length){try{(commBox(k).audit||[]).forEach(function(e){add(e.by);});}catch(e){}}
+  return out;
+}
+function _leadMe(){try{return (window.Cloud&&(Cloud.user||Cloud.name))||'';}catch(e){return '';}}
+App.leadAddTask=function(k){
+  var heads=_leadHeads(k);
+  var opts='<option value="">'+esc(L('The whole sector','السيكتور كله'))+'</option>'
+    +heads.map(function(hn){
+        var mid='';
+        try{(commBox(k).members||[]).forEach(function(m){if(String(m.name).trim()===String(hn).trim())mid=m.id;});}catch(e){}
+        return '<option value="'+(mid?('mid:'+mid):('name:'+hn))+'">'+esc(hn)+'</option>';
+      }).join('');
+  openModal('<h3>'+esc(L('Add a task','ضيف تاسك'))+' · '+esc(commName(k))+'</h3>'
+    +'<label>'+esc(L('Who','لمين'))+'</label><select id="lt_who">'+opts+'</select>'
+    +'<label>'+esc(L('The task','التاسك'))+'</label><input id="lt_title" placeholder="'+esc(L('What needs doing','المطلوب'))+'">'
+    +'<label>'+esc(L('Due date','لحد امتى'))+'</label><input id="lt_due" type="date">'
+    +'<button class="btn" style="margin-top:12px" onclick="App.leadAddTaskSave(\''+k+'\')">'+esc(L('Add the task','ضيف'))+'</button>');
+};
+App.leadAddTaskSave=function(k){
+  var b=commBox(k);if(!b)return;
+  var ti=String((document.getElementById('lt_title')||{}).value||'').trim();
+  if(ti.length<2){try{toast(L('Write the task first','اكتب التاسك الأول'));}catch(e){}return;}
+  var due=String((document.getElementById('lt_due')||{}).value||'');
+  var who=String((document.getElementById('lt_who')||{}).value||'');
+  var t={id:'lt'+Date.now(),sessionId:'',title:ti,deadline:(due?due+'T23:59':''),track:'',repeat:'',at:Date.now()};
+  if(who.indexOf('mid:')===0)t.who=[who.slice(4)];
+  else if(who.indexOf('name:')===0)t.toHead=who.slice(5);
+  b.tasks=b.tasks||[];b.tasks.push(t);
+  b.audit=b.audit||[];b.audit.push({by:_leadMe(),act:'added task',what:ti,t:Date.now()});
+  try{save();}catch(e){}
+  closeModal();render();
+  try{toast(L('Task added','التاسك اتضاف'));}catch(e){}
+};
+
+
+/* ===== 33.2.6 - sector detail, High Board, calmer home, tidier members ===== */
+var _s326=document.createElement("style");_s326.textContent="/* ---------- 33.2.6: one sector, opened ---------- */\n.lsec{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--sq);border-radius:18px;overflow:hidden;margin-bottom:12px}\n.lsecbar{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line)}\n.lbk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--txt);cursor:pointer;flex:none;font-family:inherit}\n.lbk:active{background:rgba(var(--glass),.14)}\n.lsecnm{font-size:17px;font-weight:900;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lsecbody{padding:13px 14px 4px}\n.recsec{margin:0 0 16px}\n.rect{font-size:11.5px;font-weight:900;color:var(--sq);letter-spacing:.2px;margin:0 0 8px}\n.rempty{font-size:12.5px;font-weight:700;color:var(--mut);padding:2px 0 4px}\n.hbox{padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--glass),.06);margin-bottom:8px}\n.htop{display:flex;align-items:center;gap:11px}\n.hph{width:58px;height:58px;border-radius:16px;overflow:hidden;flex:none;background:rgba(var(--glass),.16);border:1px solid var(--line2);display:grid;place-items:center;font-size:20px;font-weight:900;color:var(--txt)}\n.hph img{width:100%;height:100%;object-fit:cover;display:block}\n.hinf{flex:1;min-width:0}\n.hnm{font-size:14.5px;font-weight:900;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.hrole{font-size:11.5px;font-weight:800;color:var(--mut);margin-top:2px}\n.hlast{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:8px;line-height:1.45;word-break:break-word}\n.hwa{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:inherit;font-size:11.5px;font-weight:900;padding:8px 10px;border-radius:11px;border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.13);color:#25d366;cursor:pointer}\n.hwa:active{background:rgba(37,211,102,.22)}\n.hwa svg{width:15px;height:15px;display:block;flex:none}\n.rrow{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(var(--glass),.10)}\n.rrow:last-child{border-bottom:0}\n.rmain{flex:1;min-width:0}\n.rt{font-size:13px;font-weight:800;line-height:1.35;word-break:break-word}\n.rm{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:3px;line-height:1.45;word-break:break-word}\n.rv{font-size:12px;font-weight:900;color:var(--txt);flex:none;text-align:right;white-space:nowrap;padding-top:1px}\n.rpill{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:7px;border:1px solid var(--line2);color:var(--mut);margin-left:6px;vertical-align:1px}\n.rpill.ok{border-color:rgba(var(--accent-rgb),.5);color:var(--accent)}\n.rpill.bad{border-color:rgba(240,122,90,.55);color:#f07a5a}\n.sqgo{color:var(--mut);flex:none;display:flex;align-items:center;opacity:.75}\n\n/* ---------- 33.2.6: calmer home, quick access ---------- */\n.qa{margin:0}\n.qarow{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(var(--glass),.10);cursor:pointer}\n.qarow:last-child{border-bottom:0}\n.qarow:active{opacity:.75}\n.qaic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(var(--glass),.12);border:1px solid var(--line);color:var(--txt)}\n.qamain{flex:1;min-width:0}\n.qal{font-size:14px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.qas{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.qav{font-size:12px;font-weight:900;color:var(--mut);flex:none}\n/* members header: one row, compact icon actions */\n.hdr-row .iconbtn{width:34px;height:34px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:11px}\n.hdr-row{gap:8px!important;flex-wrap:nowrap!important}\n.hdr-row .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n/* the sector strip is a slim chip row, not a band of its own */\n#scopebar{padding:6px 12px 2px!important;background:transparent!important;border-bottom:0!important}\n#scopebar button{padding:4px 10px!important;font-size:11px!important;background:transparent!important}\n#scopebar button.on{background:var(--accent)!important;color:var(--deep)!important;border-color:var(--accent)!important}\n";document.head.appendChild(_s326);
+/* ===== 33.2.6: the sector card is the summary, tapping it opens the whole sector ===== */
+App._secK='mm';
+function _waIco(){
+  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.23.85.86-3.15-.2-.32a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.71 4.29 3.8.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>';
+}
+function _leadHeadRec(k,name){
+  var n=normName(name);if(!n)return null;
+  var hit=null,b=null;
+  try{b=commBox(k);}catch(e){b=null;}
+  try{(b&&b.members||[]).forEach(function(m){if(!hit&&m&&normName(m.name)===n)hit=m;});}catch(e){}
+  if(!hit){try{(S.members||[]).forEach(function(m){if(!hit&&m&&normName(m.name)===n)hit=m;});}catch(e){}}
+  return hit;
+}
+function _leadWaNum(rec){
+  try{var p=rec&&rec.phone?waNum(rec.phone):'';return p||'';}catch(e){return '';}
+}
+function _leadPh(rec){
+  var ph='';try{ph=rec?photoOf(rec):'';}catch(e){ph='';}
+  var ch='?';try{ch=(String((rec&&rec.name)||'?').trim().charAt(0))||'?';}catch(e){}
+  return '<div class="hph">'+(ph?'<img src="'+esc(ph)+'" alt="">':esc(ch))+'</div>';
+}
+function _leadAttNums(b,sid){
+  var pr=0,ex=0,ab=0,tot=0;
+  (b.members||[]).forEach(function(m){
+    var v=((b.att||{})[m.id]||{})[sid];
+    if(!v)return;tot++;
+    if(v==='present')pr++;else if(v==='excused')ex++;else ab++;
+  });
+  return {pr:pr,ex:ex,ab:ab,tot:tot};
+}
+function _leadTaskWho(b,t){
+  var done=[],open=[];
+  (b.members||[]).forEach(function(m){
+    if(t&&Array.isArray(t.who)&&t.who.length&&t.who.indexOf(m.id)<0)return;
+    var s=((b.subs||{})[m.id]||{})[t.id];
+    if(s&&s.status==='done')done.push(m.name);else open.push(m.name);
+  });
+  return {done:done,open:open};
+}
+function _leadActLine(a){
+  var m={'added session':L('added a session','ضاف سيشن'),'edited session':L('edited a session','عدل سيشن'),
+   'added task':L('added a task','ضاف تاسك'),'edited task':L('edited a task','عدل تاسك'),
+   'added member':L('added a member','ضاف عضو'),'edited member':L('edited a member','عدل عضو'),
+   'attendance':L('took attendance','سجل حضور'),'submission':L('marked a submission','صحح تسليم'),
+   'added to-do':L('added a to-do','ضاف تودو'),'to-do status':L('changed a to-do','غير تودو'),
+   'to-do note':L('wrote a to-do note','كتب ملاحظة'),'added announcement':L('sent an announcement','بعت إعلان'),
+   'changed settings':L('changed settings','غير إعدادات')};
+  return m[String(a||'')]||String(a||'');
+}
+function _leadAgo(ts){
+  var d=Math.floor((Date.now()-(+ts||0))/3600000);
+  if(d<1)return L('just now','دلوقتي');
+  if(d<24)return d+' '+L('h ago','ساعة');
+  return Math.floor(d/24)+' '+L('d ago','يوم');
+}
+function _leadDay(iso){
+  try{var d=new Date(String(iso||'')+'T00:00:00');if(isNaN(d.getTime()))return String(iso||'');
+    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});}catch(e){return String(iso||'');}
+}
+function vLeadSec(){
+  var k=App._secK||'mm';
+  try{if(_leadSectors().indexOf(k)<0)k=_leadSectors()[0]||'mm';}catch(e){}
+  var ok=false;
+  try{ok=(typeof isLead==='function'&&isLead())||(typeof roleRank==='function'&&roleRank()==='head');}catch(e){}
+  if(!ok)return '<div class="lcard"><div class="lsay">'+esc(L('Leadership is for the admin, president and vice president.','الصفحة دي للأدمن والرئيس ونائبه.'))+'</div></div>';
+  var b=commBox(k),col=_leadSqColors()[k]||'#febb14';
+  var heads=_leadHeads(k);
+  var sess=(b.sessions||[]).slice().sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''));});
+  var tasks=(b.tasks||[]).slice();
+  var dec=(b.dec||[]).filter(function(d){return d;});
+  var decC=dec.filter(function(d){return d.done;});
+  var decO=dec.filter(function(d){return !d.done;});
+  var needs=_leadNeed(k);
+  var aud=(b.audit||[]).slice().sort(function(x,y){return (+y.t||0)-(+x.t||0);});
+  var openT=0;
+  tasks.forEach(function(t){var w=_leadTaskWho(b,t);if(w.open.length)openT++;});
+  var H=[];
+  H.push('<div class="lsec" style="--sq:'+col+'">');
+  H.push('<div class="lsecbar"><button class="lbk" onclick="App.leadBack()" aria-label="'+esc(L('Back to Leadership','رجوع لليدرشيب'))+'">'+ic('back','ic-s')+'</button>'
+    +'<div class="lsecnm">'+esc(commName(k))+'</div><div class="sqsh">'+esc(commShort(k))+'</div></div>');
+  H.push('<div class="lsecbody">');
+  /* --- the heads, first --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('The heads','الهيدات'))+'</div>');
+  if(!heads.length){
+    H.push('<div class="rempty">'+esc(t('leadNoHead'))+'</div>');
+  }else{
+    heads.forEach(function(hn){
+      var rec=_leadHeadRec(k,hn);
+      var wa=_leadWaNum(rec);
+      var a2=_leadActs(b,hn);
+      var last=a2.last
+        ? esc(L('Last: ','آخر حاجة: '))+esc(_leadActLine(a2.last.act))+(a2.last.what?' «'+esc(String(a2.last.what).slice(0,40))+'»':'')+' · '+esc(_leadDaysAgo(a2.last.t))+' '+esc(L('days ago','يوم'))
+        : esc(L('Nothing recorded in the app yet','مسجلش حاجة في التطبيق لسه'));
+      H.push('<div class="hbox"><div class="htop">'+_leadPh(rec)
+        +'<div class="hinf"><div class="hnm">'+esc(hn)+'</div>'
+        +'<div class="hrole">'+esc(L('Head of ','هيد ')+commName(k))+'</div></div>'
+        +(wa?'<button class="hwa" onclick="App.leadWa(\''+wa+'\')">'+_waIco()+esc(L('WhatsApp','واتساب'))+'</button>':'')
+        +'</div><div class="hlast">'+last+'</div></div>');
+    });
+  }
+  H.push('</div>');
+  /* --- the numbers, once --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('Everything in this sector','كل حاجة في السيكتور'))+'</div>'
+    +'<div class="sqstats">'
+    +'<div class="ss"><b>'+sess.length+'</b><span>'+esc(L('sessions','سيشن'))+'</span></div>'
+    +'<div class="ss"><b>'+tasks.length+'</b><span>'+esc(L('tasks','تاسك'))+'</span></div>'
+    +'<div class="ss"><b>'+decC.length+'</b><span>'+esc(L('decisions closed','قرار مقفول'))+'</span></div>'
+    +'<div class="ss"><b>'+openT+'</b><span>'+esc(L('open tasks','تاسك مفتوح'))+'</span></div>'
+    +'</div></div>');
+  /* --- sessions --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('Sessions','السيشنز'))+'</div>');
+  if(!sess.length)H.push('<div class="rempty">'+esc(L('No sessions yet','مفيش سيشنز لسه'))+'</div>');
+  sess.forEach(function(s2){
+    var n=_leadAttNums(b,s2.id);
+    var right=n.tot?(n.pr+' / '+n.tot):esc(L('not marked','متحضرش'));
+    H.push('<div class="rrow"><div class="rmain"><div class="rt">'+esc(s2.title||L('Session','سيشن'))+'</div>'
+      +'<div class="rm">'+esc(_leadDay(s2.date))+(s2.place?' · '+esc(s2.place):'')+'</div></div>'
+      +'<div class="rv">'+esc(right)+(n.tot?'<div class="rm" style="text-align:right">'+esc(L('present','حضر'))+'</div>':'')+'</div></div>');
+  });
+  H.push('</div>');
+  /* --- tasks --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('Tasks and who did them','التاسكات ومين عملها'))+'</div>');
+  if(!tasks.length)H.push('<div class="rempty">'+esc(L('No tasks yet','مفيش تاسكات لسه'))+'</div>');
+  tasks.forEach(function(t2){
+    var w=_leadTaskWho(b,t2);
+    var bits=[];
+    if(w.done.length)bits.push(L('Done: ','عملها: ')+w.done.join(', '));
+    if(w.open.length)bits.push(L('Open: ','فاضل: ')+w.open.join(', '));
+    if(!bits.length)bits.push(L('Nobody on it yet','محدد عليها لسه'));
+    H.push('<div class="rrow"><div class="rmain"><div class="rt">'+esc(t2.title||L('Task','تاسك'))
+      +(t2.toHead?'<span class="rpill ok">'+esc(L('for ','لـ ')+String(t2.toHead))+'</span>':'')
+      +(w.open.length?'<span class="rpill bad">'+esc(L('open','مفتوح'))+'</span>':'<span class="rpill">'+esc(L('done','خلص'))+'</span>')
+      +'</div><div class="rm">'+esc(bits.join(' · '))+'</div></div>'
+      +'<div class="rv">'+esc(t2.deadline?_leadDay(String(t2.deadline).slice(0,10)):'—')+'</div></div>');
+  });
+  H.push('</div>');
+  /* --- decisions --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('Decisions','القرارات'))+'</div>');
+  if(!dec.length)H.push('<div class="rempty">'+esc(L('No decisions recorded','مفيش قرارات مسجلة'))+'</div>');
+  else{
+    if(decO.length)H.push('<div class="rm" style="padding:0 0 6px">'+esc(L('Open: ','مفتوح: '))+decO.length+'</div>');
+    decC.slice(0,20).forEach(function(d){
+      H.push('<div class="rrow"><div class="rmain"><div class="rt">'+esc(String(d.text||d.title||'').slice(0,140))+'</div>'
+        +(d.by?'<div class="rm">'+esc(String(d.by))+'</div>':'')+'</div>'
+        +'<div class="rv"><span class="rpill ok">'+esc(L('closed','مقفول'))+'</span></div></div>');
+    });
+    if(!decC.length)H.push('<div class="rempty">'+esc(L('Nothing closed yet','مفيش حاجة اتقفلت لسه'))+'</div>');
+  }
+  H.push('</div>');
+  /* --- needs --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(t('leadNeed'))+'</div>');
+  if(!needs.length)H.push('<div class="rempty">'+esc(t('leadEmpty'))+'</div>');
+  needs.forEach(function(n2){
+    H.push('<div class="rrow"><div class="rmain"><div class="rt">'+esc(String(n2.t||''))+'</div></div>'
+      +'<div class="rv">'+(n2.d?'<span class="rpill ok">'+esc(L('done','خلص'))+'</span>':'<span class="rpill">'+esc(L('open','مفتوح'))+'</span>')+'</div></div>');
+  });
+  H.push('</div>');
+  /* --- the trail --- */
+  H.push('<div class="recsec"><div class="rect">'+esc(L('Everything that happened','كل اللي حصل'))+'</div>');
+  if(!aud.length)H.push('<div class="rempty">'+esc(L('Nothing recorded yet','مسجلش حاجة لسه'))+'</div>');
+  else{
+    var cap=60;
+    aud.slice(0,cap).forEach(function(e){
+      H.push('<div class="rrow"><div class="rmain"><div class="rt">'+esc(_leadActLine(e.act))+(e.what?' «'+esc(String(e.what).slice(0,60))+'»':'')+'</div>'
+        +'<div class="rm">'+esc(String(e.by||''))+'</div></div>'
+        +'<div class="rv">'+esc(_leadAgo(+e.t||Date.now()))+'</div></div>');
+    });
+    if(aud.length>cap)H.push('<div class="rempty">'+esc(L('Showing the last ','بينعرض آخر ')+cap+L(' of ','من ')+aud.length)+'</div>');
+  }
+  H.push('</div>');
+  H.push('</div>');
+  H.push('<button class="sqbtn" onclick="App.leadSector(\''+k+'\')">'+esc(t('leadOpen'))+'</button>');
+  H.push('</div>');
+  return H.join('');
+}
+App.leadSectorOpen=function(k){try{App._secK=k;App.go('leadsec');}catch(e){}};
+App.leadSqTap=function(ev,k){
+  try{var t=ev&&ev.target;if(t&&t.closest&&t.closest('button,input,select,textarea,a,label'))return;}catch(e){}
+  App.leadSectorOpen(k);
+};
+App.leadBack=function(){try{if(App.tab==='leadsec')App._jump('lead');else App.go('lead');}catch(e){}};
+App.leadWa=function(d){
+  var p=String(d||'').replace(/\D/g,'');
+  if(!p){try{toast(L('No number on this head','مفيش رقم على الهيد ده'));}catch(e){}return;}
+  var u='https://wa.me/'+p;
+  try{if(window.MNC&&MNC.openUrl){MNC.openUrl(u);return;}}catch(e){}
+  try{window.open(u,'_blank');}catch(e){}
+};
+
+/* ===== 33.2.6: home is calmer, and quick access opens the thing itself ===== */
+function _dashRows(){
+  var k=homeComm();
+  var lead=false,head=false;
+  try{lead=isLead();}catch(e){}
+  try{head=(roleRank()==='head');}catch(e){}
+  var rows=[];
+  var lastSid=null;
+  try{lastSid=(S.sessions&&S.sessions.length)?S.sessions[S.sessions.length-1].id:null;}catch(e){}
+  var openTasks=0;
+  try{(S.tasks||[]).forEach(function(tk){var done=tmem(tk).filter(function(m){var sb=subOf(m.id,tk.id);return sb&&sb.status==='done';}).length;if(done<tmem(tk).length)openTasks++;});}catch(e){}
+  var att='';
+  try{var gi=goalInfo();att=gi.held+' '+L('of','من')+' '+gi.n+' '+L('sessions','سيشن');}catch(e){}
+  if(canEdit()&&lastSid)rows.push(['check',L('Take attendance','سجل الحضور'),L('Last session','آخر سيشن'),'App.go(\'sessionDetail\',\''+lastSid+'\')']);
+  rows.push(['check',L('My Tasks','تاسكاتي'),openTasks?openTasks+' '+L('open','مفتوح'):L('Nothing open','مفيش حاجة مفتوحة'),'App.go(\'tasks\')']);
+  rows.push(['cal',L('Sessions','السيشنز'),att,'App.go(\'sessions\')']);
+  rows.push(['users',L('Members','الأعضاء'),commName(k),'App.go(\'members\')']);
+  rows.push(['trophy',L('Points','النقط'),'',"App.go('points')"]);
+  if(lead||head)rows.push(['lock',L('Leadership','الليدرشيب'),lead?L('Every sector','كل السيكتورز'):commName(k),"App.go('lead')"]);
+  return rows;
+}
+function _dash326(){
+  var gi={n:7,held:0,pct:0};try{gi=goalInfo();}catch(e){}
+  var tasksN=(S.tasks||[]).length, doneN=0, allN=0;
+  try{(S.tasks||[]).forEach(function(tk){tmem(tk).forEach(function(m){allN++;var sb=subOf(m.id,tk.id);if(sb&&sb.status==='done')doneN++;});});}catch(e){}
+  var due=[];
+  try{
+    due=(S.tasks||[]).filter(function(tk){
+      if(!tk.deadline)return false;
+      var done=tmem(tk).filter(function(m){var sb=subOf(m.id,tk.id);return sb&&sb.status==='done';}).length;
+      return done<tmem(tk).length;
+    }).sort(function(a,b){return String(a.deadline)<String(b.deadline)?-1:1;}).slice(0,3);
+  }catch(e){}
+  var H=[];
+  H.push('<div class="hero">'
+    +'<div class="kick">Enactus Alex · '+esc(commShort(homeComm()))+'</div>'
+    +'<h2>'+esc(t('mncRoad'))+'</h2>'
+    +'<div class="sm" style="color:var(--mut)">'+gi.held+' '+esc(t('ofx'))+' '+gi.n+' '+esc(t('sessions'))+' · '+doneN+' '+esc(t('ofx'))+' '+allN+' '+esc(t('tasks'))+'</div>'
+    +'<div class="prog" style="margin-top:12px"><i style="width:'+gi.pct+'%"></i></div>'
+    +'</div>');
+  H.push('<div class="card">'+cardHead('spark',L('Quick access','وصول سريع'))+'<div class="qa">');
+  _dashRows().forEach(function(r){
+    H.push('<div class="qarow" onclick="'+r[3]+'">'
+      +'<div class="qaic">'+ic(r[0],'ic-s')+'</div>'
+      +'<div class="qamain"><div class="qal">'+esc(r[1])+'</div>'+(r[2]?'<div class="qas">'+esc(r[2])+'</div>':'')+'</div>'
+      +'<div class="qav">'+ic('chev','ic-s')+'</div></div>');
+  });
+  H.push('</div></div>');
+  if(due.length){
+    H.push('<div class="card">'+cardHead('clock',L('Due soon','قريب ميعادها'))+'<div class="qa">');
+    due.forEach(function(tk){
+      var d=String(tk.deadline||'').slice(0,10);
+      H.push('<div class="qarow" onclick="App.go(\'taskDetail\',\''+tk.id+'\')">'
+        +'<div class="qaic">'+ic('check','ic-s')+'</div>'
+        +'<div class="qamain"><div class="qal">'+esc(tk.title||'')+'</div><div class="qas">'+esc(trackLabel(tk.track)||commName(homeComm()))+'</div></div>'
+        +'<div class="qav">'+esc(d?d.slice(5):'')+'</div></div>');
+    });
+    H.push('</div></div>');
+  }
+  return H.join('');
+}
+function _lead326(){
+  _leadInit();
+  var lead=false,head=false;
+  try{lead=isLead();}catch(e){}
+  try{head=(roleRank()==='head');}catch(e){}
+  if(!lead&&!head)return '<div class="lcard"><div class="lsay">'+esc(L('Leadership is for the High Board.','الصفحة دي للهاي بورد.'))+'</div></div>';
+  var H=[];
+  H.push('<div class="leadpg">');
+  if(canAnnounce()){
+    var _last=hnAll()[0];
+    H.push('<div class="leadann">'
+      +'<button class="btn" style="width:100%" onclick="App.hnCompose()">'+ic('megaphone','ic-s')+' '+esc(L('Announcement to every head','إعلان لكل الهيدات'))+'</button>'
+      +(_last?'<div class="tiny" style="margin-top:8px">'+esc(L('Last one: ','آخر واحد: '))+esc(_last.title||'')+' · '+esc(_hnWhen(_last.at))+' · '+esc(L('read by ','شافه '))+hnSeenN(_last)+'</div>':'')
+      +'</div>');
+  }
+  H.push('<div class="lhd"><div class="lt">'+esc(t('leadT'))+'</div><div class="lsub">'+esc(L('Each sector through its head','كل سيكتور من ورا الهيد بتاعه'))+'</div>'
+        +(lead?'<div class="llock">'+ic('lock','ic-s')+' '+esc(t('leadLock'))+'</div>':'')+'</div>');
+  H.push('<div class="sqgrid">');
+  _leadSectors().forEach(function(k){H.push(_leadSq(k));});
+  H.push('</div></div>');
+  return H.join('');
+}
+function pageTidy(){
+  const v=document.getElementById('view');if(!v)return;
+  const strip=(a)=>{const hr=v.querySelector('.hdr-row');if(!hr||v.querySelector('.statrow'))return;const d=document.createElement('div');d.className='statrow';d.innerHTML=a.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');hr.parentNode.insertBefore(d,hr.nextSibling);};
+  const today=today0();
+  if(App.tab==='sessions'){
+    let a=0,c=0;for(const s of S.sessions)for(const m of S.members){c++;if(attOf(m.id,s.id)==='present')a++;}
+    const fu=S.sessions.filter(x=>x.date&&d0(x.date)&&d0(x.date)>=today).sort((x,y)=>x.date<y.date?-1:1)[0];
+    strip([[t('stHeld'),S.sessions.length],[t('stAvg'),(c?Math.round(a/c*100):0)+'%'],[t('stNext'),fu?String(fu.date).slice(5):'-']]);
+  }
+  if(App.tab==='tasks'){
+    let d=0,c=0;for(const tk of S.tasks)for(const m of tmem(tk)){c++;const sb=subOf(m.id,tk.id);if(sb&&sb.status==='done')d++;}
+    const due=S.tasks.filter(tk=>tk.deadline&&d0(tk.deadline)>=today).length;
+    strip([[t('tasks'),S.tasks.length],[t('stDone'),(c?Math.round(d/c*100):0)+'%'],[t('stDue'),due]]);
+  }
+  if(App.tab==='points'){
+    const hr=v.querySelector('.hdr-row');const bar=v.querySelector('.btnrow');
+    if(hr&&bar&&bar.compareDocumentPosition(hr)&Node.DOCUMENT_POSITION_FOLLOWING){hr.parentNode.insertBefore(hr,v.firstChild);}
+  }
+  if(App.tab==='board'){
+    const h=v.querySelector('.section-title');
+    if(h&&!h._f){h._f=1;const rest=[];let e=h.nextElementSibling;while(e){rest.push(e);e=e.nextElementSibling;}
+      if(rest.length){const box=document.createElement('div');box.style.display=App._matOpen?'block':'none';rest.forEach(r=>box.appendChild(r));h.parentNode.appendChild(box);
+        h.style.cursor='pointer';h.innerHTML+=' <span>\u25BE</span>';h.onclick=()=>{App._matOpen=box.style.display==='none';box.style.display=App._matOpen?'block':'none';};}}
+  }
+}
+function vMembers(){
+  const q=nq(App.q);
+  let list=S.members.filter(m=>!q||nq(m.name).includes(q)||skillText(m).includes(q)||(canEdit()&&(m.phone||'').includes(q)));
+  if(App._skill)list=list.filter(m=>skillsOf(m).includes(App._skill));
+  if(App._track)list=list.filter(m=>m.track===App._track);
+  if(App._risk)list=list.filter(m=>riskOf(m.id));
+  if(App._sort==='az')list=[...list].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  else if(App._sort==='pts')list=[...list].sort((a,b)=>ptsOf(b.id).total-ptsOf(a.id).total||(a.name||'').localeCompare(b.name||''));
+  else if(App._sort==='att')list=[...list].sort((a,b)=>attPct(b.id)-attPct(a.id)||(a.name||'').localeCompare(b.name||''));
+  const nf=(App._track?1:0)+(App._skill?1:0)+(App._risk?1:0)+(App._sort?1:0);
+  return `
+  <div class="hdr-row"><div class="ttl">${t('members')}</div>
+    <span class="chip c-gray">${list.length}/${S.members.length}</span>
+    <button class="btn2 fix iconbtn" aria-label="${L('Filter and sort','تصفية وترتيب')}" onclick="App.memFilters()">${ic('sliders','ic-s')}</button>
+    ${canEdit()?`<button class="btn2 iconbtn" aria-label="${L('Missing details','نواقص')}" onclick="App.gapsSheet()">${ic('warn','ic-s')}</button>`:''}
+    ${canEdit()?`<button class="btn2 fix iconbtn" aria-label="${L('Add a list of members','قايمة أعضاء')}" onclick="App.bulkMembers()">${ic('plus','ic-s')}</button>`:''}
+  </div>
+  ${nf?`<div class="btnrow" style="flex-wrap:wrap;margin-bottom:6px">
+    ${App._risk?`<button class="btn2" onclick="App._risk=0;render()">${ic('warn','ic-s')} ${t('atRisk')} ✕</button>`:''}
+    ${App._track?`<button class="btn2" onclick="App._track='';render()">${esc(trackLabel(App._track))} ✕</button>`:''}
+    ${App._skill?`<button class="btn2" onclick="App._skill='';render()">${esc(skLbl(App._skill))} ✕</button>`:''}
+    ${App._sort?`<button class="btn2" onclick="App._sort='';render()">${L('Sorted','مرتّب')} ✕</button>`:''}
+  </div>`:''}
+  <div class="list g2d" style="padding-bottom:96px">
+  ${list.length?list.map(m=>{const p=ptsOf(m.id);const risk=riskOf(m.id);const st=streakOf(m.id);
+    return `<div class="row" onclick="App.go('profile','${m.id}')">
+    ${av(m)}
+    <div class="grow"><div class="nm">${esc(m.name)}${risk?` <span class="chip c-red">${ic('warn','ic-s')}</span>`:''}</div>
+    <div class="sm">${esc(trackLabel(m.track))}${S.sessions.length?(m.track?' · ':'')+L('attendance','حضور')+' '+attTxt(m.id):''}${st>1?' · '+st+' '+t('streak'):''}</div></div>
+    ${canEdit()&&m.phone?`<button class="btn2 fix wabtn" aria-label="message" onclick="event.stopPropagation();App.wa('${m.id}')" style="padding:7px 9px;margin-inline-end:6px;color:#25d366">${ic('chat','ic-s')}</button>`:''}
+    <span class="chip c-gold">${p.total}</span></div>`;}).join(''):emptyBox('users',t('noMatch'))}
+  </div>
+  ${canEdit()?`<button class="fab" onclick="App.addMember()">${ic('plus')}</button>`:''}`;
+}
+/* these two are also assigned inside earlier IIFEs, so claim them last */
+window.vDash=_dash326;
+window.vLead=_lead326;
+
+function _leadSq(k){
+  var b=commBox(k),col=_leadSqColors()[k]||'#febb14';
+  var head=_leadHeadOf(k);
+  var acts=_leadActs(b,head);
+  var od=_leadOverdue(b), openTasks=od.length;
+  (b.tasks||[]).forEach(function(t){
+    var done=(b.members||[]).every(function(m){var s=((b.subs||{})[m.id]||{})[t.id];return s&&s.status==='done';});
+    if(!done){
+      var already=od.some(function(o){return o.t.id===t.id;});
+      if(!already)openTasks++;
+    }
+  });
+  var odec=[];
+  (b.dec||[]).forEach(function(d){if(d&&!d.done)odec.push(d);});
+  var cw=[];(b.cand||[]).forEach(function(x){if(x&&(x.stage==='task'||x.stage==='iv'))cw.push(x);});
+  var needs=_leadNeed(k);
+  var H=[];
+  H.push('<div class="sq" style="--sq:'+col+'" onclick="App.leadSqTap(event,\''+k+'\')">');
+  H.push('<div class="sqhd"><div class="sqnm">'+esc(commName(k))+'</div><div class="sqsh">'+esc(commShort(k))+'</div><div class="sqgo">'+ic('chev','ic-s')+'</div></div>');
+  H.push('<div class="sqhead">'+ic('user','ic-s')+' '+(head?esc(head):'<span class="lsoft">'+esc(t('leadNoHead'))+'</span>')+'</div>');
+  H.push('<div class="sqstats">'
+    +'<div class="ss"><b>'+(head?acts.sessions:'—')+'</b><span>'+esc(L('sessions','سيشن'))+'</span></div>'
+    +'<div class="ss"><b>'+(head?acts.tasks:'—')+'</b><span>'+esc(L('tasks','تاسك'))+'</span></div>'
+    +'<div class="ss"><b>'+(head?(acts.decClosed||0):'—')+'</b><span>'+esc(L('decisions closed','قرار قفله'))+'</span></div>'
+    +'<div class="ss"><b>'+(acts.last?_leadDaysAgo(acts.last.t):'—')+'</b><span>'+esc(L('days since action','يوم آخر نشاط'))+'</span></div>'
+    +'</div>');
+  H.push('<div class="sqbody">');
+  /* what the heads actually did, one entry per head */
+  var _hs=_leadHeads(k);
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(L('What he actually did','عمل إيه'))+'</div>'
+    +(_hs.length?_hs.map(function(hn){
+        var a2=_leadActs(b,hn);
+        var line=a2.last
+          ? esc(L('Last thing in the app: ','آخر حاجة في التطبيق: '))+'<b>'+esc(_leadActAr(a2.last.act))+'</b>'
+            +(a2.last.what?' «'+esc(String(a2.last.what).slice(0,26))+'»':'')
+            +' · '+(_leadDaysAgo(a2.last.t)===1?'1 '+esc(L('day ago','يوم')):_leadDaysAgo(a2.last.t)+' '+esc(L('days ago','أيام')))
+          : '<span class="lsoft">'+esc(L('Nothing recorded yet','مسجلش حاجة لسه'))+'</span>';
+        return '<div class="sqper"><div class="pn">'+esc(hn)+'<em>'+esc(L('Head','هيد'))+'</em></div></div>'
+          +'<div class="sqli" style="padding-top:0">'+line+'</div>';
+      }).join('')
+      : '<div class="sqli ok">'+esc(L('No head registered','مفيش هيد متسجل'))+'</div>')
+    +'</div>');
+  /* sector state */
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(L('What is happening in the sector','السيكتور فيه إيه'))+'</div>'
+    +'<div class="sqli">'+esc(L('Open tasks: ','مهام مفتوحة: '))+'<b>'+openTasks+'</b>'
+      +(od.length?' · '+esc(L('past deadline: ','عدّى ميعادها: '))+'<b>'+od.length+'</b>':'')+'</div>'
+    +(odec.length?'<div class="sqli">'+esc(L('Open decisions: ','قرارات مفتوحة: '))+'<b>'+odec.length+'</b> · '+esc(String(odec[0].text||'').slice(0,32))+'</div>':'')
+    +(cw.length?'<div class="sqli">'+esc(L('Candidates waiting: ','مرشحين مستنيين: '))+'<b>'+cw.length+'</b></div>':'')
+    +(canAnnounce()?'<div class="sqli" style="padding-top:8px"><button class="sqmini sqmini-in" onclick="App.leadAddTask(\''+k+'\')">'+ic('plus','ic-s')+' '+esc(L('Add a task','ضيف تاسك'))+'</button></div>':'')
+    +'</div>');
+  /* needs */
+  H.push('<div class="sqblk"><div class="sqbt">'+esc(t('leadNeed'))+'</div>'
+    +(needs.length?needs.map(function(n,i){return '<div class="nrow'+(n.d?' done':'')+'" onclick="App.leadNeedDone(\''+k+'\','+i+')"><span class="nbox">'+(n.d?'✓':'')+'</span>'+esc(n.t)+'</div>';}).join(''):'<div class="sqli ok">'+esc(t('leadEmpty'))+'</div>')
+    +'<div class="nadd"><input id="need_'+k+'" placeholder="'+esc(t('leadNeedPh'))+'"><button onclick="App.leadNeedAdd(\''+k+'\')">'+esc(t('leadNeedAdd'))+'</button></div></div>');
+  H.push('</div>');
+  H.push('<button class="sqbtn" onclick="App.leadSector(\''+k+'\')">'+esc(t('leadOpen'))+'</button>');
+  H.push('</div>');
+  return H.join('');
+}
+
+function navOn(k){return (App.tab===k||(App.tab==='leadsec'&&k==='lead')||(App.tab==='cand'&&k==='members')||(App.tab==='track'&&k==='sessions')||(App.tab==='profile'&&k==='members')||(App.tab==='sessionDetail'&&k==='sessions')||(App.tab==='scompare'&&k==='sessions')||(App.tab==='taskDetail'&&k==='tasks'))?'on':'';}
+function navOnTab(k){
+  if(App.tab===k)return 'on';
+  if(k==='lead'&&App.tab==='leadsec')return 'on';
+  if(k==='team'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='team'))return 'on';
+  if(k==='members'&&(App.tab==='members'||App.tab==='points'||App.tab==='profile'||App.tab==='cand'||App.tab==='team'))return 'on';
+  if(k==='sessions'&&(App.tab==='sessionDetail'||App.tab==='scompare'))return 'on';
+  if(k==='tasks'&&App.tab==='taskDetail')return 'on';
+  if(mergedBar()&&k==='team'&&(App.tab==='sessions'||App.tab==='sessionDetail'||App.tab==='scompare'||App.tab==='tasks'||App.tab==='taskDetail'))return 'on';
+  return '';
+}
+
 </script>
 </body>
 </html>
