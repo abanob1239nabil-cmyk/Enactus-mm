@@ -1,10 +1,12 @@
 {
- "version": "33.7.2",
- "build": "33.7.2",
+ "version": "33.7.3",
+ "build": "33.7.3",
  "file": "index.html",
  "notes": [
-  "The loading screen can no longer be held by anything: a plain three second timer takes it down, and the first render takes it down sooner if that comes first. The percentage and the step name are decoration and are not connected to the app starting.",
-  "The loading screen names the step it is on: loading, state, fonts, paint. A screenshot now says where it stopped.",
-  "Every step is timestamped on the device, and the last six are shown on the cannot-open panel."
+  "Brief and Console were quietly falling back to the shared home screen; they now show their own layout every time.",
+  "Nothing leaves white behind: the theme colour is on the page itself, and the tab bar keeps its own background into the phone gesture area instead of leaving a gap.",
+  "Console is back on the team colours: the accent is the same gold as the logo, the ground is a neutral dark and the second colour is the brand blue. No lime anywhere.",
+  "The week strip on Brief appears only when the week holds something: a session is a gold dot, deadlines are a count, an empty day is a dash.",
+  "The Quick access Points row showed code instead of a label and did not open Points; it now reads Points and opens the leaderboard."
  ]
 }
