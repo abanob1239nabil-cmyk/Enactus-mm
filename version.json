@@ -1,10 +1,10 @@
 {
- "version": "33.5.3",
- "build": "33.5.3",
+ "version": "33.6.0",
+ "build": "33.6.0",
  "file": "index.html",
  "notes": [
-  "The app now opens from what is already on the phone, before it talks to the server. Nothing between the file finishing and the first screen waits on a request, so a slow or filtered connection can no longer hold the app on the loading screen.",
-  "Every request has a hard time limit and the app opens anyway if it fails or runs out of time, then catches up in the background.",
-  "If one screen fails to draw, the app still opens and says so quietly instead of sitting on the loading screen; the reason is kept on the device and shown on the cannot-open panel if it appears."
+  "The three style directions are now choices in Settings, next to Blue and Navy: Brief (ink and serif), Console (dark instrument panel, mono figures, lime accent) and Light (paper white, ink text, blue accent).",
+  "They change type, colour, surfaces, spacing and the way icons sit. No screen's structure changes, so nothing moves or goes missing.",
+  "Blue stays the default. The choice is kept on the device, and it also applies to the loading screen, the PIN gate and the cannot-open panel."
  ]
 }
