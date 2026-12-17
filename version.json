@@ -1,9 +1,9 @@
 {
- "version": "33.9.2",
- "build": "33.9.2",
+ "version": "33.9.3",
+ "build": "33.9.3",
  "file": "index.html",
  "notes": [
-  "Removed the bar at the top that said the app was the copy that came inside the APK. It never appears again, in any state.",
-  "The Update button in Settings now appears only when there really is a newer version. With no update it shows plain text - 'You are on v33.9.2 - this is the newest version' - and no button. When there is one, the row reads 'Update app / a newer version is ready' and the button opens the live page."
+  "Settings > Security has a new switch: Open without a PIN on this device. Off by default, and it only ever applies to the phone it was switched on from - another phone, or the same phone after clearing storage, asks for the PIN again. Turning it on asks for your PIN (or the admin code) once. Turning it off needs nothing.",
+  "The app no longer asks you to sign in again after the PIN. The session now survives closing and reopening the app: a launch with the switch on goes straight in, and a launch with it off asks for the PIN and then goes straight in. A launch with no session still asks you to sign in, and a session the server refuses says so instead of failing quietly."
  ]
 }
