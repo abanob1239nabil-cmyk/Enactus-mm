@@ -1,9 +1,12 @@
 {
- "version": "33.8.1",
- "build": "33.8.1",
+ "version": "33.9.0",
+ "build": "33.9.0",
  "file": "index.html",
  "notes": [
-  "Paper points no longer contradicts itself: the header names the session and says it is that session's best (Media 1 - Kickoff, best in that session: Abanob Nabil, 5 pts), and a line under it says every figure in the table below is the season total.",
-  "Brief points uses the same wording: the session best and the season total are no longer printed side by side without saying which is which."
+  "Signing in can no longer freeze. If the server does not answer, the gate gives up after twelve seconds, says \"No connection. Check your internet and try again.\" and takes his next tap; before this, a half-open connection left it frozen for ever with no message.",
+  "If the connection is down but the digits he types match the PIN this phone saved, the app opens offline instead of leaving him outside. A wrong PIN still refuses, so it is not a bypass.",
+  "The page now asks to be drawn edge to edge and paints its own theme colour, so nothing white sits below the app; the tab bar keeps its colour into the phone gesture area and the three-button bar.",
+  "A theme he picks now survives closing and reopening the app. Brief, Console and Paper were being reset to blue on launch by an older call that only knew four colours.",
+  "Paper, the light printed direction: Home, Points, Members, Sessions, Tasks, To-do, Board, Leadership and Settings each have their own layout - mastheads, hairline gold rules, ruled tables and faces instead of cards."
  ]
 }
