@@ -1,10 +1,10 @@
 {
- "version": "33.5.2",
- "build": "33.5.2",
+ "version": "33.5.3",
+ "build": "33.5.3",
  "file": "index.html",
  "notes": [
-  "The app no longer gives up on a slow phone. The loading screen was replaced by the cannot-open panel after seven seconds, which is shorter than a first load on mobile data. Now the panel appears only when something actually fails while booting, and the clock starts only after the page has finished downloading.",
-  "The loading screen shows a real percentage, tied to how far the page has actually arrived and to the boot steps that really happen. Nothing counts up on a timer.",
-  "The loading screen, the PIN gate and the cannot-open panel now follow the theme he picked, read before the first paint, instead of the fixed old navy. Default is Blue."
+  "The app now opens from what is already on the phone, before it talks to the server. Nothing between the file finishing and the first screen waits on a request, so a slow or filtered connection can no longer hold the app on the loading screen.",
+  "Every request has a hard time limit and the app opens anyway if it fails or runs out of time, then catches up in the background.",
+  "If one screen fails to draw, the app still opens and says so quietly instead of sitting on the loading screen; the reason is kept on the device and shown on the cannot-open panel if it appears."
  ]
 }
