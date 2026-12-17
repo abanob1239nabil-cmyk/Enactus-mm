@@ -1,10 +1,11 @@
 {
- "version": "33.6.0",
- "build": "33.6.0",
+ "version": "33.7.1",
+ "build": "33.7.1",
  "file": "index.html",
  "notes": [
-  "The three style directions are now choices in Settings, next to Blue and Navy: Brief (ink and serif), Console (dark instrument panel, mono figures, lime accent) and Light (paper white, ink text, blue accent).",
-  "They change type, colour, surfaces, spacing and the way icons sit. No screen's structure changes, so nothing moves or goes missing.",
-  "Blue stays the default. The choice is kept on the device, and it also applies to the loading screen, the PIN gate and the cannot-open panel."
+  "No white edge under the loading screen: the theme colour is on the page itself and the loading screen is pinned to all four edges instead of a viewport height.",
+  "The loading screen now shows the version next to the percentage, so a screenshot always says which build it is.",
+  "A font that never finishes loading can no longer hold the loading screen: after two seconds the number moves on and the app paints.",
+  "Brief and Console now have their own Home and Points: Brief is an editorial page with a serif headline, a rule, the week strip and a numbered list; Console is an instrument panel with metric boxes, sector completion bars and a queue. Same data, same taps."
  ]
 }
