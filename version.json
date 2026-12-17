@@ -1,11 +1,9 @@
 {
- "version": "33.9.1",
- "build": "33.9.1",
+ "version": "33.9.2",
+ "build": "33.9.2",
  "file": "index.html",
  "notes": [
-  "Fixed a fault I introduced in 33.9.0: the sign-in wait was called by a name that does not exist, so every attempt failed immediately and said \"No connection\" even on a working connection. The wait now runs, for 25 seconds, and retries once on a timeout or a network error.",
-  "When it fails, the gate prints what actually happened under the friendly line: timeout, network error, or an HTTP status with the server's own message.",
-  "A theme he picks now survives closing and reopening the app. Brief, Console and Paper were being reset to blue on launch by an older call that only knew four colours.",
-  "Paper, the light printed direction: Home, Points, Members, Sessions, Tasks, To-do, Board, Leadership and Settings each have their own layout - mastheads, hairline gold rules, ruled tables and faces instead of cards."
+  "Removed the bar at the top that said the app was the copy that came inside the APK. It never appears again, in any state.",
+  "The Update button in Settings now appears only when there really is a newer version. With no update it shows plain text - 'You are on v33.9.2 - this is the newest version' - and no button. When there is one, the row reads 'Update app / a newer version is ready' and the button opens the live page."
  ]
 }
