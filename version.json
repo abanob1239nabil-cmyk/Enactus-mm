@@ -1,11 +1,9 @@
 {
- "version": "33.8.0",
- "build": "33.8.0",
+ "version": "33.8.1",
+ "build": "33.8.1",
  "file": "index.html",
  "notes": [
-  "A third direction, Paper: white paper, ink text, hairline gold rules and wide margins. No cards, no gradients, no glass, and no colour beyond the brand blue and the logo gold.",
-  "People carry the Paper home: a row of portraits with their points leads the page, then the season figures as a printed table, then the work and the diary as ruled lists.",
-  "Paper points is a printed table: the three leaders as portraits with rank numerals, everyone else as ruled rows with tabular figures.",
-  "Fixed: a theme you picked now survives closing and reopening the app. Brief, Console and Paper were being reset to blue on launch."
+  "Paper points no longer contradicts itself: the header names the session and says it is that session's best (Media 1 - Kickoff, best in that session: Abanob Nabil, 5 pts), and a line under it says every figure in the table below is the season total.",
+  "Brief points uses the same wording: the session best and the season total are no longer printed side by side without saying which is which."
  ]
 }
