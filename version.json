@@ -1,12 +1,11 @@
 {
- "version": "33.7.3",
- "build": "33.7.3",
+ "version": "33.8.0",
+ "build": "33.8.0",
  "file": "index.html",
  "notes": [
-  "Brief and Console were quietly falling back to the shared home screen; they now show their own layout every time.",
-  "Nothing leaves white behind: the theme colour is on the page itself, and the tab bar keeps its own background into the phone gesture area instead of leaving a gap.",
-  "Console is back on the team colours: the accent is the same gold as the logo, the ground is a neutral dark and the second colour is the brand blue. No lime anywhere.",
-  "The week strip on Brief appears only when the week holds something: a session is a gold dot, deadlines are a count, an empty day is a dash.",
-  "The Quick access Points row showed code instead of a label and did not open Points; it now reads Points and opens the leaderboard."
+  "A third direction, Paper: white paper, ink text, hairline gold rules and wide margins. No cards, no gradients, no glass, and no colour beyond the brand blue and the logo gold.",
+  "People carry the Paper home: a row of portraits with their points leads the page, then the season figures as a printed table, then the work and the diary as ruled lists.",
+  "Paper points is a printed table: the three leaders as portraits with rank numerals, everyone else as ruled rows with tabular figures.",
+  "Fixed: a theme you picked now survives closing and reopening the app. Brief, Console and Paper were being reset to blue on launch."
  ]
 }
