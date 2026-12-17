@@ -1,11 +1,10 @@
 {
- "version": "33.7.1",
- "build": "33.7.1",
+ "version": "33.7.2",
+ "build": "33.7.2",
  "file": "index.html",
  "notes": [
-  "No white edge under the loading screen: the theme colour is on the page itself and the loading screen is pinned to all four edges instead of a viewport height.",
-  "The loading screen now shows the version next to the percentage, so a screenshot always says which build it is.",
-  "A font that never finishes loading can no longer hold the loading screen: after two seconds the number moves on and the app paints.",
-  "Brief and Console now have their own Home and Points: Brief is an editorial page with a serif headline, a rule, the week strip and a numbered list; Console is an instrument panel with metric boxes, sector completion bars and a queue. Same data, same taps."
+  "The loading screen can no longer be held by anything: a plain three second timer takes it down, and the first render takes it down sooner if that comes first. The percentage and the step name are decoration and are not connected to the app starting.",
+  "The loading screen names the step it is on: loading, state, fonts, paint. A screenshot now says where it stopped.",
+  "Every step is timestamped on the device, and the last six are shown on the cannot-open panel."
  ]
 }
