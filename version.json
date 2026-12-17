@@ -1,12 +1,8 @@
 {
- "version": "33.2.6",
- "build": "33.2.6",
+ "version": "33.5.0",
+ "build": "33.5.0",
  "file": "index.html",
  "notes": [
-  "The sector card is still the summary. Tapping it opens the whole sector: the heads first, one box each with photo, name, role and a WhatsApp button beside the photo that opens a chat with that head (a head with no number on file gets no button), then everything that happened in the sector - the numbers once, the sessions with attendance, the tasks with who did them and who is still on them, the decisions, the needs, and the full trail of what was done and by whom. A back control returns to the Leadership page, and the Open sector button still opens the sector page.",
-  "Adding a task from a sector card is now for the High Board only: admin, president and vice president.",
-  "The long gate line is gone. It reads High Board everywhere.",
-  "Home is calmer: one progress line, a Quick access list that opens its destination on tap, and the tasks due soon. The four KPI boxes, the top five and the charts are off the home page.",
-  "The Members page header is one row: title, count and the actions. The lone count card and the photo hint line are gone."
+  "Home is rebuilt around what a leader needs to see, in order: the hero line now says when the next session is, then Needs you today (open tasks due this week with how many have finished and how late), Last session with who came and the percentage, Next session with date, place and how many of its tasks are done, Watch list of members with two or more absences, and a trimmed Quick access."
  ]
 }
