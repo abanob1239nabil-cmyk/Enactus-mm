@@ -2058,7 +2058,7 @@ function normState(){
 function wipeLocalTeam(){
   LOCAL_WIPED=true;
   try{localStorage.removeItem(DB);}catch(e){}
-  try{localStorage.removeItem('mnchub_stamp');}catch(e){}
+  try{['mnchub_stamp','mnc_base','mnc_dirty','mnc_srv'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
   try{localStorage.removeItem('mnc_me');}catch(e){}
   try{localStorage.removeItem('mnchub_photos');}catch(e){}
   try{NKV.set('db','');}catch(e){}
@@ -2364,8 +2364,8 @@ Object.assign(window.__appHack=window.__appHack||{},{
 const GATE={mode:'pin',pin:'',code:'',msg:'',busy:false,reg:{step:0,code:'',pin:'',name:''},names:null};
 /* 33.9.0: how long the gate waits for the server before it hands the screen back */
 var GATE_WAIT=25000;
-Object.assign(T.en,{gNeedName:'Write your name first',gRegBad:'Could not register, try again'});
-Object.assign(T.ar,{gNeedName:'اكتب اسمك الأول',gRegBad:'مقدرناش نسجلك، جرّب تاني'});
+Object.assign(T.en,{gNeedName:'Write your name first',gRegBad:'Could not register, try again',gRegLocked:'Too many tries. Wait 15 minutes, then try again'});
+Object.assign(T.ar,{gNeedName:'اكتب اسمك الأول',gRegBad:'مقدرناش نسجلك، جرّب تاني',gRegLocked:'محاولات كتير. استنى 15 دقيقة وجرّب تاني'});
 Object.assign(T.en,{gSession:'Your session ended. Sign in again with your PIN.'});
 Object.assign(T.ar,{gSession:'الجلسة انتهت. سجّل دخولك تاني بالـ PIN.'});
 Object.assign(T.en,{gOffSub:'The same 4 digits. Checked on this phone, then the app opens offline.',gOffFirst:'Open the app once with your PIN while you have internet. After that you can get in offline.'});
@@ -5427,6 +5427,13 @@ Object.assign(App,{
        no message, and every tap ignored because busy stayed true. The gate now gives
        up on its own and hands the screen back. */
     let r;try{ r=await this.gateTry(function(){return Cloud.register(nm,pin);},GATE_WAIT); }catch(e){ r={err:'net',why:{kind:'throw',detail:String(e&&e.message||e)}}; }finally{ GATE.busy=false; }
+    if(r&&r.err==='pending'){
+      /* registered; the admin still has to approve. Next open goes to the PIN screen. */
+      try{localStorage.setItem('mnc_reg','1');localStorage.setItem('mnc_login_name',nm);}catch(e){}
+      GATE.nm=nm;GATE.reg={step:0,code:'',pin:'',name:''};GATE.msg='';GATE.detail='';
+      GATE.mode='pending';gateRender();return;
+    }
+    if(r&&r.err==='locked'){GATE.reg.pin='';gateMsg('gRegLocked');return;}
     if(r&&r.err){GATE.reg.pin='';gateMsg(r.err==='net'?'gNet':'gRegBad');GATE.detail=gateWhy(r);gateRender();return;}
     try{localStorage.setItem('mnc_reg','1');localStorage.setItem('mnc_pin_off',pinHash(pin));}catch(e){}
     GATE.reg={step:0,code:'',pin:'',name:''};GATE.msg='';
@@ -9064,7 +9071,19 @@ render=function(){_render1193();try{moreTidy2();}catch(e){}};
 /* ===== v11.9.4: safe sync (three-way merge instead of overwrite) ===== */
 const MG={
  n:0,
- eq(a,b){return JSON.stringify(a)===JSON.stringify(b);},
+ _c:new WeakMap(),
+ /* same content = same text, whatever order the keys are in (the server stores them in its own order) */
+ canon(x){
+  if(!x||typeof x!=='object'){const v=JSON.stringify(x);return v===undefined?'null':v;}
+  const hit=this._c.get(x);if(hit!==undefined)return hit;
+  const r=Array.isArray(x)?'['+x.map(v=>this.canon(v)).join(',')+']'
+   :'{'+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+this.canon(x[k])).join(',')+'}';
+  this._c.set(x,r);return r;
+ },
+ eq(a,b){return this.canon(a)===this.canon(b);},
+ /* objects are edited in place between merges, so remembered text is dropped every time */
+ merge(b,l,s){this._c=new WeakMap();this.n=0;const o=this.m(b,l,s);this._c=new WeakMap();return o;},
+ same(a,b){this._c=new WeakMap();const r=this.eq(a,b);this._c=new WeakMap();return r;},
  isO(x){return !!x&&typeof x==='object'&&!Array.isArray(x);},
  hasId(a){return a.every(x=>MG.isO(x)&&x.id!=null);},
  m(b,l,s){
@@ -9095,8 +9114,9 @@ const MG={
     });
     return out;
    }
-   const seen=new Set(),out=[];
-   [...s,...l].forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);out.push(x);}});
+   /* rows without an id: keep what either side added, drop what either side removed */
+   const seen=new Set(),out=[],ck=x=>this.canon(x),bs=new Set(bb.map(ck)),ls=new Set(l.map(ck)),ss=new Set(s.map(ck));
+   [...s,...l].forEach(x=>{const k=ck(x);if(seen.has(k))return;seen.add(k);if(bs.has(k)&&!(ls.has(k)&&ss.has(k)))return;out.push(x);});
    return out;
   }
   this.n++;return l;
@@ -9106,21 +9126,40 @@ function _lsg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function _lss(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
 (function(){
  const _apply=Cloud.applyState.bind(Cloud);
+ function readBase(){try{return JSON.parse(_lsg('mnc_base')||'null');}catch(e){return null;}}
+ function setBase(json,at){_lss('mnc_base',json);_lss('mnc_srv',String(new Date(at||Date.now()).getTime()));}
  Cloud.applyState=function(d){
   const writer=(d.role==='admin'||(d.role==='head'&&posWrites(d.pos)));
-  const srvT=new Date(d.updated_at||Date.now()).getTime();
-  let base=null;try{base=JSON.parse(_lsg('mnc_base')||'null');}catch(e){}
-  let merged=null,conf=0;
-  if(writer&&_lsg('mnc_dirty')==='1'&&base&&S&&d.data&&typeof d.data==='object'&&!MG.eq(S,d.data)){
-   MG.n=0;merged=MG.m(base,S,d.data);conf=MG.n;
+  const hasData=!!(d.data&&typeof d.data==='object');
+  const wiped=LOCAL_WIPED;LOCAL_WIPED=false;
+  const base=readBase();
+  let merged=null,conf=0,unsent=false;
+  /* a phone that was just signed out holds an empty team. That is not "everything was deleted". */
+  if(!wiped&&writer&&hasData&&_lsg('mnc_dirty')==='1'&&base&&S){
+   merged=MG.merge(base,S,d.data);conf=MG.n;unsent=!MG.same(merged,d.data);
   }
-  _apply(merged?Object.assign({},d,{data:merged}):d);
-  if(d.data&&typeof d.data==='object'){_lss('mnc_base',JSON.stringify(d.data));_lss('mnc_srv',String(srvT));}
-  if(merged&&!MG.eq(merged,d.data)){
-   _lss('mnc_dirty','1');
+  const q=this._quiet;this._quiet=true;
+  const srvJson=hasData?JSON.stringify(d.data):'';
+  try{_apply(merged?Object.assign({},d,{data:merged}):d);}finally{this._quiet=q;}
+  if(hasData)setBase(srvJson,d.updated_at);
+  if(unsent){
+   this.markDirty();
    try{toast(L('Synced: merged with changes from other devices'+(conf?' ('+conf+' same-item edits: yours kept)':''),'اتزامن: اتدمج مع تعديلات من أجهزة تانية'+(conf?' ('+conf+' تعديل على نفس العنصر: اتحفظ بتاعك)':'')));}catch(e){}
-  }
+  }else if(hasData){_lss('mnc_dirty',null);}
  };
+ /* bring the server copy into this phone without losing this phone's unsent edits.
+    Compares with the last server copy both sides agreed on, so adds, edits AND deletes survive. */
+ Cloud.adopt=function(d){
+  if(!d||!d.data||typeof d.data!=='object')return false;
+  const srvJson=JSON.stringify(d.data),merged=MG.merge(readBase(),S,d.data),changed=!MG.same(merged,S);
+  if(changed){
+   const q=this._quiet;this._quiet=true;
+   try{S=merged;normState();save();}finally{this._quiet=q;}
+  }
+  setBase(srvJson,d.updated_at);
+  return changed;
+ };
+ Cloud._setBase=setBase;
  
 /* ---------- two devices, one committee: merge instead of overwrite ----------
    every row carries the time it was last touched (at), every attendance cell and
@@ -9198,16 +9237,6 @@ function mergeState(srv,loc){
   return out;
 }
 try{window.mergeState=mergeState;}catch(e){}
-/* merge the server copy into the committee the phone is showing, without
-   replacing the state object (every data key is a getter on that committee). */
-function mergeIntoLocal(srv){
-  var local={};
-  try{DATA_KEYS.forEach(function(k){local[k]=S[k];});}catch(e){return false;}
-  var m=mergeState(srv||{},local);
-  try{DATA_KEYS.forEach(function(k){if(m[k]!==undefined)S[k]=m[k];});}catch(e){return false;}
-  return true;
-}
-try{window.mergeIntoLocal=mergeIntoLocal;}catch(e){}
 Cloud.pull=async function(first){
   if(!this.token())return;
   const r=await this.rpc('mnc_state',{tok:this.token()});
@@ -9217,12 +9246,12 @@ Cloud.pull=async function(first){
      here would erase them before the push ever sends them. */
   if(this.dirty){
     /* unsent work stays, and whatever another device pushed is merged into it */
-    if(d.data&&typeof d.data==='object'){
-      try{if(mergeIntoLocal(d.data)){save();if(typeof render==='function')render();}}catch(e){}
-    }
+    /* a slow answer can be older than what this phone already merged */
+    if(this._pushing||rt<(+_lsg('mnc_srv')||0))return;
+    if(this.adopt(d)&&typeof render==='function')render();
     this.status='unsent';return;
   }
-  if(rt>(+_lsg('mnc_srv')||0)+500){this.applyState(d);if(typeof render==='function')render();}
+  if(rt>(+_lsg('mnc_srv')||0)){this.applyState(d);if(typeof render==='function')render();}
   if(this.status!=='ok')this.status='ok';
  };
  Cloud.push=async function(){
@@ -9234,23 +9263,30 @@ Cloud.pull=async function(first){
   var _sigNow=this.sigOf(S);
   if(!this.dirty&&this._lastSig&&this._lastSig===_sigNow)return;
   this._pushing=true;
+  let again=0;
   try{
-   const st=await this.rpc('mnc_state',{tok});
-   if(st.error||!st.data||!st.data.ok){this.dirty=true;this.status='error';this.lastErr=(st&&st.error)||'err';return;}
-   if(st.data&&typeof st.data==='object'&&st.data.data){
-     /* merge quietly: the merge must not look like a local edit and re-arm the push */
-     try{this._quiet=true;if(mergeIntoLocal(st.data.data)){save();if(typeof render==='function')render();}}catch(e){}finally{this._quiet=false;}
-   }
-   const r=await this.rpc('mnc_push',{tok,data:S});
-   if(r.error||!r.data||!r.data.ok){this.dirty=true;this.status='error';this.lastErr=(r&&r.error)||'err';}
-   else{
-    this._lastSig=this.sigOf(S);
-    this.lastSync=Date.now();this.lastOk=Date.now();this.status='ok';this.dirty=false;this.pending=0;this.lastErr='';
-    _lss('mnc_dirty',null);_lss('mnc_base',JSON.stringify(S));_lss('mnc_srv',String(new Date(r.data.updated_at||Date.now()).getTime()));
-    _lss('mnchub_stamp',String(Date.now()));
+   /* read, merge, save. The save names the server copy it was merged with; if somebody
+      saved in between, the server answers "stale" and nothing is overwritten. */
+   for(let i=0;;i++){
+    const st=await this.rpc('mnc_state',{tok});
+    if(st.error||!st.data||!st.data.ok){this.dirty=true;this.status='error';this.lastErr=(st&&st.error)||'err';return;}
+    if(this.adopt(st.data)&&typeof render==='function')render();
+    const snap=JSON.stringify(S);
+    const r=await this.rpc('mnc_push',{tok,data:Object.assign(JSON.parse(snap),{__base:st.data.updated_at})});
+    if(!r.error&&r.data&&r.data.err==='stale'){
+     if(i<4){await new Promise(f=>setTimeout(f,100+Math.random()*400));continue;}
+     this.dirty=true;this.status='unsent';again=5000;break;
+    }
+    if(r.error||!r.data||!r.data.ok){this.dirty=true;this.status='error';this.lastErr=(r&&r.error)||(r.data&&r.data.err)||'err';break;}
+    this.lastSync=Date.now();this.lastOk=Date.now();this.status='ok';this.lastErr='';
+    this._setBase(snap,r.data.updated_at);_lss('mnchub_stamp',String(Date.now()));
+    /* something edited while the save was travelling is still unsent */
+    if(JSON.stringify(S)!==snap){this.dirty=true;again=300;}
+    else{this._lastSig=this.sigOf(S);this.dirty=false;this.pending=0;_lss('mnc_dirty',null);}
+    break;
    }
   }catch(e){this.dirty=true;this.status='error';}
-  finally{this._pushing=false;updSyncPill();}
+  finally{this._pushing=false;updSyncPill();if(again){clearTimeout(this._t2);this._t2=setTimeout(()=>this.push(),again);}}
  };
  const _mk=Cloud.markDirty.bind(Cloud);
  Cloud.markDirty=function(){if(canPush())_lss('mnc_dirty','1');_mk();};
