@@ -1,8 +1,10 @@
 {
- "version": "34.0.5",
- "build": "34.0.5",
+ "version": "34.0.6",
+ "build": "34.0.6",
  "file": "index.html",
  "notes": [
+  "The tasks page is called My Tasks.",
+  "On Leadership, every sector shows each person with their sessions done against a target you can set per person, and the tasks you handed to that head with how far they moved.",
   "The PIN is asked once each time you open the app. The second prompt right after login is gone, and closing the app and opening it again asks for the PIN again - once.",
   "On a phone that already knows who you are, the PIN screen is just the logo, the four dots and the keypad - no name box.",
   "The app no longer asks you to sign up again on a phone you have used. Any trace of earlier use - your team data, a remembered member, a session, or simply having opened the app before - takes you to the PIN screen.",
