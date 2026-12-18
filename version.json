@@ -1,8 +1,10 @@
 {
- "version": "34.0.11",
- "build": "34.0.11",
+ "version": "34.0.12",
+ "build": "34.0.12",
  "file": "index.html",
  "notes": [
+  "No page scrolls sideways any more. A long room name used to push the chat page wider than the phone and cut off the left side; the title now fits its card.",
+  "The shell itself now refuses to scroll sideways, so one wide element cannot shift a page again.",
   "Edit on Home lets you change your own home page: add any card the app has, remove one, and drag a card by its handle to move it. It is saved on this phone and comes back after you close the app.",
   "Nothing changes for anyone who never opens Edit.",
   "Bento is in Settings under Theme and colours, next to the other styles.",
@@ -26,6 +28,6 @@
   "The home from 34.0.1 is unchanged: the season strip, the four tiles, the next-session line.",
   "The back button, the PIN screen and the sign-up screen are otherwise unchanged."
  ],
- "md5": "2db16187d3c3c059cfc33343c36f26e0",
- "size": 3782812
+ "md5": "8eba627307888ae38b0c7cc4600de37e",
+ "size": 3783574
 }
