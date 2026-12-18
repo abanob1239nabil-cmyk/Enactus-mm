@@ -1,11 +1,12 @@
 {
- "version": "34.0.0",
- "build": "34.0.0",
+ "version": "34.0.1",
+ "build": "34.0.1",
  "file": "index.html",
  "notes": [
-  "A new look, light or dark, that is easier to read.",
-  "Home now shows what you need first: your own tasks and season if you are a member, what is waiting for you if you are a head.",
-  "Attendance and grading are one tap per person.",
-  "Every page is in the new Menu, with a search."
+  "A new home, and only that: where the season has reached, and four tiles - what is waiting to be graded, what has been assigned to you, what is still open, and how many people are on the team.",
+  "All four tiles look the same; the only gold on the screen is the season bar. The grading tile opens the first ungraded submission and walks the queue, A, B or C at a tap.",
+  "A sector head sees his own sector's numbers; the president, the vice president and the admin see the whole team.",
+  "One line at the bottom says when the next session is. Nothing else is on the home.",
+  "The back button, the PIN screen and the sign-up screen are unchanged."
  ]
 }
