@@ -1,8 +1,10 @@
 {
- "version": "34.0.10",
- "build": "34.0.10",
+ "version": "34.0.11",
+ "build": "34.0.11",
  "file": "index.html",
  "notes": [
+  "Edit on Home lets you change your own home page: add any card the app has, remove one, and drag a card by its handle to move it. It is saved on this phone and comes back after you close the app.",
+  "Nothing changes for anyone who never opens Edit.",
   "Bento is in Settings under Theme and colours, next to the other styles.",
   "On Bento the home is a different layout: the season card on top, one wide correction card, two cards under it and a members card, on a flat dark page with the colour in the cards.",
   "The gate now shows a spinner while it waits, and gives up after 8 seconds instead of 50.",
@@ -24,6 +26,6 @@
   "The home from 34.0.1 is unchanged: the season strip, the four tiles, the next-session line.",
   "The back button, the PIN screen and the sign-up screen are otherwise unchanged."
  ],
- "md5": "589d96e60035738155535f61ac228d9a",
- "size": 3771541
+ "md5": "2db16187d3c3c059cfc33343c36f26e0",
+ "size": 3782812
 }
