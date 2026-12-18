@@ -1,8 +1,9 @@
 {
- "version": "34.0.2",
- "build": "34.0.2",
+ "version": "34.0.3",
+ "build": "34.0.3",
  "file": "index.html",
  "notes": [
+  "On a phone that already knows who you are, the PIN screen is just the logo, the four dots and the keypad - no name box.",
   "The app no longer asks you to sign up again on a phone you have used. Any trace of earlier use - your team data, a remembered member, a session, or simply having opened the app before - takes you to the PIN screen.",
   "If the PIN screen ever appears on a phone with no account on it, it now has a Sign up link at the bottom.",
   "The home has more depth: the season strip sits on its own tinted surface, the four tiles are lifted off the page, and the small grey lines read quieter than the numbers.",
