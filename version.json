@@ -1,14 +1,15 @@
 {
- "version": "34.0.16",
- "build": "34.0.16",
+ "version": "34.0.17",
+ "build": "34.0.17",
  "date": "2026-12-19",
- "md5": "19befaa0a44fc4ec4d5acf8014b88788",
- "size": 3796055,
+ "md5": "73fa2a5a91fb7e7bc3c5171111b42d14",
+ "size": 3804404,
  "file": "index.html",
  "notes": [
-  "One blue: #3173B0 in light and in dark. The accent, links, active tab, pills, bars, header bar and icon plates all use that one hex now.",
-  "Dark mode no longer lightens the blue (it was #93c5f3 for accents and #244b73 for the header). Nothing lightens, dims, overlays or changes its opacity in dark.",
-  "Where the blue needed help on a dark background, the surface around it changed, not the blue.",
-  "Everything else is unchanged from 34.0.15."
+  "Data sheet: one page, one row per member, one column per fact. Reachable from the menu (Tools) and from a row on the home page.",
+  "Columns read numbers first: name, sessions, attendance %, tasks, on time, late, quality A/B/C, bonus, points. Sector is a column only when the scope is all sectors, and it sits last.",
+  "Sortable by any column, search by name, sticky header row, zebra rows, numbers aligned, the table scrolls sideways inside its own box and the page never does.",
+  "Export CSV at the bottom: same columns and rows as the table, named by sector and date, opens in Excel.",
+  "One blue in light and dark, the pinned chat room strip, and the chat room/delete fixes are unchanged."
  ]
 }

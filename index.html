@@ -223,7 +223,7 @@ input,textarea{unicode-bidi:plaintext}
   };
   trace('script');
   setTimeout(function(){try{window.HIDESPLASH('timer');}catch(e){}},3000);
-  window.BGCP=function(off){try{window.BGSTEP('loading');window.BGPROG(Math.min(88,off/03796055*88));}catch(e){}};
+  window.BGCP=function(off){try{window.BGSTEP('loading');window.BGPROG(Math.min(88,off/03804404*88));}catch(e){}};
 
   function splashUp(){
     var sp=document.getElementById('splash');
@@ -2849,7 +2849,7 @@ const App={
    try{if(tab==='members')App._team='members';else if(tab==='points')App._team='points';}catch(e){}
    /* 34.0.15: opening Chat no longer collapses the whole-team scope into the person's own
       committee - that is what put the admin in the HR room. Chat reads "all" as the team room. */
-   try{if(curComm()==='all'&&tab!=='team'&&tab!=='chat'){jset(LS_VIEW,homeComm());}}catch(e){}
+   try{if(curComm()==='all'&&tab!=='team'&&tab!=='chat'&&tab!=='sheet'){jset(LS_VIEW,homeComm());}}catch(e){}
    const s2=sel||null,changed=(this.tab!==tab||this.sel!==s2);
    if(changed){
      if(!this._nopush){this._stack.push([this.tab,this.sel]);if(this._stack.length>40)this._stack.shift();}
@@ -5851,6 +5851,7 @@ function render(){
   else if(App.tab==='designs')html=vDesigns();
   else if(App.tab==='project')html=vProject(App.sel);
   else if(App.tab==='chat')html=vChat();
+  else if(App.tab==='sheet')html=vDataSheet();
   else if(App.tab==='todo')html=vTodo();
   const _sy=(window.scrollY||document.documentElement.scrollTop||0);
   const _view=document.getElementById('view');
@@ -12057,7 +12058,7 @@ App.setAbsReason=function(mid,sid,txt){
   if(txt)S.excuse[mid][sid]=txt;else delete S.excuse[mid][sid];
   save();closeModal();render();
 };
-</script><script>try{BGCP(03110429)}catch(e){}</script>
+</script><script>try{BGCP(03110491)}catch(e){}</script>
 <script>
 /* ============================================================
    v27.2 - deadline with a time, and a test notification
@@ -12948,7 +12949,7 @@ App.setAbsReason=function(mid,sid,txt){
     return r;
   };
 })();
-</script><script>try{BGCP(03167931)}catch(e){}</script>
+</script><script>try{BGCP(03167993)}catch(e){}</script>
 
 <script>
 /* ============================================================
@@ -13442,7 +13443,7 @@ function vSessionDay(sid){
   }).join('');
   return head+rqc+seg+blocks;
 }
-</script><script>try{BGCP(03197804)}catch(e){}</script>
+</script><script>try{BGCP(03197866)}catch(e){}</script>
 <script>
 /* ===================== v30.0.0: session rating ===================== */
 (function(){
@@ -13741,7 +13742,7 @@ vProfile=function(mid){
   return html+card;
 };
 })();
-</script><script>try{BGCP(03219477)}catch(e){}</script>
+</script><script>try{BGCP(03219539)}catch(e){}</script>
 
 <script>
 /* ============================================================
@@ -14164,7 +14165,7 @@ vMembers=function(){
     App._cm=ym(dt);App._cd=null;render();
   };
 })();
-</script><script>try{BGCP(03245939)}catch(e){}</script>
+</script><script>try{BGCP(03246001)}catch(e){}</script>
 <script>
 /* ===================== v30.47.0: campaign board ===================== */
 (function(){
@@ -14652,7 +14653,7 @@ vMore=function(){
   var _slot='<div id="dzslot"></div>';
   return _leadMoreW(h);
 };
-</script><script>try{BGCP(03285124)}catch(e){}</script>
+</script><script>try{BGCP(03285186)}catch(e){}</script>
 <script>
 /* ---- v30.52.7 - card library: one-tap entry + thumbnail grid ---- */
 (function(){
@@ -16351,7 +16352,7 @@ window.DZP=CARDS;
 
 
 
-</script><script>try{BGCP(03361184)}catch(e){}</script>
+</script><script>try{BGCP(03361246)}catch(e){}</script>
 <style id="leadcss">
 .leadpg{padding:2px 0 26px}
 .lhd{margin:0 0 12px}
@@ -16843,7 +16844,7 @@ html[data-col="blue"] .cmsg.mine .cinner{background:#0D2740;border-color:rgba(25
   }catch(e){}
 })();
 
-</script><script>try{BGCP(03391701)}catch(e){}</script>
+</script><script>try{BGCP(03391763)}catch(e){}</script>
 <style id="thx-css">
 /* ============================================================
    v30.60 — one theme engine
@@ -20233,6 +20234,7 @@ function _more327(){
    +_srow('cal',L('Content calendar','تقويم المحتوى'),'',"App.go('content')")
    +_srow('cal',L('My week','أسبوعي'),'',"App.go('week')")
    +_srow('doc',L('To-Do','تو-دو'),'',"App.go('todo')")
+   +_srow('sheet',L('Data sheet','ورقة البيانات'),'',"App.go('sheet')")
    +_srow('star',L('Card designs','تصميمات الكروت'),'',"App.go('designs')")
    +_srow('users',L('Recruitment','الترشيح'),'',"App.go('cand')")
    +_srow('sheet',L('Asset bank','بنك الأصول'),'',"App.go('assets')")
@@ -21934,7 +21936,7 @@ window.vAll=function(){
  +(q?(hit.length?list(hit.slice(0,40)):empty('No one found','Check the spelling, or try a first name.')):
  list(COMMS.map(function(c){var s=commStats(c.k);return row({lead:'<span class="u-num" style="font-size:13px">'+esc(commShort(c.k))+'</span>',n:commName(c.k),s:P(s.members,'member')+', '+P(s.sessions,'session'),t:s.att==null?'':s.att+'%',go:"App.setComm('"+jsq(c.k)+"')"});}))
  +'<p class="u-note">Percentages show average attendance.</p>'
- +h2('Run the team')+list([].concat(isLead()?[row({lead:icon('chart'),n:'Leadership overview',s:'Targets and progress for every committee',go:A('lead')})]:[],[row({lead:icon('doc'),n:'Agenda',s:'Work assigned to the heads',go:A('agenda')})]).concat(isAdmin()?[row({lead:icon('key'),n:'Admin',s:'Approve sign-ups and manage access',go:A('admin')})]:[])));
+ +h2('Run the team')+list([].concat(isLead()?[row({lead:icon('chart'),n:'Leadership overview',s:'Targets and progress for every committee',go:A('lead')})]:[],[row({lead:icon('sheet'),n:'Data sheet',s:'Every member, every number, one page',go:A('sheet')}),row({lead:icon('doc'),n:'Agenda',s:'Work assigned to the heads',go:A('agenda')})]).concat(isAdmin()?[row({lead:icon('key'),n:'Admin',s:'Approve sign-ups and manage access',go:A('admin')})]:[])));
 };
 
 /* ---------- sessions and attendance ---------- */
@@ -22299,6 +22301,148 @@ html[data-th="sys"] .sys-list.chatpin{background:var(--bg);padding-bottom:4px;bo
   document.addEventListener('scroll',function(){try{tick();}catch(e){}},true);
   window.addEventListener('resize',function(){try{reset();}catch(e){}});
   setTimeout(reset,700);
+})();
+</script>
+<style id="ds-css">
+/* 34.0.17 - the data sheet: a real table, not cards */
+.dswrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.dsscroll{overflow-x:auto;overflow-y:auto;max-height:62vh;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+table.ds{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.ds th,table.ds td{padding:7px 9px;white-space:nowrap;text-align:end;border-bottom:1px solid var(--line)}
+table.ds th{unicode-bidi:plaintext}
+table.ds th:first-child,table.ds td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--surface);z-index:2}
+table.ds thead th{position:sticky;top:0;background:var(--surface2);color:var(--mut);font-weight:800;font-size:11px;letter-spacing:.02em;z-index:3;cursor:pointer;user-select:none}
+table.ds thead th:first-child{z-index:4}
+table.ds tbody tr:nth-child(even) td{background:var(--surface2)}
+table.ds tbody tr:nth-child(even) td:first-child{background:var(--surface2)}
+table.ds tbody tr:last-child td{border-bottom:0}
+table.ds th .ar{font-size:9px;opacity:.75;margin-inline-start:3px}
+.dsbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.dsbar input{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--txt);font:inherit;font-size:13px}
+.dsfoot{display:flex;gap:8px;align-items:center;margin:10px 0 4px}
+</style>
+<script id="ds-js">
+/* 34.0.17 - Data sheet: one row per member, one column per fact, with a CSV export. */
+(function(){
+  var DS={sort:'name',dir:1,q:''};
+  function commLabel(k){try{return commName(k);}catch(e){return k||'';}}
+  function scope(){try{return curComm();}catch(e){return 'mm';}}
+  function rows(){
+    var sc=scope(), totS=(S.sessions||[]).length, totT=(S.tasks||[]).length;
+    return (S.members||[]).filter(function(m){
+      if(sc==='all')return true;
+      return String(m.comm||'')===String(sc);
+    }).map(function(m){
+      var sess=0,onTime=0,late=0,qA=0,qB=0,qC=0,bonus=0,done=0;
+      (S.sessions||[]).forEach(function(x){var v=attOf(m.id,x.id);if(v==='present'||v==='late')sess++;});
+      (S.tasks||[]).forEach(function(tk){
+        var sub=subOf(m.id,tk.id);if(!sub)return;
+        if(sub.status==='done'){done++;if(sub.time==='after')late++;else onTime++;if(sub.quality==='A')qA++;else if(sub.quality==='B')qB++;else if(sub.quality==='C')qC++;}
+        bonus+=(+sub.bonus||0);
+      });
+      var p={total:0};try{p=ptsOf(m.id);}catch(e){}
+      return {id:m.id,name:m.name||'',comm:commLabel(m.comm||''),sess:sess,sessTot:totS,
+              att:totS?Math.round(100*sess/totS):0,tasks:done,tasksTot:totT,onTime:onTime,late:late,
+              qA:qA,qB:qB,qC:qC,bonus:bonus,pts:(p&&p.total)||0};
+    });
+  }
+  /* 34.0.17: the numbers come first so the first screen shows what he actually reads.
+     Sector is only a column when he is looking at every sector, and then it sits at the end. */
+  var COLS=[
+    {k:'name',t:function(){return L('Name','الاسم');},s:'s'},
+    {k:'sess',t:function(){return L('Sessions','سيشنز');},s:'n',sub:'sessTot'},
+    {k:'att',t:function(){return L('Attendance %','نسبة الحضور');},s:'n',pct:1},
+    {k:'tasks',t:function(){return L('Tasks','مهام');},s:'n',sub:'tasksTot'},
+    {k:'onTime',t:function(){return L('On time','في الوقت');},s:'n'},
+    {k:'late',t:function(){return L('Late','متأخر');},s:'n'},
+    {k:'qA',t:function(){return 'A';},s:'n'},
+    {k:'qB',t:function(){return 'B';},s:'n'},
+    {k:'qC',t:function(){return 'C';},s:'n'},
+    {k:'bonus',t:function(){return L('Bonus','بونص');},s:'n'},
+    {k:'pts',t:function(){return L('Points','نقط');},s:'n'}
+  ];
+  function cols(){
+    var c=COLS.slice();
+    if(scope()==='all')c.push({k:'comm',t:function(){return L('Sector','القطاع');},s:'s'});
+    return c;
+  }
+  function filtered(){
+    var r=rows(),q=(DS.q||'').trim().toLowerCase();
+    if(q)r=r.filter(function(x){return (x.name||'').toLowerCase().indexOf(q)>=0||(x.comm||'').toLowerCase().indexOf(q)>=0;});
+    var c=DS.sort;
+    r.sort(function(a,b){
+      var av=a[c],bv=b[c];
+      if(typeof av==='string'||typeof bv==='string')return String(av).localeCompare(String(bv),undefined,{numeric:true})*DS.dir;
+      return ((av||0)-(bv||0))*DS.dir;
+    });
+    return r;
+  }
+  /* 34.0.17: numbers stay left-to-right inside an RTL page, so "5 / 7" never reads "7 / 5" */
+  function num(v){return '<span dir="ltr">'+v+'</span>';}
+  function val(x,col){
+    if(col.k==='sess')return x.sess+' / '+x.sessTot;
+    if(col.k==='tasks')return x.tasks+' / '+x.tasksTot;
+    if(col.pct)return x.att+'%';
+    if(col.k==='name')return x.name;
+    return String(x[col.k]);
+  }
+  function cellHtml(x,col){
+    var v=val(x,col);
+    if(col.k==='name')return esc(v);
+    if(col.s==='n')return num(v);
+    return v;
+  }
+  function bodyHtml(){
+    var r=filtered();
+    var C=cols();
+    if(!r.length)return '<tr><td colspan="'+C.length+'" style="text-align:center;color:var(--mut);padding:18px">'+L('No members match.','مفيش أعضاء مطابقين.')+'</td></tr>';
+    return r.map(function(x){
+      return '<tr>'+C.map(function(col){return '<td>'+cellHtml(x,col)+'</td>';}).join('')+'</tr>';
+    }).join('');
+  }
+  window.DS=DS;
+  DS.setSort=function(k){
+    if(DS.sort===k)DS.dir=-DS.dir;else{DS.sort=k;DS.dir=1;}
+    var tb=document.getElementById('dsbody');if(tb)tb.innerHTML=bodyHtml();
+    var hs=document.querySelectorAll('#dstable thead th');
+    for(var i=0;i<hs.length;i++){var a=hs[i].querySelector('.ar');if(a)a.textContent=(hs[i].getAttribute('data-k')===DS.sort?(DS.dir>0?'▲':'▼'):'');}
+  };
+  DS.setQ=function(v){DS.q=v;var tb=document.getElementById('dsbody');if(tb)tb.innerHTML=bodyHtml();};
+  DS.csvText=function(){
+    var C=cols();
+    var head=C.map(function(c){return c.t();});
+    var lines=[head.join(',')];
+    filtered().forEach(function(x){
+      lines.push(C.map(function(c){
+        var v=val(x,c);
+        return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+      }).join(','));
+    });
+    return lines.join('\n');
+  };
+  DS.download=function(){
+    try{
+      var sc=scope(), nm=(sc==='all'?'all-sectors':sc);
+      var blob=new Blob(['\ufeff'+DS.csvText()],{type:'text/csv;charset=utf-8'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download='data-sheet-'+nm+'-'+new Date().toISOString().slice(0,10)+'.csv';
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+      toast(L('Data sheet saved','ورقة البيانات اتحفظت'));
+    }catch(e){toast(L('Could not save the file','الملف ماحصلش'));;}
+  };
+  window.vDataSheet=function(){
+    var sc=scope();
+    var head='<div class="hdr-row"><div class="ttl">'+L('Data sheet','ورقة البيانات')+'</div>'+
+      '<span class="chip c-blue">'+esc(sc==='all'?L('All sectors','كل القطاعات'):commLabel(sc))+'</span></div>';
+    var bar='<div class="dsbar"><input id="dsq" placeholder="'+L('Search a name','دوّر على اسم')+'" value="'+esc(DS.q)+'" oninput="DS.setQ(this.value)"></div>';
+    var ths=cols().map(function(c){
+      return '<th data-k="'+c.k+'" onclick="DS.setSort(\''+c.k+'\')">'+c.t()+'<span class="ar">'+(DS.sort===c.k?(DS.dir>0?'▲':'▼'):'')+'</span></th>';
+    }).join('');
+    var table='<div class="dswrap"><div class="dsscroll"><table class="ds" id="dstable"><thead><tr>'+ths+'</tr></thead><tbody id="dsbody">'+bodyHtml()+'</tbody></table></div></div>';
+    var foot='<div class="dsfoot"><button class="btn" style="flex:1" onclick="DS.download()">'+ic('doc','ic-s')+' '+L('Export CSV','نزّل CSV')+'</button></div>'+
+      '<div class="sm" style="color:var(--mut);margin-bottom:18px">'+L('One row per member. The file has the same columns as this table.','صف لكل عضو. الملف فيه نفس الأعمدة اللي في الجدول.')+'</div>';
+    return head+bar+table+foot;
+  };
 })();
 </script>
 </body>
