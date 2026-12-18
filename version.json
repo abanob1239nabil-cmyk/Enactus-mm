@@ -1,8 +1,9 @@
 {
- "version": "34.0.6",
- "build": "34.0.6",
+ "version": "34.0.7",
+ "build": "34.0.7",
  "file": "index.html",
  "notes": [
+  "Leadership is for management only: the admin, the president and the vice. Heads no longer see it in the menu and cannot open it.",
   "The tasks page is called My Tasks.",
   "On Leadership, every sector shows each person with their sessions done against a target you can set per person, and the tasks you handed to that head with how far they moved.",
   "The PIN is asked once each time you open the app. The second prompt right after login is gone, and closing the app and opening it again asks for the PIN again - once.",
