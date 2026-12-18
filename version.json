@@ -1,14 +1,14 @@
 {
- "version": "34.0.14",
- "build": "34.0.14",
+ "version": "34.0.15",
+ "build": "34.0.15",
  "date": "2026-12-19",
- "md5": "ba3b4edbd2ebbc9463efce5c016e8768",
- "size": 3794415,
+ "md5": "1548f5fdeb96490e4f66a224a5a10b69",
+ "size": 3795580,
  "file": "index.html",
  "notes": [
-  "The room strip in Chat now stays pinned at the top while the messages scroll - switching rooms never means scrolling back up.",
-  "One picker, the same one as before: the strip is held in place, not duplicated.",
-  "The pin holds on mobile and desktop, light and dark, in every style, RTL included.",
-  "Message bodies, names, times, the day labels and the composer placeholder were added to the bidi sweep, so English text in an RTL page reads in the right order."
+  "Chat opens on the team room for admin, President and Vice. Opening Chat no longer collapses the whole-team scope into the person's own committee.",
+  "A head still opens on his own sector.",
+  "Delete on a message now only appears where it will actually delete: your own message, admin, President, Vice, or an HR account. A plain head no longer gets a Delete button the server refuses.",
+  "Numbers board, bidi and the pinned room strip are unchanged from 34.0.13 and 34.0.14."
  ]
 }
