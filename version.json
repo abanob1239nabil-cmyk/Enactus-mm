@@ -1,9 +1,11 @@
 {
- "version": "33.9.4",
- "build": "33.9.4",
+ "version": "34.0.0",
+ "build": "34.0.0",
  "file": "index.html",
  "notes": [
-  "Fixed the screen that said \"First time on this device\" on every launch, even after signing in. Signing in with an existing PIN now counts as this device already having an account, so it opens the PIN screen instead of the sign-up screen.",
-  "The sign-up screen now only appears on a device that has never had an account or a session - a genuinely new phone. Everything from 33.9.3 stays: the kept session, and the per-device \"open without a PIN\" switch, which is off unless you turn it on."
+  "A new look, light or dark, that is easier to read.",
+  "Home now shows what you need first: your own tasks and season if you are a member, what is waiting for you if you are a head.",
+  "Attendance and grading are one tap per person.",
+  "Every page is in the new Menu, with a search."
  ]
 }
