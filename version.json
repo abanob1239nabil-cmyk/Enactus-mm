@@ -1,8 +1,10 @@
 {
- "version": "34.0.8",
- "build": "34.0.8",
+ "version": "34.0.9",
+ "build": "34.0.9",
  "file": "index.html",
  "notes": [
+  "The gate now shows a spinner while it waits, and gives up after 8 seconds instead of 50.",
+  "A slow network shows No connection with Try again and Continue offline. A timeout never counts as a wrong PIN, so it cannot lock the device.",
   "One PIN per open. The old in-app lock screen behind the gate is gone.",
   "Admin sign-in is on the first screen of a new phone, not behind a hidden link.",
   "Not now, when asked to pick 4 digits, no longer means a password every launch.",
