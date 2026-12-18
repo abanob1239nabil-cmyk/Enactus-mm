@@ -1,8 +1,14 @@
 {
- "version": "34.0.7",
- "build": "34.0.7",
+ "version": "34.0.8",
+ "build": "34.0.8",
  "file": "index.html",
  "notes": [
+  "One PIN per open. The old in-app lock screen behind the gate is gone.",
+  "Admin sign-in is on the first screen of a new phone, not behind a hidden link.",
+  "Not now, when asked to pick 4 digits, no longer means a password every launch.",
+  "A phone that was already unlocked keeps its real role and rights when it opens with no network.",
+  "The message after choosing 4 digits now says the PIN is on.",
+  "A full phone says so instead of losing the last change.",
   "Leadership is for management only: the admin, the president and the vice. Heads no longer see it in the menu and cannot open it.",
   "The tasks page is called My Tasks.",
   "On Leadership, every sector shows each person with their sessions done against a target you can set per person, and the tasks you handed to that head with how far they moved.",
