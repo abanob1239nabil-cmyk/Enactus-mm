@@ -1,8 +1,10 @@
 {
- "version": "34.0.9",
- "build": "34.0.9",
+ "version": "34.0.10",
+ "build": "34.0.10",
  "file": "index.html",
  "notes": [
+  "Bento is in Settings under Theme and colours, next to the other styles.",
+  "On Bento the home is a different layout: the season card on top, one wide correction card, two cards under it and a members card, on a flat dark page with the colour in the cards.",
   "The gate now shows a spinner while it waits, and gives up after 8 seconds instead of 50.",
   "A slow network shows No connection with Try again and Continue offline. A timeout never counts as a wrong PIN, so it cannot lock the device.",
   "One PIN per open. The old in-app lock screen behind the gate is gone.",
@@ -21,5 +23,7 @@
   "The home has more depth: the season strip sits on its own tinted surface, the four tiles are lifted off the page, and the small grey lines read quieter than the numbers.",
   "The home from 34.0.1 is unchanged: the season strip, the four tiles, the next-session line.",
   "The back button, the PIN screen and the sign-up screen are otherwise unchanged."
- ]
+ ],
+ "md5": "589d96e60035738155535f61ac228d9a",
+ "size": 3771541
 }
