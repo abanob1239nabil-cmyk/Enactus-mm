@@ -1,4 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://abanob1239nabil-cmyk.github.io https://*.supabase.co wss://*.supabase.co; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<script>
+/* security: never run inside somebody else's page, where taps could be hijacked */
+if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location.href;}catch(e){}}
+</script>
 <script id="pp-theme">
 /* 33.5.2: the surfaces he sees BEFORE the app paints follow the theme he picked.
    The full theme engine lives at the end of this file, which is far too late for the
@@ -224,7 +232,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enactus Alex</title>
 <meta name="description" content="منصة فريق إنكتس أكسندرية: الأعضاء، السيشنات، التاسكات، الحضور والنقاط في مكان واحد.">
 <meta property="og:type" content="website">
@@ -2180,7 +2188,7 @@ const Cloud={
      const r=await this.rpc('mnc_state',{tok},9000);
      if(r.error||!r.data||!r.data.ok){
        this.setTok('');
-       if(r.error&&r.kind==='http'&&(r.status===401||r.status===403)){
+       if((r.error&&r.kind==='http'&&(r.status===401||r.status===403))||(r.data&&r.data.err==='auth')){
          /* the server refused the stored session: the sign-in gate comes back, and says why */
          try{GATE.force=true;gateMsg('gSession');}catch(e){}
        }else{
@@ -2261,7 +2269,7 @@ const Cloud={
    const tok=this.token();
    if(tok){
      const r=await this.rpc('mnc_photos',{tok});
-     if(!r.error&&r.data&&typeof r.data==='object'){this.photos=r.data;this._savePhotos();return;}
+     if(!r.error&&r.data&&typeof r.data==='object'&&r.data.ok!==false){this.photos=r.data;this._savePhotos();return;}
    }
    try{this.photos=JSON.parse(localStorage.getItem('mnchub_photos')||'{}')||{};}catch(e){this.photos={};}
  },
@@ -2430,7 +2438,7 @@ function gateRender(){
     body=`<div style="text-align:center;padding:6px 0">
       <div style="font-size:34px;margin-bottom:8px">${ic('lock')}</div>
       <div style="font-weight:800;font-size:16px">${t('gPendingT')}</div>
-      <div class="sm" style="margin-top:8px;line-height:1.6">${t('gPendingD')}</div></div>
+      <div class="sm" style="margin-top:8px;line-height:1.6">${t('gPendingD')}${GATE.note?'<br><b>'+esc(GATE.note)+'</b>':''}</div></div>
       <button class="btn" style="width:100%;margin-top:14px" onclick="App.gateMode('pin')">${t('gRetry')}</button>${foot}`;
   }else if(GATE.mode==='locked'){
     body=`<div style="text-align:center;padding:6px 0">
@@ -2490,6 +2498,15 @@ function gateUI(){
 }
 
 function t(k){return T[S.lang][k]||k;}
+/* the server no longer accepts this session: ask for the PIN. Unsent edits stay on the phone
+   and are merged after the same person signs in again. */
+function sessionLost(){
+  Cloud.setTok('');Cloud.mid=null;Cloud.admin=false;Cloud.role=null;Cloud._off=false;
+  if(Cloud._iv){clearInterval(Cloud._iv);Cloud._iv=null;}
+  try{RT.close();}catch(e){}
+  GATE.force=true;GATE.mode='pin';GATE.pin='';
+  try{gateMsg('gSession');gateUI();}catch(e){}
+}
 const NKV={get(k){try{if(window.MNC&&MNC.getPref)return MNC.getPref(k);}catch(e){}return null;},
 set(k,v){try{if(window.MNC&&MNC.setPref)MNC.setPref(k,v);}catch(e){}}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -5431,7 +5448,10 @@ Object.assign(App,{
       /* registered; the admin still has to approve. Next open goes to the PIN screen. */
       try{localStorage.setItem('mnc_reg','1');localStorage.setItem('mnc_login_name',nm);}catch(e){}
       GATE.nm=nm;GATE.reg={step:0,code:'',pin:'',name:''};GATE.msg='';GATE.detail='';
-      GATE.mode='pending';gateRender();return;
+      GATE.mode='pending';
+      var _rk=(window.__myRole&&window.__myRole())||{};
+      GATE.note=(_rk.k==='pres'||_rk.k==='vice')?'Ask the admin to set your position to '+_rk.en+'. For safety it is never requested automatically.':'';
+      gateRender();return;
     }
     if(r&&r.err==='locked'){GATE.reg.pin='';gateMsg('gRegLocked');return;}
     if(r&&r.err){GATE.reg.pin='';gateMsg(r.err==='net'?'gNet':'gRegBad');GATE.detail=gateWhy(r);gateRender();return;}
@@ -9131,7 +9151,8 @@ function _lss(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.s
  Cloud.applyState=function(d){
   const writer=(d.role==='admin'||(d.role==='head'&&posWrites(d.pos)));
   const hasData=!!(d.data&&typeof d.data==='object');
-  const wiped=LOCAL_WIPED;LOCAL_WIPED=false;
+  /* unsent edits belong to the person who made them */
+  const last=_lsg('mnc_last_mid'),wiped=LOCAL_WIPED||!!(last&&d.member_id&&last!==d.member_id);LOCAL_WIPED=false;
   const base=readBase();
   let merged=null,conf=0,unsent=false;
   /* a phone that was just signed out holds an empty team. That is not "everything was deleted". */
@@ -9240,6 +9261,7 @@ try{window.mergeState=mergeState;}catch(e){}
 Cloud.pull=async function(first){
   if(!this.token())return;
   const r=await this.rpc('mnc_state',{tok:this.token()});
+  if(r.data&&r.data.err==='auth'){sessionLost();return;}
   if(r.error||!r.data||!r.data.ok){if(first)this.status='error';return;}
   const d=r.data,rt=new Date(d.updated_at||0).getTime();
   /* changes made offline are still only on this phone. Applying the server copy
@@ -9269,6 +9291,7 @@ Cloud.pull=async function(first){
       saved in between, the server answers "stale" and nothing is overwritten. */
    for(let i=0;;i++){
     const st=await this.rpc('mnc_state',{tok});
+    if(st.data&&st.data.err==='auth'){sessionLost();return;}
     if(st.error||!st.data||!st.data.ok){this.dirty=true;this.status='error';this.lastErr=(st&&st.error)||'err';return;}
     if(this.adopt(st.data)&&typeof render==='function')render();
     const snap=JSON.stringify(S);
@@ -10424,12 +10447,18 @@ var RT={ws:null,ref:0,joined:false,status:'off',tries:0,hb:null,_t:null,_joinRef
   this.ws=null;this.status='off';this.joined=false;
  }
 };
-RT.on.state=function(){
-  clearTimeout(RT._pull);
-  RT._pull=setTimeout(function(){try{Cloud.pull(true);}catch(e){}},350);
+/* anyone can send on this channel. A signal only means "look again", and never more often than this. */
+RT._gap={};
+RT.soon=function(key,ms,fn){
+  var g=RT._gap[key]||(RT._gap[key]={last:0,t:null});
+  if(g.t)return;
+  g.t=setTimeout(function(){g.t=null;g.last=Date.now();try{fn();}catch(e){}},Math.max(350,g.last+ms-Date.now()));
 };
+RT.on.state=function(){RT.soon('state',5000,function(){Cloud.pull(true);});};
 RT.on.chat=function(p){
-  try{if(window.Chat&&Chat.signal)Chat.signal(p);}catch(e){}
+  var c=String((p&&p.comm)||'');
+  if(c!=='team'&&COMM_KEYS.indexOf(c)<0)return;
+  RT.soon('chat_'+c,1500,function(){if(window.Chat&&Chat.signal)Chat.signal({comm:c});});
 };
 function rtStart(){try{if(Cloud.token())RT.connect();}catch(e){}}
 (function(){
