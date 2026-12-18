@@ -1,14 +1,14 @@
 {
- "version": "34.0.15",
- "build": "34.0.15",
+ "version": "34.0.16",
+ "build": "34.0.16",
  "date": "2026-12-19",
- "md5": "1548f5fdeb96490e4f66a224a5a10b69",
- "size": 3795580,
+ "md5": "19befaa0a44fc4ec4d5acf8014b88788",
+ "size": 3796055,
  "file": "index.html",
  "notes": [
-  "Chat opens on the team room for admin, President and Vice. Opening Chat no longer collapses the whole-team scope into the person's own committee.",
-  "A head still opens on his own sector.",
-  "Delete on a message now only appears where it will actually delete: your own message, admin, President, Vice, or an HR account. A plain head no longer gets a Delete button the server refuses.",
-  "Numbers board, bidi and the pinned room strip are unchanged from 34.0.13 and 34.0.14."
+  "One blue: #3173B0 in light and in dark. The accent, links, active tab, pills, bars, header bar and icon plates all use that one hex now.",
+  "Dark mode no longer lightens the blue (it was #93c5f3 for accents and #244b73 for the header). Nothing lightens, dims, overlays or changes its opacity in dark.",
+  "Where the blue needed help on a dark background, the surface around it changed, not the blue.",
+  "Everything else is unchanged from 34.0.15."
  ]
 }
