@@ -1,13 +1,15 @@
 {
- "version": "34.0.19",
- "build": "34.0.19",
+ "version": "34.0.20",
+ "build": "34.0.20",
  "date": "2026-12-19",
- "md5": "fcc92c31c5573e3a2f59677f1118460c",
- "size": 3808018,
+ "md5": "6a638b9a7848127d8e2cd79640905928",
+ "size": 3811192,
  "file": "index.html",
  "notes": [
-  "The season card on Home reads properly in dark mode again: its surface follows the dark theme instead of staying pale under white text.",
-  "Data sheet now has its own button at the top of the menu, right under the search box, and it can be added as a card from Edit on Home.",
-  "The blue itself is unchanged and still one hex in both looks."
+  "Data sheet lists real members for every scope: 34 across all sectors on his data, each sector from its own committee records. No more empty table.",
+  "Sessions, attendance %, tasks, on time/late, quality, bonus and points are computed from the stored attendance and task records per member.",
+  "The table fits the screen; extra columns scroll inside the card, nothing runs off the edge.",
+  "Offline: opening with the device PIN keeps the role this phone last knew, so an admin stays admin and can take attendance with no signal; the writes queue and sync.",
+  "The saved scope is never rewritten by navigation, so All committees survives restarts and page changes."
  ]
 }
