@@ -1,14 +1,13 @@
 {
- "version": "34.0.18",
- "build": "34.0.18",
+ "version": "34.0.19",
+ "build": "34.0.19",
  "date": "2026-12-19",
- "md5": "e0931576d37df1fd9195dae43fff5ebb",
- "size": 3807141,
+ "md5": "fcc92c31c5573e3a2f59677f1118460c",
+ "size": 3808018,
  "file": "index.html",
  "notes": [
-  "The update button now opens the live page instead of reloading the copy that came inside the app, which is why it kept saying the update did not load.",
-  "While it opens it says what it is doing; if it still cannot update it names the reason and offers an Open the live page button; when an update lands it says so once.",
-  "This build also fixes the version number the page itself reports, which was one behind the published one and kept the update bar up for ever.",
-  "Carries the data sheet from 34.0.17."
+  "The season card on Home reads properly in dark mode again: its surface follows the dark theme instead of staying pale under white text.",
+  "Data sheet now has its own button at the top of the menu, right under the search box, and it can be added as a card from Edit on Home.",
+  "The blue itself is unchanged and still one hex in both looks."
  ]
 }
