@@ -1,12 +1,1 @@
-{
- "version": "34.0.32",
- "build": "34.0.32",
- "date": "2026-12-19",
- "md5": "c9250b0bf17e3fea08ff5d1c8b366f66",
- "size": 1771985,
- "file": "index.html",
- "notes": [
-  "The admin sign-in can no longer sit on the spinner: one ten second clock runs from the moment the button is pressed and brings the button back with a message whatever the request does. A slow sign-in that succeeds after that still signs in.",
-  "The sign-in screen is simpler and smaller: no pattern strip above the card, the logo once, the title, the field, one button and Back, and the whole card fits above the fold on a small phone with the version line visible. The PIN, admin code and register screens share that one shell."
- ]
-}
+{"version":"34.0.62","build":62,"date":"2026-12-19","notes":["A locked cold start no longer keeps the admin role in memory behind the gate.","The PIN keypad shows Arabic-Indic digits on the first paint, including 0.","Session attendance counts are built in Arabic: حاضر / غايب, not present / absent.","The task line reads من instead of from, and grade rows read التقييم A.","Includes 34.0.61 (cold-open PIN, points [object Object], Sessions من ١١ يوم, English-mode Leadership and Studio labels)."]}
