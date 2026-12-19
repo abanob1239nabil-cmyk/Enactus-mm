@@ -1,17 +1,12 @@
 {
- "version": "34.0.31",
- "build": "34.0.31",
+ "version": "34.0.32",
+ "build": "34.0.32",
  "date": "2026-12-19",
- "md5": "a97b4bbde93ac6023ebb4d5148858f6f",
- "size": 1769056,
+ "md5": "c9250b0bf17e3fea08ff5d1c8b366f66",
+ "size": 1771985,
  "file": "index.html",
  "notes": [
-  "The language he picks stays picked.",
-  "A deleted member, session or task stays deleted: the tombstone the app already wrote is applied after every load and before every save.",
-  "Signing out clears the sign-in only. The team data on the phone is kept.",
-  "A local copy that will not parse falls back to the phone copy, then the newest backup, and only then to the sample data.",
-  "One backup instead of three, without the photos in it, and a quota error drops the backup and retries the save before reporting.",
-  "Attendance percent counts present and late, the same rule the points use.",
-  "The PIN and the idle timer stay on the phone and are no longer pushed to the shared copy."
+  "The admin sign-in can no longer sit on the spinner: one ten second clock runs from the moment the button is pressed and brings the button back with a message whatever the request does. A slow sign-in that succeeds after that still signs in.",
+  "The sign-in screen is simpler and smaller: no pattern strip above the card, the logo once, the title, the field, one button and Back, and the whole card fits above the fold on a small phone with the version line visible. The PIN, admin code and register screens share that one shell."
  ]
 }
