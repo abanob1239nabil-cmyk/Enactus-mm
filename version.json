@@ -1,14 +1,14 @@
 {
- "version": "34.0.22",
- "build": "34.0.22",
+ "version": "34.0.24",
+ "build": "34.0.24",
  "date": "2026-12-19",
- "md5": "ebec7a8bc0b2e2f2d6ad9d1ace1290b2",
- "size": 3820877,
+ "md5": "3793d94004d5606787ed5c7b53378f20",
+ "size": 3822173,
  "file": "index.html",
  "notes": [
-  "Data sheet names are first name and family name; the full name still works for search.",
-  "The table fits a phone: name, sessions, attendance and points on one screen with no cut cells, plus a Columns button for the rest.",
-  "Export is a real Excel .xlsx workbook now, with CSV beside it.",
-  "Carries 34.0.21: admin never downgraded by an update or a sync, offline admin, scope kept, real sheet numbers."
+  "Bento is a dark style: its warning, success and error text now uses the light-on-dark colours, so nothing is dark-on-dark or light-on-light in any style in either look.",
+  "The Add a task pill is readable in every style.",
+  "Swept 7 styles x light/dark x 9 pages at 360 and 390: no sideways scroll, no clipped text, no low-contrast text left.",
+  "Offline attendance: marking a member with no network saves locally and queues; the push goes out when the connection returns."
  ]
 }
