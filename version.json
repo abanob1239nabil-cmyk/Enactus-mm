@@ -1,15 +1,11 @@
 {
- "version": "34.0.28",
- "build": "34.0.28",
+ "version": "34.0.29",
+ "build": "34.0.29",
  "date": "2026-12-19",
- "md5": "9d3294d0f1b0191c2656d2cc9d3df0a2",
- "size": 1762412,
+ "md5": "eec04866e97f5e686bccb58418cb22d2",
+ "size": 1762618,
  "file": "index.html",
  "notes": [
-  "The app no longer reloads itself when it sits idle. That reload was what kept a slow phone on the loading screen and made a computer say the page is not responding. The idle lock now asks for your PIN over the screen.",
-  "SheetJS and jsPDF are out of the page. Excel export and import still work, and a report is written as a real PDF file by the app itself.",
-  "The logo, the card background and the identity pattern are inside the page again as small WebP images, so the card canvas keeps working when the page is opened from a file.",
-  "Images the screen shows are cached files in assets/ instead of being downloaded with every update.",
-  "Text a member types can no longer turn into a formula in a CSV export."
+  "The data sheet on the phone shows Tasks where the percentage was: Name, Sess, Tasks, Pts. The percentage is still in the Columns list and still in the Excel export."
  ]
 }
