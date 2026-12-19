@@ -1,14 +1,15 @@
 {
- "version": "34.0.24",
- "build": "34.0.24",
+ "version": "34.0.28",
+ "build": "34.0.28",
  "date": "2026-12-19",
- "md5": "3793d94004d5606787ed5c7b53378f20",
- "size": 3822173,
+ "md5": "9d3294d0f1b0191c2656d2cc9d3df0a2",
+ "size": 1762412,
  "file": "index.html",
  "notes": [
-  "Bento is a dark style: its warning, success and error text now uses the light-on-dark colours, so nothing is dark-on-dark or light-on-light in any style in either look.",
-  "The Add a task pill is readable in every style.",
-  "Swept 7 styles x light/dark x 9 pages at 360 and 390: no sideways scroll, no clipped text, no low-contrast text left.",
-  "Offline attendance: marking a member with no network saves locally and queues; the push goes out when the connection returns."
+  "The app no longer reloads itself when it sits idle. That reload was what kept a slow phone on the loading screen and made a computer say the page is not responding. The idle lock now asks for your PIN over the screen.",
+  "SheetJS and jsPDF are out of the page. Excel export and import still work, and a report is written as a real PDF file by the app itself.",
+  "The logo, the card background and the identity pattern are inside the page again as small WebP images, so the card canvas keeps working when the page is opened from a file.",
+  "Images the screen shows are cached files in assets/ instead of being downloaded with every update.",
+  "Text a member types can no longer turn into a formula in a CSV export."
  ]
 }
