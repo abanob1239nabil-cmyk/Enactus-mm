@@ -1,11 +1,14 @@
 {
- "version": "34.0.29",
- "build": "34.0.29",
+ "version": "34.0.30",
+ "build": "34.0.30",
  "date": "2026-12-19",
- "md5": "eec04866e97f5e686bccb58418cb22d2",
- "size": 1762618,
+ "md5": "971552c53ec9073e6d09e1b3b4d67e32",
+ "size": 1764848,
  "file": "index.html",
  "notes": [
-  "The data sheet on the phone shows Tasks where the percentage was: Name, Sess, Tasks, Pts. The percentage is still in the Columns list and still in the Excel export."
+  "Signing in with the admin code shows a spinner on the button straight away and the button cannot be pressed twice. The screen keeps working while the request is in flight, and the button comes back if the answer is slow.",
+  "After the sign-in succeeds the app paints the shell first, then draws the screen, instead of freezing on the code card.",
+  "The sign-in screen fills the page, with no blank band under the card.",
+  "The saved committee is read once and kept, instead of being re-read from storage on every use."
  ]
 }
