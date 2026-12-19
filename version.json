@@ -1,13 +1,14 @@
 {
- "version": "34.0.21",
- "build": "34.0.21",
+ "version": "34.0.22",
+ "build": "34.0.22",
  "date": "2026-12-19",
- "md5": "36985cf2cb68e6c11e4418ebaa4679e8",
- "size": 3812797,
+ "md5": "ebec7a8bc0b2e2f2d6ad9d1ace1290b2",
+ "size": 3820877,
  "file": "index.html",
  "notes": [
-  "An update, a restart or a sync can no longer take admin away from a phone that has been signed in as admin: the role this phone knows wins over a smaller role in a server answer for the same person.",
-  "A committee screen that has not loaded its data yet no longer paints zeros; it uses what the phone already holds.",
-  "Carries everything from 34.0.20: real data sheet numbers, offline admin, saved scope never rewritten."
+  "Data sheet names are first name and family name; the full name still works for search.",
+  "The table fits a phone: name, sessions, attendance and points on one screen with no cut cells, plus a Columns button for the rest.",
+  "Export is a real Excel .xlsx workbook now, with CSV beside it.",
+  "Carries 34.0.21: admin never downgraded by an update or a sync, offline admin, scope kept, real sheet numbers."
  ]
 }
