@@ -1,15 +1,13 @@
 {
- "version": "34.0.20",
- "build": "34.0.20",
+ "version": "34.0.21",
+ "build": "34.0.21",
  "date": "2026-12-19",
- "md5": "6a638b9a7848127d8e2cd79640905928",
- "size": 3811192,
+ "md5": "36985cf2cb68e6c11e4418ebaa4679e8",
+ "size": 3812797,
  "file": "index.html",
  "notes": [
-  "Data sheet lists real members for every scope: 34 across all sectors on his data, each sector from its own committee records. No more empty table.",
-  "Sessions, attendance %, tasks, on time/late, quality, bonus and points are computed from the stored attendance and task records per member.",
-  "The table fits the screen; extra columns scroll inside the card, nothing runs off the edge.",
-  "Offline: opening with the device PIN keeps the role this phone last knew, so an admin stays admin and can take attendance with no signal; the writes queue and sync.",
-  "The saved scope is never rewritten by navigation, so All committees survives restarts and page changes."
+  "An update, a restart or a sync can no longer take admin away from a phone that has been signed in as admin: the role this phone knows wins over a smaller role in a server answer for the same person.",
+  "A committee screen that has not loaded its data yet no longer paints zeros; it uses what the phone already holds.",
+  "Carries everything from 34.0.20: real data sheet numbers, offline admin, saved scope never rewritten."
  ]
 }
