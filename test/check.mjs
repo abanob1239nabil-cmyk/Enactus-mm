@@ -119,7 +119,20 @@ const ALLOWED_DUPLICATES = new Set([
   for (const [k, v] of dupes) fail.push(`function ${k} is defined ${v} times at the top level`);
 }
 
-// 3. release markers must agree with each other and with version.json
+// 3. the public artifact must not carry personal data: the repo is public
+//    (free GitHub Pages), so a real name or mobile number in this file is
+//    readable by anyone with the URL.
+{
+  const eg = src.match(/\b01[0-9]{9}\b/g) || [];
+  const intl = src.match(/(?:\+20|0020)1[0-9]{9}/g) || [];
+  const seeded = (src.match(/phone:"[^"]*"/g) || []).filter(x => /[0-9]{7,}/.test(x));
+  if (eg.length) fail.push(`${eg.length} mobile number(s) in the file`);
+  if (intl.length) fail.push(`${intl.length} international mobile number(s) in the file`);
+  if (seeded.length) fail.push(`${seeded.length} seeded member phone number(s)`);
+  if (!eg.length && !intl.length && !seeded.length) ok.push('no phone numbers or seeded personal data');
+}
+
+// 4. release markers must agree with each other and with version.json
 {
   const ver = (src.match(/APP_VER="([0-9.]+)"/) || [])[1];
   const meta = (src.match(/<meta name="mnc-ver" content="([0-9.]+)">/) || [])[1];
